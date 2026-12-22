@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="background:#fff" viewBox="0 0 1540 510" class="schema" role="img" aria-label="MCD, vue 4 : comptes et profils" xmlns="http://www.w3.org/2000/svg">
+<line class="trait" x1="236.0" y1="110.0" x2="387.2" y2="110.0"/>
+<text class="carte" x="266.0" y="95.0">0,n</text>
+<line class="trait" x1="532.8" y1="110.0" x2="704.0" y2="110.0"/>
+<text class="carte" x="674.0" y="95.0">1,1</text>
+<line class="trait" x1="780.0" y1="134.0" x2="780.0" y2="263.0"/>
+<text class="carte" x="795.0" y="164.0">0,1</text>
+<line class="trait" x1="780.0" y1="317.0" x2="780.0" y2="426.0"/>
+<text class="carte" x="795.0" y="396.0">0,n</text>
+<line class="trait" x1="856.0" y1="110.0" x2="1047.2" y2="110.0"/>
+<text class="carte" x="886.0" y="95.0">0,1</text>
+<line class="trait" x1="1192.8" y1="110.0" x2="1324.0" y2="110.0"/>
+<text class="carte" x="1294.0" y="95.0">0,1</text>
+<rect class="entite" x="84.0" y="86.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="160.0" y="110.0">PROFIL</text>
+<ellipse class="association" cx="460.0" cy="110.0" rx="72.8" ry="27"/>
+<text class="nom-association" x="460.0" y="110.0">POSSEDER</text>
+<rect class="entite" x="704.0" y="86.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="780.0" y="110.0">UTILISATEUR</text>
+<ellipse class="association" cx="780.0" cy="290.0" rx="103.3" ry="27"/>
+<text class="nom-association" x="780.0" y="290.0">RATTACHER_CPT</text>
+<rect class="entite rappel" x="704.0" y="426.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="780.0" y="450.0">SERVICE</text>
+<ellipse class="association" cx="1120.0" cy="110.0" rx="72.8" ry="27"/>
+<text class="nom-association" x="1120.0" y="110.0">INCARNER</text>
+<rect class="entite rappel" x="1324.0" y="86.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="1400.0" y="110.0">PRATICIEN</text>
+<style>
+.schema { width: 100%; height: auto; display: block; }
+.schema .entite { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
+.schema .entite.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
+.schema .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
+.schema .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
+.schema .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
+  font-weight: 600; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .nom-association { font-family: Inter, sans-serif; font-size: 13px;
+  font-weight: 500; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .propriete { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+  fill: #566a69; text-anchor: middle; }
+.schema .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+  font-weight: 500; fill: #06544b; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .role { font-family: Inter, sans-serif; font-size: 11.5px;
+  font-style: italic; fill: #566a69; text-anchor: middle; }
+.schema .note-schema { font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; fill: #566a69; text-anchor: middle; }
+</style></svg>

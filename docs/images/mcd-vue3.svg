@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="background:#fff" viewBox="0 0 1570 880" class="schema" role="img" aria-label="MCD, vue 3 : l&#x27;acte de soin" xmlns="http://www.w3.org/2000/svg">
+<line class="trait" x1="231.0" y1="430.0" x2="361.1" y2="430.0"/>
+<text class="carte" x="261.0" y="415.0">0,n</text>
+<line class="trait" x1="518.9" y1="430.0" x2="690.6" y2="430.0"/>
+<text class="carte" x="660.6" y="415.0">1,1</text>
+<line class="trait" x1="770.0" y1="119.0" x2="770.0" y2="238.0"/>
+<text class="carte" x="785.0" y="149.0">0,n</text>
+<line class="trait" x1="770.0" y1="292.0" x2="770.0" y2="406.0"/>
+<text class="carte" x="785.0" y="376.0">1,1</text>
+<line class="trait" x1="770.0" y1="766.0" x2="770.0" y2="647.0"/>
+<text class="carte" x="755.0" y="736.0">0,n</text>
+<line class="trait" x1="770.0" y1="593.0" x2="770.0" y2="454.0"/>
+<text class="carte" x="755.0" y="484.0">1,1</text>
+<line class="trait" x1="811.6" y1="406.0" x2="1082.4" y2="249.6"/>
+<text class="carte" x="830.0" y="378.0">0,n</text>
+<line class="trait" x1="1228.3" y1="225.0" x2="1364.0" y2="225.0"/>
+<text class="carte" x="1334.0" y="210.0">0,n</text>
+<line class="trait" x1="849.4" y1="430.0" x2="1046.1" y2="430.0"/>
+<text class="carte" x="879.4" y="415.0">0,n</text>
+<line class="trait" x1="1203.9" y1="430.0" x2="1364.0" y2="430.0"/>
+<text class="carte" x="1334.0" y="415.0">0,n</text>
+<line class="trait" x1="808.7" y1="454.0" x2="1087.6" y2="626.8"/>
+<text class="carte" x="842.1" y="457.1">0,n</text>
+<line class="trait" x1="1197.8" y1="650.0" x2="1364.0" y2="650.0"/>
+<text class="carte" x="1334.0" y="635.0">0,n</text>
+<line class="trait" x1="155.0" y1="454.0" x2="155.0" y2="603.0"/>
+<text class="carte" x="170.0" y="484.0">1,1</text>
+<line class="trait" x1="155.0" y1="657.0" x2="155.0" y2="756.0"/>
+<text class="carte" x="170.0" y="726.0">0,n</text>
+<rect class="entite" x="79.0" y="406.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="155.0" y="430.0">PATIENT</text>
+<ellipse class="association" cx="440.0" cy="430.0" rx="78.9" ry="27"/>
+<text class="nom-association" x="440.0" y="430.0">CONCERNER</text>
+<rect class="entite" x="690.6" y="406.0" width="158.8" height="48" rx="4"/>
+<text class="nom-entite" x="770.0" y="430.0">CONSULTATION</text>
+<rect class="entite rappel" x="694.0" y="71.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="770.0" y="95.0">PRATICIEN</text>
+<ellipse class="association" cx="770.0" cy="265.0" rx="72.8" ry="27"/>
+<text class="nom-association" x="770.0" y="265.0">REALISER</text>
+<rect class="entite rappel" x="694.0" y="766.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="770.0" y="790.0">SERVICE</text>
+<ellipse class="association" cx="770.0" cy="620.0" rx="85.0" ry="27"/>
+<text class="nom-association" x="770.0" y="620.0">ACCUEILLIR</text>
+<ellipse class="association" cx="1125.0" cy="225.0" rx="103.3" ry="27"/>
+<text class="nom-association" x="1125.0" y="225.0">DIAGNOSTIQUER</text>
+<text class="propriete" x="1125.0" y="269.0">typeDiagnostic</text>
+<text class="propriete" x="1125.0" y="283.0">stadeGravite</text>
+<rect class="entite" x="1364.0" y="201.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="1440.0" y="225.0">MALADIE</text>
+<ellipse class="association" cx="1125.0" cy="430.0" rx="78.9" ry="27"/>
+<text class="nom-association" x="1125.0" y="430.0">PRESCRIRE</text>
+<text class="propriete" x="1125.0" y="474.0">posologie</text>
+<text class="propriete" x="1125.0" y="488.0">dureeTraitement</text>
+<text class="propriete" x="1125.0" y="502.0">quantitePrescrite</text>
+<rect class="entite" x="1364.0" y="406.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="1440.0" y="430.0">MEDICAMENT</text>
+<ellipse class="association" cx="1125.0" cy="650.0" rx="72.8" ry="27"/>
+<text class="nom-association" x="1125.0" y="650.0">DEMANDER</text>
+<text class="propriete" x="1125.0" y="694.0">statutExamen</text>
+<text class="propriete" x="1125.0" y="708.0">dateRealisation</text>
+<text class="propriete" x="1125.0" y="722.0">valeurResultat</text>
+<text class="propriete" x="1125.0" y="736.0">interpretation</text>
+<rect class="entite" x="1364.0" y="626.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="1440.0" y="650.0">TYPE_EXAMEN</text>
+<ellipse class="association" cx="155.0" cy="630.0" rx="66.7" ry="27"/>
+<text class="nom-association" x="155.0" y="630.0">RESIDER</text>
+<rect class="entite rappel" x="79.0" y="756.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="155.0" y="780.0">DEPARTEMENT</text>
+<style>
+.schema { width: 100%; height: auto; display: block; }
+.schema .entite { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
+.schema .entite.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
+.schema .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
+.schema .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
+.schema .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
+  font-weight: 600; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .nom-association { font-family: Inter, sans-serif; font-size: 13px;
+  font-weight: 500; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .propriete { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+  fill: #566a69; text-anchor: middle; }
+.schema .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+  font-weight: 500; fill: #06544b; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .role { font-family: Inter, sans-serif; font-size: 11.5px;
+  font-style: italic; fill: #566a69; text-anchor: middle; }
+.schema .note-schema { font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; fill: #566a69; text-anchor: middle; }
+</style></svg>

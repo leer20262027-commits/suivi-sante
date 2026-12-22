@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('administration.liste_praticiens') }}">Praticiens</a>
+  <span>/</span><span class="mono">{{ praticien.matricule }}</span>
+</p>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <div style="display:grid;gap:1.5rem;min-width:0">
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>Historique des affectations</h2>
+        <span class="petit faible">{{ affectations|length }} periode{{ 's' if affectations|length > 1 }}</span>
+      </div>
+      <div class="carte-corps">
+        <div class="chronologie">
+          {% for a in affectations %}
+          <article class="chrono-item">
+            <span class="chrono-marque" aria-hidden="true"></span>
+            <div class="chrono-corps">
+              <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+                <span class="gras">{{ a.libelleService }}</span>
+                {% if a.dateFinAffect %}
+                <span class="etiquette">Terminee</span>
+                {% else %}
+                <span class="etiquette etiquette-succes">En cours</span>
+                {% endif %}
+              </div>
+              <p class="petit">{{ a.nomStructure }}</p>
+              <p class="petit faible">
+                Du {{ a.dateDebutAffect|date_fr(true) }}
+                {% if a.dateFinAffect %}
+                  au {{ a.dateFinAffect|date_fr(true) }}
+                {% else %}
+                  a aujourd'hui
+                {% endif %}
+                <span class="jeton">{{ a.codeStructure }} / {{ a.codeService }}</span>
+              </p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>Muter cet agent</h2>
+        <p class="carte-entete-sous">
+          La mutation cloture l'affectation en cours la veille de la nouvelle,
+          puis ouvre la nouvelle. Les deux ordres sont executes dans une seule
+          transaction : si le second echoue, le premier est annule et l'agent
+          ne se retrouve jamais sans affectation.
+        </p>
+      </div>
+      <div class="carte-corps">
+        <form method="post" class="barre-recherche"
+              action="{{ url_for('administration.muter_praticien', matricule=praticien.matricule) }}">
+          <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+          <div class="champ" style="flex:2 1 240px">
+            <label for="codeStructure">Nouvelle structure</label>
+            <select id="codeStructure" name="codeStructure" required
+                    data-source-services="codeService">
+              <option value="">Choisir une structure</option>
+              {% for s in structures %}
+              <option value="{{ s.codeStructure }}">{{ s.nomStructure }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="champ" style="flex:1 1 180px">
+            <label for="codeService">Service</label>
+            <select id="codeService" name="codeService" required>
+              <option value="">Choisir d'abord une structure</option>
+            </select>
+          </div>
+          <div class="champ" style="flex:0 1 170px">
+            <label for="dateDebut">Date d'effet</label>
+            <input type="date" id="dateDebut" name="dateDebut" required>
+          </div>
+          <button type="submit" class="bouton bouton-primaire">Muter</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <aside style="display:grid;gap:1rem;align-content:start">
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>{{ praticien.prenomPraticien }} {{ praticien.nomPraticien }}</h2>
+      </div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Matricule</dt><dd class="mono">{{ praticien.matricule }}</dd>
+          <dt>Qualite</dt><dd>{{ praticien.categoriePrat|lisible }}</dd>
+          <dt>Sexe</dt>
+          <dd>{{ 'Masculin' if praticien.sexePraticien == 'M' else 'Feminin' }}</dd>
+          <dt>Naissance</dt><dd>{{ praticien.dateNaissPrat|date_fr(true) }}</dd>
+          <dt>Recrute le</dt><dd>{{ praticien.dateRecrutement|date_fr }}</dd>
+          <dt>Telephone</dt><dd class="mono">{{ praticien.telPraticien or '-' }}</dd>
+          <dt>Courriel</dt>
+          <dd class="petit">{{ praticien.emailPraticien or '-' }}</dd>
+          <dt>Consultations</dt>
+          <dd class="chiffres gras">{{ praticien.nbConsultations }}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-entete"><h2>Specialites</h2></div>
+      <div class="carte-corps">
+        {% if specialites %}
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.5rem">
+          {% for s in specialites %}
+          <li style="display:flex;justify-content:space-between;gap:.5rem">
+            <span>{{ s.libelleSpecialite }}</span>
+            <span class="petit faible">{{ s.dateObtention|date_fr(true) }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="petit faible">Aucune specialite enregistree.</p>
+        {% endif %}
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

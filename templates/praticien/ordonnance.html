@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<button type="button" class="bouton bouton-primaire sans-impression"
+        onclick="window.print()">
+  <svg aria-hidden="true"><use href="#i-impression"></use></svg> Imprimer
+</button>
+{% endblock %}
+
+{% block contenu %}
+<div class="sans-impression" style="margin-bottom:1rem">
+  {{ m.lien_retour(url_for('praticien.consultation', id_consultation=c.idConsultation),
+                   "Retour a la consultation") }}
+</div>
+
+<div class="page-impression">
+  <article class="carte">
+    <header class="carte-entete" style="align-items:flex-start">
+      <div>
+        <p class="surtitre">{{ c.nomStructure }}</p>
+        <h2 style="font-size:var(--t-xl);margin-top:.25rem">Ordonnance medicale</h2>
+        <p class="petit faible">
+          {{ c.libelleService }} - {{ c.nomDepartement }}, {{ c.nomRegion }}
+        </p>
+      </div>
+      <div style="text-align:right">
+        <p class="mono petit">{{ c.idConsultation }}</p>
+        <p class="petit">{{ c.dateHeureConsult|date_fr }}</p>
+      </div>
+    </header>
+
+    <div class="carte-corps">
+      <div class="grille grille-2">
+        <dl class="description">
+          <dt>Patient</dt>
+          <dd>{{ c.prenomPatient }} {{ c.nomPatient }}</dd>
+          <dt>Identifiant</dt><dd class="mono">{{ c.idPatient }}</dd>
+          <dt>Naissance</dt><dd>{{ c.dateNaissPatient|date_fr(true) }}</dd>
+          <dt>Sexe</dt>
+          <dd>{{ 'Masculin' if c.sexePatient == 'M' else 'Feminin' }}</dd>
+        </dl>
+        <dl class="description">
+          <dt>Praticien</dt>
+          <dd>{{ c.prenomPraticien }} {{ c.nomPraticien }}</dd>
+          <dt>Qualite</dt><dd>{{ c.categoriePrat|lisible }}</dd>
+          <dt>Matricule</dt><dd class="mono">{{ c.matricule }}</dd>
+          <dt>Date de l'acte</dt><dd>{{ c.dateHeureConsult|heure_fr }}</dd>
+        </dl>
+      </div>
+
+      <hr class="separateur">
+
+      {% if diagnostics %}
+      <div>
+        <p class="surtitre">Diagnostic</p>
+        <ul style="margin:.5rem 0 0;padding-left:1.2rem">
+          {% for d in diagnostics %}
+          <li>
+            {{ d.libelleMaladie }}
+            <span class="mono petit faible">({{ d.codeCIM }})</span>
+            {% if d.typeDiagnostic != 'PRINCIPAL' %}
+            <span class="petit faible">- {{ d.typeDiagnostic|lisible }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div>
+        <p class="surtitre">Traitement prescrit</p>
+        {% if prescriptions %}
+        <div class="table-enveloppe" style="margin-top:.5rem">
+          <table class="table">
+            <thead>
+              <tr><th>Medicament</th><th>Posologie</th>
+                  <th class="nombre">Duree</th><th class="nombre">Quantite</th></tr>
+            </thead>
+            <tbody>
+              {% for p in prescriptions %}
+              <tr>
+                <td>
+                  <span class="table-titre-ligne">{{ p.dci }}</span>
+                  <span class="table-sous-ligne">
+                    {{ p.formeGalenique|lisible }}{% if p.dosage %}, {{ p.dosage }}{% endif %}
+                  </span>
+                </td>
+                <td>{{ p.posologie }}</td>
+                <td class="nombre">{{ p.dureeTraitement }} jours</td>
+                <td class="nombre">{{ p.quantitePrescrite }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="doux petit" style="margin-top:.5rem">
+          Aucun medicament prescrit lors de cette consultation.
+        </p>
+        {% endif %}
+      </div>
+
+      <div style="margin-top:2.5rem;display:flex;justify-content:flex-end">
+        <div style="text-align:center;min-width:14rem">
+          <p class="petit faible">Signature et cachet</p>
+          <div style="height:3.5rem;border-bottom:1px solid var(--bordure-forte)"></div>
+          <p class="petit" style="margin-top:.35rem">
+            {{ c.prenomPraticien }} {{ c.nomPraticien }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="carte-pied">
+      Document genere par {{ nom_application }} le
+      {{ c.dateHeureConsult|date_fr }}. Toute prescription releve de la
+      responsabilite du praticien signataire.
+    </footer>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+<div class="grille grille-4">
+  {{ m.tuile(indicateurs.nbStructures, "Structures", "offre de soins") }}
+  {{ m.tuile(indicateurs.nbPraticiens, "Praticiens", "personnel soignant") }}
+  {{ m.tuile(indicateurs.nbPatients, "Patients", "fiches enregistrees") }}
+  {{ m.tuile(indicateurs.nbConsultations, "Consultations", "actes enregistres") }}
+</div>
+
+<div class="grille grille-large-etroite">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Activite mensuelle, toutes structures</h2>
+    </div>
+    <div class="carte-corps">
+      <figure data-graphique="barres" style="margin:0">
+        <script type="application/json">
+          {"hauteur": 330,
+           "libelles": {{ evolution|map(attribute='mois')|list|tojson }},
+           "series": [
+             {"nom": "Consultations",
+              "valeurs": {{ evolution|map(attribute='nbConsultations')|list|tojson }}},
+             {"nom": "Urgences",
+              "valeurs": {{ evolution|map(attribute='dontUrgences')|list|tojson }}}
+           ]}
+        </script>
+      </figure>
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Controles d'integrite</h2>
+      <a class="bouton bouton-discret bouton-petit"
+         href="{{ url_for('administration.qualite') }}">Detail</a>
+    </div>
+    <div class="carte-corps serre">
+      <table class="table">
+        <tbody>
+          {% for controle in controles %}
+          <tr>
+            <td>
+              <span class="petit">{{ controle.libelle }}</span>
+            </td>
+            <td class="action">
+              {% if controle.anomalies == 0 %}
+              <span class="etiquette etiquette-succes">0</span>
+              {% else %}
+              <span class="etiquette etiquette-danger">{{ controle.anomalies }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="grille grille-2">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Contenu de la base</h2>
+    </div>
+    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
+      <table class="table">
+        <thead><tr><th>Donnees</th><th class="nombre">Enregistrements</th></tr></thead>
+        <tbody>
+          {% set maxi = volumetrie|map(attribute='lignes')|max %}
+          {% for ligne in volumetrie %}
+          <tr>
+            <td data-libelle="Donnees">{{ ligne.libelle }}</td>
+            <td class="nombre" data-libelle="Enregistrements">{{ ligne.lignes }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Structures les plus actives</h2>
+    </div>
+    <div class="carte-corps">
+      {% if structures %}
+      <figure data-graphique="classement" style="margin:0">
+        <script type="application/json">
+          {"lignes": [
+            {% for s in structures[:8] %}
+            {"libelle": {{ s.nomStructure|tojson }}, "valeur": {{ s.nbConsultations }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ], "largeurLibelle": 320}
+        </script>
+      </figure>
+      {% else %}{{ m.etat_vide("Aucune activite enregistree") }}{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

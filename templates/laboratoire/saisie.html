@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('laboratoire.file_attente') }}">File d'attente</a>
+  <span>/</span><span>{{ examen.libelleExamen }}</span>
+</p>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Resultat de l'examen</h2>
+      {{ m.etiquette_statut(examen.statutExamen) }}
+    </div>
+    <div class="carte-corps">
+      {{ m.bloc_erreurs(erreurs) }}
+
+      <form method="post" class="formulaire" novalidate>
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+
+        <div class="champ">
+          <label for="valeurResultat">
+            Valeur mesuree
+            {% if examen.uniteMesure %}({{ examen.uniteMesure }}){% endif %}
+          </label>
+          <input type="number" id="valeurResultat" name="valeurResultat"
+                 step="0.001" inputmode="decimal"
+                 {{ 'required' if examen.uniteMesure }}
+                 placeholder="{{ examen.uniteMesure or 'sans objet pour cet examen' }}">
+          <span class="champ-aide">
+            {% if examen.uniteMesure %}
+              Cet examen attend une valeur chiffree en {{ examen.uniteMesure }}.
+            {% else %}
+              Cet examen est qualitatif : la valeur chiffree est facultative.
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="champ">
+          <label for="interpretation" class="champ-obligatoire">Interpretation</label>
+          <select id="interpretation" name="interpretation" required>
+            <option value="">Choisir</option>
+            {% for valeur in interpretations %}
+            <option value="{{ valeur }}">{{ valeur|lisible }}</option>
+            {% endfor %}
+          </select>
+          <span class="champ-aide" id="aide-interpretation"></span>
+        </div>
+
+        <div class="actions-formulaire">
+          <button type="submit" class="bouton bouton-primaire"
+                  {{ 'disabled' if examen.statutExamen != 'EN_ATTENTE' }}>
+            Enregistrer le resultat
+          </button>
+          <a class="bouton bouton-secondaire"
+             href="{{ url_for('laboratoire.file_attente') }}">Annuler</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside style="display:grid;gap:1rem;align-content:start">
+    <section class="carte">
+      <div class="carte-entete"><h2>Demande</h2></div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Examen</dt><dd>{{ examen.libelleExamen }}</dd>
+          <dt>Categorie</dt><dd>{{ examen.categorieExamen|lisible }}</dd>
+          <dt>Tarif</dt><dd>{{ examen.tarifExamen|montant }}</dd>
+          <dt>Patient</dt>
+          <dd>{{ examen.prenomPatient }} {{ examen.nomPatient }}<br>
+            <span class="petit mono faible">{{ examen.idPatient }}</span></dd>
+          <dt>Naissance</dt><dd>{{ examen.dateNaissPatient|date_fr(true) }}</dd>
+          <dt>Consultation</dt>
+          <dd class="mono petit">{{ examen.idConsultation }}</dd>
+          <dt>Demandee le</dt><dd>{{ examen.dateHeureConsult|heure_fr }}</dd>
+        </dl>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

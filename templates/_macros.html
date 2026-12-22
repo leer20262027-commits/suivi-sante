@@ -1,0 +1,116 @@
+{# =====================================================================
+   Composants reutilisables.
+   Centraliser les etiquettes d'etat evite qu'un meme statut s'affiche
+   de deux facons differentes selon l'ecran.
+   ===================================================================== #}
+
+{% macro tuile(valeur, libelle, detail=None, variante='') %}
+<div class="tuile {{ variante }}">
+  <span class="tuile-libelle">{{ libelle }}</span>
+  <span class="tuile-valeur">{{ '{:,}'.format(valeur|int).replace(',', ' ') if valeur is not none else '-' }}</span>
+  {% if detail %}<span class="tuile-detail">{{ detail }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+
+{% macro etiquette_statut(statut) %}
+{% if statut == 'REALISE' %}
+  <span class="etiquette etiquette-succes">Realise</span>
+{% elif statut == 'EN_ATTENTE' %}
+  <span class="etiquette etiquette-alerte">En attente</span>
+{% elif statut == 'ANNULE' %}
+  <span class="etiquette">Annule</span>
+{% else %}
+  <span class="etiquette">{{ statut|lisible }}</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro etiquette_interpretation(valeur) %}
+{% if valeur == 'POSITIF' %}
+  <span class="etiquette etiquette-danger">Positif</span>
+{% elif valeur == 'NEGATIF' %}
+  <span class="etiquette etiquette-succes">Negatif</span>
+{% elif valeur == 'NORMAL' %}
+  <span class="etiquette etiquette-succes">Normal</span>
+{% elif valeur == 'ANORMAL' %}
+  <span class="etiquette etiquette-alerte">Anormal</span>
+{% elif valeur == 'NON_CONCLUANT' %}
+  <span class="etiquette etiquette-info">Non concluant</span>
+{% else %}
+  <span class="faible">-</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro etiquette_diagnostic(type_diagnostic) %}
+{% if type_diagnostic == 'PRINCIPAL' %}
+  <span class="etiquette etiquette-primaire">Principal</span>
+{% elif type_diagnostic == 'SECONDAIRE' %}
+  <span class="etiquette etiquette-info">Secondaire</span>
+{% else %}
+  <span class="etiquette etiquette-alerte">Suspicion</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro etiquette_type_consultation(type_consultation) %}
+{% if type_consultation == 'URGENCE' %}
+  <span class="etiquette etiquette-danger">Urgence</span>
+{% elif type_consultation == 'PREMIERE_VISITE' %}
+  <span class="etiquette etiquette-primaire">Premiere visite</span>
+{% else %}
+  <span class="etiquette">Suivi</span>
+{% endif %}
+{% endmacro %}
+
+
+{% macro etat_vide(titre, texte=None, icone='dossier') %}
+<div class="etat-vide">
+  <svg aria-hidden="true"><use href="#i-{{ icone }}"></use></svg>
+  <p class="etat-vide-titre">{{ titre }}</p>
+  {% if texte %}<p class="petit">{{ texte }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+
+{% macro bloc_erreurs(erreurs, titre="Corrigez les points suivants") %}
+{% if erreurs %}
+<div class="message message-erreur" role="alert">
+  <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
+  <div>
+    <strong>{{ titre }}</strong>
+    <ul>{% for erreur in erreurs %}<li>{{ erreur }}</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+
+{% macro barre_part(valeur, maximum) %}
+<span class="barre-part" aria-hidden="true">
+  <span style="width: {{ (100 * valeur / maximum)|round(1) if maximum else 0 }}%"></span>
+</span>
+{% endmacro %}
+
+
+{% macro periode(debut, fin, action) %}
+<form class="barre-recherche sans-impression" method="get" action="{{ action }}">
+  <div class="champ">
+    <label for="debut">Du</label>
+    <input type="date" id="debut" name="debut" value="{{ debut }}">
+  </div>
+  <div class="champ">
+    <label for="fin">Au</label>
+    <input type="date" id="fin" name="fin" value="{{ fin }}">
+  </div>
+  <button type="submit" class="bouton bouton-secondaire">Appliquer</button>
+</form>
+{% endmacro %}
+
+
+{% macro lien_retour(url, libelle) %}
+<a class="bouton bouton-discret bouton-petit" href="{{ url }}">
+  <svg aria-hidden="true"><use href="#i-retour"></use></svg> {{ libelle }}
+</a>
+{% endmacro %}

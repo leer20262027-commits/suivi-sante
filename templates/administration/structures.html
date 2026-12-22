@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Offre de soins</h2>
+    <span class="petit faible" id="compteur-structures">
+      {{ structures|length }} structures
+    </span>
+  </div>
+  <div class="carte-corps serre">
+    <div class="champ">
+      <label for="filtre">Filtrer</label>
+      <input type="search" id="filtre" data-filtre="#table-structures"
+             data-compteur="#compteur-structures"
+             placeholder="Nom, type, region...">
+    </div>
+  </div>
+
+  <div class="table-enveloppe">
+    <table class="table adaptative" id="table-structures">
+      <thead>
+        <tr>
+          <th>Code</th><th>Structure</th><th>Type</th><th>Lieu</th>
+          <th>Statut</th><th class="nombre">Services</th>
+          <th>Rattachee a</th><th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in structures %}
+        <tr>
+          <td class="mono compact" data-libelle="Code">{{ s.codeStructure }}</td>
+          <td data-libelle="Structure">
+            <span class="table-titre-ligne">{{ s.nomStructure }}</span>
+            <span class="table-sous-ligne">{{ s.adresseStructure or '' }}</span>
+          </td>
+          <td class="petit" data-libelle="Type">
+            {{ s.libelleType }}
+            <span class="table-sous-ligne">niveau {{ s.niveauPyramide }}</span>
+          </td>
+          <td class="petit" data-libelle="Lieu">{{ s.nomDepartement }}<br>
+            <span class="table-sous-ligne">{{ s.nomRegion }}</span></td>
+          <td data-libelle="Statut">
+            <span class="etiquette {{ 'etiquette-primaire' if s.statutJuridique == 'PUBLIC' else 'etiquette-info' }}">
+              {{ s.statutJuridique|lisible }}
+            </span>
+          </td>
+          <td class="nombre" data-libelle="Services">{{ s.nbServices }}</td>
+          <td class="petit" data-libelle="Rattachee a">{{ s.structureDeReference or '-' }}</td>
+          <td class="action">
+            <a class="bouton bouton-secondaire bouton-petit"
+               href="{{ url_for('administration.fiche_structure', code_structure=s.codeStructure) }}">
+              Ouvrir
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

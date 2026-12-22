@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<a class="bouton bouton-primaire" href="{{ url_for('administration.nouvel_utilisateur') }}">
+  <svg aria-hidden="true"><use href="#i-plus"></use></svg> Nouveau compte
+</a>
+{% endblock %}
+
+{% block contenu %}
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Les cinq profils</h2>
+  </div>
+  <div class="carte-corps">
+    <div class="grille grille-3">
+      {% for profil in profils %}
+      <div class="tuile" style="gap:.4rem">
+        <span class="tuile-libelle">{{ profil.codeProfil }}</span>
+        <span style="font-size:var(--t-lg);font-weight:620">{{ profil.libelleProfil }}</span>
+        <span class="tuile-detail">{{ profil.descriptionP }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Comptes</h2>
+    <span class="petit faible">{{ utilisateurs|length }} comptes</span>
+  </div>
+  <div class="table-enveloppe defilante">
+    <table class="table adaptative">
+      <thead>
+        <tr>
+          <th>Identifiant</th><th>Nom</th><th>Profil</th><th>Rattachement</th>
+          <th>Etat</th><th>Derniere connexion</th><th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in utilisateurs %}
+        <tr>
+          <td class="mono compact" data-libelle="Identifiant">{{ u.login }}</td>
+          <td data-libelle="Nom">
+            <span class="table-titre-ligne">{{ u.nomComplet }}</span>
+            {% if u.matricule %}
+            <span class="table-sous-ligne mono">{{ u.matricule }}</span>
+            {% endif %}
+          </td>
+          <td data-libelle="Profil"><span class="etiquette etiquette-primaire">{{ u.libelleProfil }}</span></td>
+          <td class="petit" data-libelle="Rattachement">
+            {% if u.nomStructure %}
+              {{ u.libelleService or '' }}
+              <span class="table-sous-ligne">{{ u.nomStructure }}</span>
+            {% else %}
+              <span class="faible">perimetre national</span>
+            {% endif %}
+          </td>
+          <td data-libelle="Etat">
+            {% if u.actif %}
+            <span class="etiquette etiquette-succes">Actif</span>
+            {% else %}
+            <span class="etiquette etiquette-danger">Desactive</span>
+            {% endif %}
+          </td>
+          <td class="compact petit" data-libelle="Derniere connexion">{{ u.derniereConnex|heure_fr }}</td>
+          <td class="action">
+            <form method="post" style="display:inline"
+                  data-confirmer="{{ 'Desactiver ce compte ?' if u.actif else 'Reactiver ce compte ?' }}"
+                  action="{{ url_for('administration.basculer_utilisateur', id_utilisateur=u.idUtilisateur) }}">
+              <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+              <button type="submit" class="bouton bouton-secondaire bouton-petit">
+                {{ 'Desactiver' if u.actif else 'Reactiver' }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

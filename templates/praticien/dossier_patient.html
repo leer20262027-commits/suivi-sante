@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('praticien.liste_patients') }}">Patients</a>
+  <span>/</span><span class="mono">{{ patient.idPatient }}</span>
+</p>
+{% endblock %}
+
+{% block actions_entete %}
+<a class="bouton bouton-primaire"
+   href="{{ url_for('praticien.nouvelle_consultation', id_patient=patient.idPatient) }}">
+  <svg aria-hidden="true"><use href="#i-plus"></use></svg> Nouvelle consultation
+</a>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Historique des consultations</h2>
+      <span class="petit faible">{{ consultations|length }} venue{{ 's' if consultations|length > 1 }}</span>
+    </div>
+    <div class="carte-corps">
+      {% if consultations %}
+      <div class="chronologie">
+        {% for c in consultations %}
+        <article class="chrono-item">
+          <span class="chrono-marque" aria-hidden="true"></span>
+          <div class="chrono-corps">
+            <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+              <span class="gras">{{ c.dateHeureConsult|heure_fr }}</span>
+              {{ m.etiquette_type_consultation(c.typeConsultation) }}
+            </div>
+            <p>{{ c.motifConsultation }}</p>
+            {% if c.diagnosticPrincipal %}
+            <p class="petit">
+              <span class="surtitre">Diagnostic principal</span><br>
+              {{ c.diagnosticPrincipal }}
+            </p>
+            {% endif %}
+            <p class="petit faible">
+              {{ c.prenomPraticien }} {{ c.nomPraticien }} -
+              {{ c.libelleService }}, {{ c.nomStructure }}
+              {% if c.temperature %} - {{ c.temperature }} degres{% endif %}
+            </p>
+            <p>
+              <a class="bouton bouton-secondaire bouton-petit"
+                 href="{{ url_for('praticien.consultation', id_consultation=c.idConsultation) }}">
+                Ouvrir la consultation
+              </a>
+            </p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+        {{ m.etat_vide("Aucune consultation",
+                       "Ce patient n'a encore jamais ete recu.") }}
+      {% endif %}
+    </div>
+  </section>
+
+  <aside style="display:grid;gap:1rem;align-content:start">
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>{{ patient.prenomPatient }} {{ patient.nomPatient }}</h2>
+      </div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Identifiant</dt><dd class="mono">{{ patient.idPatient }}</dd>
+          <dt>Age</dt><dd>{{ patient.age }} an{{ 's' if patient.age > 1 }}</dd>
+          <dt>Sexe</dt>
+          <dd>{{ 'Masculin' if patient.sexePatient == 'M' else 'Feminin' }}</dd>
+          <dt>Naissance</dt><dd>{{ patient.dateNaissPatient|date_fr }}</dd>
+          <dt>Telephone</dt><dd class="mono">{{ patient.telPatient or '-' }}</dd>
+          <dt>Residence</dt>
+          <dd>{{ patient.nomDepartement }}<br>
+            <span class="petit faible">{{ patient.nomRegion }}</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    {% if not affectation %}
+    <div class="message message-alerte">
+      <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
+      <span>Votre compte n'a pas d'affectation en cours : vous ne pourrez pas
+        enregistrer de consultation.</span>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

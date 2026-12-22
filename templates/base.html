@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SuiviSante - suivi des consultations et des patients dans les structures de sante. Projet de bases de donnees, ENSAE Senegal.">
+<meta name="color-scheme" content="light dark">
+<title>{% block titre_page %}{{ titre|default('Accueil') }} - {{ nom_application }}{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/suivisante.css') }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a5c51'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="saut-contenu" href="#contenu-principal">Aller au contenu</a>
+
+{# ------------------------------------------------------------------
+   Jeu d'icones : des symboles SVG definis une fois, reutilises partout
+   avec <use>. Pas de police d'icones a telecharger.
+   ------------------------------------------------------------------ #}
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-hopital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M12 9v6M9 12h6"/><path d="M2 21h20"/></symbol>
+  <symbol id="i-equipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 20a6 6 0 0 0-3-5.2"/></symbol>
+  <symbol id="i-livre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v4H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+  <symbol id="i-cle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/></symbol>
+  <symbol id="i-bouclier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v6c0 5-3.4 9.2-8 10.5-4.6-1.3-8-5.5-8-10.5v-6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-graphique" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.5" y="7" width="3.5" height="11" rx="1"/><rect x="16" y="13" width="3.5" height="5" rx="1"/></symbol>
+  <symbol id="i-personnes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-dossier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-fiole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v7L4.5 18A2.5 2.5 0 0 0 6.8 21.5h10.4A2.5 2.5 0 0 0 19.5 18L15 9V2"/><path d="M8 2h8M6.6 14h10.8"/></symbol>
+  <symbol id="i-virus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></symbol>
+  <symbol id="i-recherche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l6 6-6 6M4 12h16"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6M20 12H4"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-alerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17H2.5z"/><path d="M12 9.5v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.1"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-impression" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><path d="M7 19H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="15" width="10" height="6" rx="1"/></symbol>
+  <symbol id="i-pilule" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.2 8.2l7.6 7.6"/></symbol>
+</svg>
+
+{% if compte %}
+<div class="application">
+
+  {# ----------------------------------------------------- barre laterale #}
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="{{ url_for('auth.racine') }}">
+      <span class="marque-sigle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <span class="marque-texte">
+        <span class="marque-nom">{{ nom_application }}</span>
+        <span class="marque-sous">{{ sous_titre }}</span>
+      </span>
+    </a>
+
+    <div class="navigation">
+      <p class="navigation-titre">{{ compte.libelleProfil }}</p>
+      {% for entree in menu %}
+      <a class="lien-nav" href="{{ entree.url }}"
+         {% if entree.actif %}aria-current="page"{% endif %}>
+        <svg aria-hidden="true"><use href="#i-{{ entree.icone }}"></use></svg>
+        {{ entree.libelle }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="barre-pied">
+      <a class="lien-nav" href="{{ url_for('auth.mon_compte') }}"
+         style="padding-left:0;padding-right:0">
+        <svg aria-hidden="true"><use href="#i-personnes"></use></svg>
+        Mon compte
+      </a>
+      <form method="post" action="{{ url_for('auth.deconnexion') }}">
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+        <button type="submit" class="bouton bouton-discret bouton-petit"
+                style="color:inherit;padding-left:0">Se deconnecter</button>
+      </form>
+      <p class="minuscule" style="margin-top:.4rem;opacity:.8">
+        {{ etablissement }}<br>version {{ version }}
+      </p>
+    </div>
+  </nav>
+
+  {# ----------------------------------------------------------- contenu #}
+  <div>
+    <header class="entete">
+      <button type="button" class="bouton bouton-secondaire bouton-icone bascule-barre"
+              data-bascule-barre aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+
+      <div class="entete-titre">
+        {% block fil %}{% endblock %}
+        <h1>{{ titre|default('Tableau de bord') }}</h1>
+      </div>
+
+      <div class="entete-actions">
+        {% block actions_entete %}{% endblock %}
+        <button type="button" class="bouton bouton-secondaire bouton-icone"
+                data-bascule-theme aria-pressed="false"
+                aria-label="Changer de theme">
+          <svg aria-hidden="true"><use href="#i-lune"></use></svg>
+        </button>
+        <span class="compte-bloc">
+          <span class="compte-pastille" aria-hidden="true">
+            {{ compte.nomComplet[:1]|upper }}
+          </span>
+          <span class="compte-detail">
+            <span class="compte-nom">{{ compte.nomComplet }}</span>
+            <span class="compte-profil">{{ compte.libelleProfil }}</span>
+          </span>
+        </span>
+      </div>
+    </header>
+
+    <main class="contenu" id="contenu-principal">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="messages" role="status">
+          {% for categorie, message in messages %}
+          <div class="message message-{{ categorie }}">
+            <svg aria-hidden="true"><use href="#i-{{ 'coche' if categorie == 'succes' else ('alerte' if categorie in ('erreur','alerte') else 'info') }}"></use></svg>
+            <span>{{ message }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block contenu %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+  {% block hors_session %}{% endblock %}
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/suivisante.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/graphiques.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

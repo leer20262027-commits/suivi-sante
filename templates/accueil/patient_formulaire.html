@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('accueil.liste_patients') }}">Patients</a>
+  <span>/</span>
+  <span>{{ 'Nouvelle fiche' if mode == 'creation' else 'Modification' }}</span>
+</p>
+{% endblock %}
+
+{% block contenu %}
+<div style="max-width:720px">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Identite du patient</h2>
+      <span class="jeton">{{ prochain_id }}</span>
+    </div>
+    <div class="carte-corps">
+      {{ m.bloc_erreurs(erreurs) }}
+
+      <form method="post" class="formulaire" novalidate>
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+
+        <div class="formulaire-grille">
+          <div class="champ">
+            <label for="prenom" class="champ-obligatoire">Prenom</label>
+            <input type="text" id="prenom" name="prenom" required maxlength="50"
+                   value="{{ donnees.prenom|default('') }}" autocapitalize="words">
+          </div>
+          <div class="champ">
+            <label for="nom" class="champ-obligatoire">Nom</label>
+            <input type="text" id="nom" name="nom" required maxlength="50"
+                   value="{{ donnees.nom|default('') }}" autocapitalize="words">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="champ-obligatoire">Sexe</legend>
+          <div class="choix-ligne">
+            <label class="choix">
+              <input type="radio" name="sexe" value="M" required
+                     {{ 'checked' if donnees.sexe == 'M' }}> Masculin
+            </label>
+            <label class="choix">
+              <input type="radio" name="sexe" value="F" required
+                     {{ 'checked' if donnees.sexe == 'F' }}> Feminin
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="formulaire-grille">
+          <div class="champ">
+            <label for="dateNaissance" class="champ-obligatoire">Date de naissance</label>
+            <input type="date" id="dateNaissance" name="dateNaissance" required
+                   value="{{ donnees.dateNaissance|default('') }}">
+          </div>
+          <div class="champ">
+            <label for="telephone">Telephone</label>
+            <input type="tel" id="telephone" name="telephone" maxlength="20"
+                   inputmode="numeric" value="{{ donnees.telephone|default('') }}"
+                   placeholder="77 123 45 67">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="codeDepartement" class="champ-obligatoire">
+            Departement de residence
+          </label>
+          <select id="codeDepartement" name="codeDepartement" required>
+            <option value="">Choisir un departement</option>
+            {% for d in departements %}
+            <option value="{{ d.codeDepartement }}"
+              {{ 'selected' if donnees.codeDepartement == d.codeDepartement }}>
+              {{ d.nomDepartement }} ({{ d.nomRegion }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="adresse">Adresse precise</label>
+          <input type="text" id="adresse" name="adresse" maxlength="120"
+                 value="{{ donnees.adresse|default('') }}"
+                 placeholder="Quartier, rue, reperes">
+        </div>
+
+        <div class="actions-formulaire">
+          <button type="submit" class="bouton bouton-primaire">
+            {{ 'Enregistrer le patient' if mode == 'creation' else 'Enregistrer les modifications' }}
+          </button>
+          <a class="bouton bouton-secondaire"
+             href="{{ url_for('accueil.fiche_patient', id_patient=patient.idPatient) if patient else url_for('accueil.liste_patients') }}">
+            Annuler
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('praticien.dossier_patient', id_patient=c.idPatient) }}">
+    {{ c.prenomPatient }} {{ c.nomPatient }}</a>
+  <span>/</span><span class="mono">{{ c.idConsultation }}</span>
+</p>
+{% endblock %}
+
+{% block actions_entete %}
+<a class="bouton bouton-secondaire"
+   href="{{ url_for('praticien.ordonnance', id_consultation=c.idConsultation) }}">
+  <svg aria-hidden="true"><use href="#i-impression"></use></svg> Ordonnance
+</a>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <div style="display:grid;gap:1.5rem;min-width:0">
+
+    {# ---------------------------------------------------- diagnostics #}
+    <section class="carte" id="diagnostics">
+      <div class="carte-entete">
+        <h2>Diagnostics</h2>
+        {% if a_un_principal %}
+        <span class="etiquette etiquette-succes">Diagnostic principal pose</span>
+        {% else %}
+        <span class="etiquette etiquette-alerte">Diagnostic principal manquant</span>
+        {% endif %}
+      </div>
+
+      {% if diagnostics %}
+      <div class="table-enveloppe">
+        <table class="table adaptative">
+          <thead>
+            <tr><th>Code CIM-10</th><th>Maladie</th><th>Type</th>
+                <th>Gravite</th><th class="action"></th></tr>
+          </thead>
+          <tbody>
+            {% for d in diagnostics %}
+            <tr>
+              <td class="mono compact" data-libelle="Code CIM-10">{{ d.codeCIM }}</td>
+              <td data-libelle="Maladie">
+                <span class="table-titre-ligne">{{ d.libelleMaladie }}</span>
+                <span class="table-sous-ligne">{{ d.chapitreCIM }}</span>
+                {% if d.declarObligatoire %}
+                <span class="etiquette etiquette-danger">Declaration obligatoire</span>
+                {% endif %}
+              </td>
+              <td data-libelle="Type">{{ m.etiquette_diagnostic(d.typeDiagnostic) }}</td>
+              <td class="petit" data-libelle="Gravite">{{ d.stadeGravite|lisible }}</td>
+              <td class="action">
+                <form method="post" style="display:inline"
+                      action="{{ url_for('praticien.supprimer_diagnostic', id_consultation=c.idConsultation, code_cim=d.codeCIM) }}">
+                  <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+                  <button type="submit" class="bouton bouton-discret bouton-petit">
+                    Retirer
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        {{ m.etat_vide("Aucun diagnostic pose", "Ajoutez au moins le diagnostic principal.", "virus") }}
+      {% endif %}
+
+      <div class="carte-pied" style="background:var(--surface)">
+        <form method="post" class="barre-recherche"
+              action="{{ url_for('praticien.ajouter_diagnostic', id_consultation=c.idConsultation) }}">
+          <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+          <div class="champ" style="flex:2 1 260px">
+            <label for="codeCIM">Maladie (CIM-10)</label>
+            <select id="codeCIM" name="codeCIM" required>
+              <option value="">Choisir une maladie</option>
+              {% for maladie in maladies %}
+              <option value="{{ maladie.codeCIM }}">
+                {{ maladie.codeCIM }} - {{ maladie.libelleMaladie }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="champ">
+            <label for="typeDiagnostic">Type</label>
+            <select id="typeDiagnostic" name="typeDiagnostic">
+              {% for t in types_diagnostic %}
+              <option value="{{ t }}"
+                {{ 'selected' if (t == 'SECONDAIRE' and a_un_principal) or (t == 'PRINCIPAL' and not a_un_principal) }}>
+                {{ t|lisible }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="champ">
+            <label for="stadeGravite">Gravite</label>
+            <select id="stadeGravite" name="stadeGravite">
+              {% for s in stades %}
+              <option value="{{ s }}">{{ s|lisible }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="bouton bouton-primaire">Ajouter</button>
+        </form>
+      </div>
+    </section>
+
+    {# --------------------------------------------------- prescriptions #}
+    <section class="carte" id="ordonnance">
+      <div class="carte-entete">
+        <h2>Ordonnance</h2>
+        <span class="petit faible">{{ prescriptions|length }} ligne{{ 's' if prescriptions|length > 1 }}</span>
+      </div>
+
+      {% if prescriptions %}
+      <div class="table-enveloppe">
+        <table class="table adaptative">
+          <thead>
+            <tr><th>Medicament</th><th>Forme</th><th>Posologie</th>
+                <th class="nombre">Duree</th><th class="nombre">Quantite</th>
+                <th class="action"></th></tr>
+          </thead>
+          <tbody>
+            {% for p in prescriptions %}
+            <tr>
+              <td data-libelle="Medicament">
+                <span class="table-titre-ligne">{{ p.dci }}</span>
+                <span class="table-sous-ligne">
+                  {{ p.nomCommercial or '' }} {{ p.dosage or '' }}
+                  {% if p.medicEssentiel %}
+                  <span class="etiquette etiquette-succes">Essentiel</span>
+                  {% endif %}
+                </span>
+              </td>
+              <td class="petit" data-libelle="Forme">{{ p.formeGalenique|lisible }}</td>
+              <td data-libelle="Posologie">{{ p.posologie }}</td>
+              <td class="nombre" data-libelle="Duree">{{ p.dureeTraitement }} j</td>
+              <td class="nombre" data-libelle="Quantite">{{ p.quantitePrescrite }}</td>
+              <td class="action">
+                <form method="post" style="display:inline"
+                      action="{{ url_for('praticien.supprimer_prescription', id_consultation=c.idConsultation, code_medicament=p.codeMedicament) }}">
+                  <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+                  <button type="submit" class="bouton bouton-discret bouton-petit">
+                    Retirer
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        {{ m.etat_vide("Aucune prescription", "Ajoutez les medicaments prescrits.", "pilule") }}
+      {% endif %}
+
+      <div class="carte-pied" style="background:var(--surface)">
+        <form method="post" class="barre-recherche"
+              action="{{ url_for('praticien.ajouter_prescription', id_consultation=c.idConsultation) }}">
+          <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+          <div class="champ" style="flex:2 1 220px">
+            <label for="codeMedicament">Medicament</label>
+            <select id="codeMedicament" name="codeMedicament" required>
+              <option value="">Choisir un medicament</option>
+              {% for med in medicaments %}
+              <option value="{{ med.codeMedicament }}">
+                {{ med.dci }}{% if med.dosage %} {{ med.dosage }}{% endif %}
+                ({{ med.formeGalenique|lisible }}){{ ' - essentiel' if med.medicEssentiel }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="champ" style="flex:2 1 200px">
+            <label for="posologie">Posologie</label>
+            <input type="text" id="posologie" name="posologie" required
+                   maxlength="80" placeholder="1 comprime matin et soir">
+          </div>
+          <div class="champ" style="flex:0 1 110px">
+            <label for="dureeTraitement">Duree (j)</label>
+            <input type="number" id="dureeTraitement" name="dureeTraitement"
+                   required min="1" max="365" value="5">
+          </div>
+          <div class="champ" style="flex:0 1 110px">
+            <label for="quantitePrescrite">Quantite</label>
+            <input type="number" id="quantitePrescrite" name="quantitePrescrite"
+                   required min="1" max="500" value="10">
+          </div>
+          <button type="submit" class="bouton bouton-primaire">Ajouter</button>
+        </form>
+      </div>
+    </section>
+
+    {# --------------------------------------------------------- examens #}
+    <section class="carte" id="examens">
+      <div class="carte-entete">
+        <h2>Examens complementaires</h2>
+      </div>
+
+      {% if examens %}
+      <div class="table-enveloppe">
+        <table class="table adaptative">
+          <thead>
+            <tr><th>Examen</th><th>Statut</th><th>Resultat</th>
+                <th>Interpretation</th><th class="action"></th></tr>
+          </thead>
+          <tbody>
+            {% for e in examens %}
+            <tr>
+              <td data-libelle="Examen">
+                <span class="table-titre-ligne">{{ e.libelleExamen }}</span>
+                <span class="table-sous-ligne">{{ e.categorieExamen|lisible }}
+                  - {{ e.tarifExamen|montant }}</span>
+              </td>
+              <td data-libelle="Statut">{{ m.etiquette_statut(e.statutExamen) }}</td>
+              <td class="chiffres" data-libelle="Resultat">
+                {% if e.valeurResultat is not none %}
+                  {{ e.valeurResultat }} {{ e.uniteMesure or '' }}
+                {% else %}<span class="faible">-</span>{% endif %}
+              </td>
+              <td data-libelle="Interpretation">{{ m.etiquette_interpretation(e.interpretation) }}</td>
+              <td class="action">
+                {% if e.statutExamen == 'EN_ATTENTE' %}
+                <form method="post" style="display:inline"
+                      action="{{ url_for('praticien.annuler_examen', id_consultation=c.idConsultation, code_examen=e.codeExamen) }}">
+                  <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+                  <button type="submit" class="bouton bouton-discret bouton-petit">
+                    Annuler
+                  </button>
+                </form>
+                {% elif e.dateRealisation %}
+                <span class="petit faible">{{ e.dateRealisation|heure_fr }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        {{ m.etat_vide("Aucun examen demande", none, "fiole") }}
+      {% endif %}
+
+      <div class="carte-pied" style="background:var(--surface)">
+        <form method="post" class="barre-recherche"
+              action="{{ url_for('praticien.demander_examen', id_consultation=c.idConsultation) }}">
+          <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+          <div class="champ" style="flex:2 1 260px">
+            <label for="codeExamen">Examen a demander</label>
+            <select id="codeExamen" name="codeExamen" required>
+              <option value="">Choisir un examen</option>
+              {% for examen in types_examen %}
+              <option value="{{ examen.codeExamen }}">
+                {{ examen.libelleExamen }} ({{ examen.categorieExamen|lisible }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="bouton bouton-primaire">Demander</button>
+        </form>
+        <p class="champ-aide" style="margin-top:.5rem">
+          L'examen demande apparait immediatement dans la file d'attente du
+          laboratoire de cette structure.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  {# --------------------------------------------------------- colonne #}
+  <aside style="display:grid;gap:1rem;align-content:start">
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>Consultation</h2>
+        {{ m.etiquette_type_consultation(c.typeConsultation) }}
+      </div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Patient</dt>
+          <dd>{{ c.prenomPatient }} {{ c.nomPatient }}<br>
+            <span class="petit mono faible">{{ c.idPatient }}</span></dd>
+          <dt>Date</dt><dd>{{ c.dateHeureConsult|heure_fr }}</dd>
+          <dt>Motif</dt><dd>{{ c.motifConsultation }}</dd>
+          <dt>Praticien</dt>
+          <dd>{{ c.prenomPraticien }} {{ c.nomPraticien }}<br>
+            <span class="petit faible">{{ c.categoriePrat|lisible }}</span></dd>
+          <dt>Lieu</dt>
+          <dd>{{ c.libelleService }}<br>
+            <span class="petit faible">{{ c.nomStructure }}</span></dd>
+          <dt>Cout</dt><dd>{{ c.coutConsultation|montant }}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-entete"><h2>Constantes</h2></div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Temperature</dt>
+          <dd class="chiffres">{{ (c.temperature ~ ' degres') if c.temperature else '-' }}</dd>
+          <dt>Poids</dt>
+          <dd class="chiffres">{{ (c.poids ~ ' kg') if c.poids else '-' }}</dd>
+          <dt>Taille</dt>
+          <dd class="chiffres">{{ (c.taille ~ ' m') if c.taille else '-' }}</dd>
+          <dt>IMC</dt>
+          <dd class="chiffres">
+            {% if c.imc %}{{ c.imc }}
+              <span class="petit faible">calcule</span>
+            {% else %}-{% endif %}
+          </dd>
+          <dt>Tension</dt>
+          <dd class="chiffres">
+            {% if c.tensionSyst %}{{ c.tensionSyst }} / {{ c.tensionDiast }} mmHg
+            {% else %}-{% endif %}
+          </dd>
+        </dl>
+        {% if c.observation %}
+        <div>
+          <p class="surtitre">Observation</p>
+          <p class="petit">{{ c.observation }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

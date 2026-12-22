@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+{% if structure %}
+<div class="message message-info">
+  <svg aria-hidden="true"><use href="#i-info"></use></svg>
+  <span>Laboratoire de <strong>{{ structure.nomStructure }}</strong>.
+    Cette file ne contient que les examens demandes dans cette structure.</span>
+</div>
+{% endif %}
+
+<div class="grille grille-4">
+  {{ m.tuile(examens|length, "Examens a realiser", "file d'attente",
+             "alerte" if examens else "succes") }}
+</div>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>File d'attente</h2>
+    <span class="petit faible">triee par anciennete de la demande</span>
+  </div>
+
+  {% if examens %}
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr>
+          <th>Demande le</th><th>Patient</th><th class="nombre">Age</th>
+          <th>Examen</th><th>Unite attendue</th><th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in examens %}
+        <tr>
+          <td class="compact" data-libelle="Demande le">{{ e.dateHeureConsult|heure_fr }}</td>
+          <td data-libelle="Patient">
+            <span class="table-titre-ligne">{{ e.prenomPatient }} {{ e.nomPatient }}</span>
+            <span class="table-sous-ligne mono">{{ e.idPatient }}
+              - {{ 'M' if e.sexePatient == 'M' else 'F' }}</span>
+          </td>
+          <td class="nombre" data-libelle="Age">{{ e.age }}</td>
+          <td data-libelle="Examen">
+            <span class="table-titre-ligne">{{ e.libelleExamen }}</span>
+            <span class="table-sous-ligne">{{ e.categorieExamen|lisible }}</span>
+          </td>
+          <td class="petit" data-libelle="Unite attendue">{{ e.uniteMesure or 'resultat qualitatif' }}</td>
+          <td class="action">
+            <a class="bouton bouton-primaire bouton-petit"
+               href="{{ url_for('laboratoire.saisir', id_consultation=e.idConsultation, code_examen=e.codeExamen) }}">
+              Saisir
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {{ m.etat_vide("Aucun examen en attente",
+                   "Tous les examens demandes dans cette structure ont ete traites.",
+                   "coche") }}
+  {% endif %}
+</section>
+{% endblock %}

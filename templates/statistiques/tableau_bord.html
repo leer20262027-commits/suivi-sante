@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<a class="bouton bouton-secondaire"
+   href="{{ url_for('statistiques.export_csv', debut=debut, fin=fin) }}">
+  Exporter en CSV
+</a>
+{% endblock %}
+
+{% block contenu %}
+{{ m.periode(debut, fin, url_for('statistiques.tableau_bord')) }}
+
+<div class="grille grille-4">
+  {{ m.tuile(indicateurs.nbStructures, "Structures", "dans la base") }}
+  {{ m.tuile(indicateurs.nbPraticiens, "Praticiens", "personnel soignant") }}
+  {{ m.tuile(indicateurs.nbPatients, "Patients", "fiches enregistrees") }}
+  {{ m.tuile(indicateurs.nbConsultations, "Consultations", "toutes periodes") }}
+</div>
+
+{% if alertes %}
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Veille sanitaire</h2>
+    <span class="etiquette etiquette-danger">
+      {{ alertes|length }} foyer{{ 's' if alertes|length > 1 }} sur 30 jours
+    </span>
+  </div>
+  <div class="carte-corps serre">
+    <p class="petit doux">
+      Maladies a declaration obligatoire diagnostiquees au cours des trente
+      derniers jours.
+    </p>
+  </div>
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr><th>Code</th><th>Maladie</th><th>Region</th><th>Structure</th>
+            <th class="nombre">Cas</th><th>Dernier cas</th></tr>
+      </thead>
+      <tbody>
+        {% for a in alertes[:10] %}
+        <tr>
+          <td class="mono compact" data-libelle="Code">{{ a.codeCIM }}</td>
+          <td class="table-titre-ligne" data-libelle="Maladie">{{ a.libelleMaladie }}</td>
+          <td data-libelle="Region">{{ a.nomRegion }}</td>
+          <td class="petit" data-libelle="Structure">{{ a.nomStructure }}</td>
+          <td class="nombre" data-libelle="Cas">{{ a.nbCas }}</td>
+          <td class="compact petit" data-libelle="Dernier cas">{{ a.dernierCas|date_fr(true) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<div class="grille grille-large-etroite">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Consultations par mois</h2>
+      <span class="petit faible">dont urgences</span>
+    </div>
+    <div class="carte-corps">
+      <figure data-graphique="barres" style="margin:0">
+        <script type="application/json">
+          {"libelles": {{ evolution|map(attribute='mois')|list|tojson }},
+           "series": [
+             {"nom": "Consultations",
+              "valeurs": {{ evolution|map(attribute='nbConsultations')|list|tojson }}},
+             {"nom": "Urgences",
+              "valeurs": {{ evolution|map(attribute='dontUrgences')|list|tojson }}}
+           ]}
+        </script>
+      </figure>
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete"><h2>Consultations par tranche d'age</h2></div>
+    <div class="carte-corps">
+      {% set total_ages = ages|sum(attribute='nbConsultations') %}
+      {% if total_ages %}
+      <figure data-graphique="anneau" style="margin:0;display:grid;justify-items:center;gap:1rem">
+        <script type="application/json">
+          {"unite": "consultations", "parts": [
+            {% set tranches = {} %}
+            {% for ligne in ages %}
+              {% if tranches.update({ligne.trancheAge: tranches.get(ligne.trancheAge, 0) + ligne.nbConsultations}) %}{% endif %}
+            {% endfor %}
+            {% for libelle, valeur in tranches|dictsort %}
+            {"libelle": {{ libelle|tojson }}, "valeur": {{ valeur }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ]}
+        </script>
+      </figure>
+      {% else %}
+        {{ m.etat_vide("Aucune consultation sur la periode") }}
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+<div class="grille grille-2">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Premieres causes de consultation</h2>
+      <span class="petit faible">diagnostics principaux</span>
+    </div>
+    <div class="carte-corps">
+      {% if maladies %}
+      <figure data-graphique="classement" style="margin:0">
+        <script type="application/json">
+          {"lignes": [
+            {% for maladie in maladies %}
+            {"libelle": {{ maladie.libelleMaladie|tojson }}, "valeur": {{ maladie.nbCas }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ], "largeurLibelle": 330}
+        </script>
+      </figure>
+      {% else %}{{ m.etat_vide("Aucun diagnostic sur la periode") }}{% endif %}
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Medicaments les plus prescrits</h2>
+      <span class="petit faible">nombre de lignes d'ordonnance</span>
+    </div>
+    <div class="carte-corps">
+      {% if medicaments %}
+      <figure data-graphique="classement" style="margin:0">
+        <script type="application/json">
+          {"lignes": [
+            {% for med in medicaments %}
+            {"libelle": {{ med.dci|tojson }}, "valeur": {{ med.nbPrescriptions }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ], "largeurLibelle": 300}
+        </script>
+      </figure>
+      {% else %}{{ m.etat_vide("Aucune prescription sur la periode") }}{% endif %}
+    </div>
+  </section>
+</div>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Taux de positivite du test de diagnostic rapide du paludisme</h2>
+    <span class="petit faible">par mois</span>
+  </div>
+  {% if positivite %}
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr><th>Mois</th><th class="nombre">Tests realises</th>
+            <th class="nombre">Positifs</th>
+            <th class="nombre">Taux</th></tr>
+      </thead>
+      <tbody>
+        {% for p in positivite %}
+        <tr>
+          <td class="mono compact" data-libelle="Mois">{{ p.mois }}</td>
+          <td class="nombre" data-libelle="Tests realises">{{ p.nbTests }}</td>
+          <td class="nombre" data-libelle="Positifs">{{ p.nbPositifs }}</td>
+          <td class="nombre gras avec-part" data-libelle="Taux">
+            {{ p.tauxPositivite }} %
+            {{ m.barre_part(p.tauxPositivite, 100) }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {{ m.etat_vide("Aucun test realise sur la periode", none, "fiole") }}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block titre_page %}Connexion - {{ nom_application }}{% endblock %}
+
+{% block hors_session %}
+<div style="min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"
+     class="ecran-connexion">
+
+  {# --- volet gauche : identite du projet --- #}
+  <section style="background:var(--barre-fond);color:#d7e9e5;padding:clamp(1.5rem,5vw,4rem);
+                  display:flex;flex-direction:column;justify-content:space-between;gap:2rem">
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <span class="marque-sigle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <span class="marque-texte">
+        <span class="marque-nom">{{ nom_application }}</span>
+        <span class="marque-sous">{{ sous_titre }}</span>
+      </span>
+    </div>
+
+    <div style="max-width:30rem">
+      <p class="surtitre" style="color:var(--vert-300)">Projet de bases de donnees</p>
+      <h2 style="color:#fff;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;
+                 margin-top:.5rem;letter-spacing:-.03em">
+        Conception d'une base de donnees de suivi des consultations et des
+        patients dans les structures de sante
+      </h2>
+      <p style="margin-top:1rem;color:#b9d6d0;line-height:1.6">
+        Chaque profil d'utilisateur dispose de ses propres ecrans : l'agent
+        d'accueil enregistre les patients, le praticien realise les
+        consultations, le laboratoire saisit les resultats, le responsable
+        lit les statistiques agregees et l'administrateur gere les
+        referentiels.
+      </p>
+
+      <dl style="margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+                 gap:1rem">
+        <div>
+          <dt class="minuscule" style="color:var(--vert-300);text-transform:uppercase;letter-spacing:.08em">Structures</dt>
+          <dd style="margin:0;font-size:1.6rem;font-weight:650;color:#fff">14</dd>
+        </div>
+        <div>
+          <dt class="minuscule" style="color:var(--vert-300);text-transform:uppercase;letter-spacing:.08em">Regions</dt>
+          <dd style="margin:0;font-size:1.6rem;font-weight:650;color:#fff">14</dd>
+        </div>
+        <div>
+          <dt class="minuscule" style="color:var(--vert-300);text-transform:uppercase;letter-spacing:.08em">Profils</dt>
+          <dd style="margin:0;font-size:1.6rem;font-weight:650;color:#fff">5</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="minuscule" style="color:rgba(215,233,229,.55)">{{ etablissement }}</p>
+  </section>
+
+  {# --- volet droit : formulaire --- #}
+  <section style="display:grid;place-items:center;padding:clamp(1.5rem,5vw,3rem);
+                  background:var(--fond)">
+    <div style="width:min(26rem,100%)">
+      <h1 style="font-size:var(--t-2xl);letter-spacing:-.025em;margin:0 0 .25rem">
+        Connexion
+      </h1>
+      <p class="doux petit" style="margin-bottom:1.5rem">
+        Identifiez-vous avec le compte fourni par l'administrateur.
+      </p>
+
+      {% if erreur %}
+      <div class="message message-erreur" role="alert" style="margin-bottom:1rem">
+        <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
+        <span>{{ erreur }}</span>
+      </div>
+      {% endif %}
+
+      <form method="post" class="formulaire" autocomplete="on">
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+        <div class="champ">
+          <label for="login" class="champ-obligatoire">Identifiant</label>
+          <input type="text" id="login" name="login" required autofocus
+                 autocomplete="username" autocapitalize="none" spellcheck="false"
+                 placeholder="par exemple dr.pikine">
+        </div>
+        <div class="champ">
+          <label for="motDePasse" class="champ-obligatoire">Mot de passe</label>
+          <input type="password" id="motDePasse" name="motDePasse" required
+                 autocomplete="current-password">
+        </div>
+        <button type="submit" class="bouton bouton-primaire" style="width:100%">
+          Se connecter
+          <svg aria-hidden="true"><use href="#i-fleche"></use></svg>
+        </button>
+      </form>
+
+      <details class="bloc" style="margin-top:1.5rem">
+        <summary>Comptes de demonstration</summary>
+        <div class="bloc-corps">
+          <p class="petit doux" style="margin-bottom:.75rem">
+            Ces comptes servent a la demonstration et a la soutenance. Les mots
+            de passe sont a changer avant toute utilisation reelle.
+          </p>
+          <div class="table-enveloppe">
+            <table class="table">
+              <thead>
+                <tr><th>Identifiant</th><th>Mot de passe</th><th>Profil</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">admin</td><td class="mono">Admin@2026</td><td>Administrateur</td></tr>
+                <tr><td class="mono">accueil.pikine</td><td class="mono">Accueil@2026</td><td>Agent d'accueil</td></tr>
+                <tr><td class="mono">dr.pikine</td><td class="mono">Praticien@2026</td><td>Praticien</td></tr>
+                <tr><td class="mono">labo.pikine</td><td class="mono">Labo@2026</td><td>Laboratoire</td></tr>
+                <tr><td class="mono">resp.national</td><td class="mono">Resp@2026</td><td>Responsable</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+
+<style>
+@media (max-width: 860px) {
+  .ecran-connexion { grid-template-columns: minmax(0, 1fr) !important; }
+  .ecran-connexion > section:first-child { min-height: auto; }
+  .ecran-connexion dl { display: none !important; }
+}
+</style>
+{% endblock %}

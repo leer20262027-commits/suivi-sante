@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+
+<details class="bloc" open>
+  <summary>Maladies - classification CIM-10
+    <span class="petit faible" style="margin-left:auto">{{ maladies|length }} codes</span>
+  </summary>
+  <div class="bloc-corps">
+    <div class="champ" style="margin-bottom:.75rem">
+      <label for="filtre-maladies">Filtrer</label>
+      <input type="search" id="filtre-maladies" data-filtre="#table-maladies"
+             placeholder="paludisme, B50, respiratoire...">
+    </div>
+    <div class="table-enveloppe defilante">
+      <table class="table" id="table-maladies">
+        <thead>
+          <tr><th>Code</th><th>Libelle</th><th>Chapitre</th><th>Declaration</th></tr>
+        </thead>
+        <tbody>
+          {% for maladie in maladies %}
+          <tr>
+            <td class="mono compact">{{ maladie.codeCIM }}</td>
+            <td>{{ maladie.libelleMaladie }}</td>
+            <td class="petit faible">{{ maladie.chapitreCIM }}</td>
+            <td>
+              {% if maladie.declarObligatoire %}
+              <span class="etiquette etiquette-danger">Obligatoire</span>
+              {% else %}<span class="faible">-</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="bloc">
+  <summary>Medicaments
+    <span class="petit faible" style="margin-left:auto">{{ medicaments|length }} references</span>
+  </summary>
+  <div class="bloc-corps">
+    <div class="table-enveloppe defilante">
+      <table class="table">
+        <thead>
+          <tr><th>Code</th><th>DCI</th><th>Nom commercial</th><th>Forme</th>
+              <th>Dosage</th><th>Classe</th><th>Essentiel</th></tr>
+        </thead>
+        <tbody>
+          {% for med in medicaments %}
+          <tr>
+            <td class="mono compact">{{ med.codeMedicament }}</td>
+            <td class="table-titre-ligne">{{ med.dci }}</td>
+            <td class="petit">{{ med.nomCommercial or '-' }}</td>
+            <td class="petit">{{ med.formeGalenique|lisible }}</td>
+            <td class="petit mono">{{ med.dosage or '-' }}</td>
+            <td class="petit faible">{{ med.classeTherap }}</td>
+            <td>
+              {% if med.medicEssentiel %}
+              <span class="etiquette etiquette-succes">Oui</span>
+              {% else %}<span class="faible">-</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="bloc">
+  <summary>Types d'examen
+    <span class="petit faible" style="margin-left:auto">{{ examens|length }} types</span>
+  </summary>
+  <div class="bloc-corps">
+    <div class="table-enveloppe">
+      <table class="table">
+        <thead>
+          <tr><th>Code</th><th>Examen</th><th>Categorie</th>
+              <th>Unite</th><th class="nombre">Tarif</th></tr>
+        </thead>
+        <tbody>
+          {% for examen in examens %}
+          <tr>
+            <td class="mono compact">{{ examen.codeExamen }}</td>
+            <td class="table-titre-ligne">{{ examen.libelleExamen }}</td>
+            <td class="petit">{{ examen.categorieExamen|lisible }}</td>
+            <td class="petit mono">{{ examen.uniteMesure or 'qualitatif' }}</td>
+            <td class="nombre">{{ examen.tarifExamen|montant }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="bloc">
+  <summary>Decoupage territorial
+    <span class="petit faible" style="margin-left:auto">
+      {{ regions|length }} regions, {{ departements|length }} departements
+    </span>
+  </summary>
+  <div class="bloc-corps">
+    <div class="table-enveloppe defilante">
+      <table class="table">
+        <thead><tr><th>Code</th><th>Departement</th><th>Region</th></tr></thead>
+        <tbody>
+          {% for d in departements %}
+          <tr>
+            <td class="mono compact">{{ d.codeDepartement }}</td>
+            <td>{{ d.nomDepartement }}</td>
+            <td class="petit faible">{{ d.nomRegion }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="bloc">
+  <summary>Specialites medicales
+    <span class="petit faible" style="margin-left:auto">{{ specialites|length }}</span>
+  </summary>
+  <div class="bloc-corps">
+    <div class="table-enveloppe">
+      <table class="table">
+        <thead><tr><th>Code</th><th>Libelle</th></tr></thead>
+        <tbody>
+          {% for s in specialites %}
+          <tr>
+            <td class="mono compact">{{ s.codeSpecialite }}</td>
+            <td>{{ s.libelleSpecialite }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+{% endblock %}

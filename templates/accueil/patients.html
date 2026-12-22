@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<a class="bouton bouton-primaire" href="{{ url_for('accueil.nouveau_patient') }}">
+  <svg aria-hidden="true"><use href="#i-plus"></use></svg> Nouveau patient
+</a>
+{% endblock %}
+
+{% block contenu %}
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Rechercher un patient</h2>
+    <span class="petit faible" id="compteur-patients">
+      {{ patients|length }} fiche{{ 's' if patients|length > 1 else '' }}
+      {% if patients|length == 50 %}(50 premieres){% endif %}
+    </span>
+  </div>
+  <div class="carte-corps serre">
+    <form class="barre-recherche" method="get"
+          action="{{ url_for('accueil.liste_patients') }}">
+      <div class="champ">
+        <label for="q">Nom, prenom, identifiant ou telephone</label>
+        <input type="search" id="q" name="q" value="{{ terme }}"
+               placeholder="Diop, PAT0000012, 771234567...">
+      </div>
+      <button type="submit" class="bouton bouton-primaire">
+        <svg aria-hidden="true"><use href="#i-recherche"></use></svg> Rechercher
+      </button>
+      {% if terme %}
+      <a class="bouton bouton-discret" href="{{ url_for('accueil.liste_patients') }}">
+        Effacer
+      </a>
+      {% endif %}
+    </form>
+    <p class="champ-aide">La recherche porte sur le debut du nom ou du prenom.</p>
+  </div>
+
+  {% if patients %}
+  <div class="table-enveloppe">
+    <table class="table adaptative" id="table-patients">
+      <thead>
+        <tr>
+          <th>Identifiant</th>
+          <th>Patient</th>
+          <th class="nombre">Age</th>
+          <th>Sexe</th>
+          <th>Telephone</th>
+          <th>Residence</th>
+          <th class="nombre">Consultations</th>
+          <th class="action"><span class="lecteur-ecran">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td class="mono compact" data-libelle="Identifiant">{{ p.idPatient }}</td>
+          <td data-libelle="Patient">
+            <span class="table-titre-ligne">{{ p.prenomPatient }} {{ p.nomPatient }}</span>
+            <span class="table-sous-ligne">Ne le {{ p.dateNaissPatient|date_fr(true) }}</span>
+          </td>
+          <td class="nombre" data-libelle="Age">{{ p.age }} an{{ 's' if p.age > 1 }}</td>
+          <td data-libelle="Sexe">{{ 'Masculin' if p.sexePatient == 'M' else 'Feminin' }}</td>
+          <td class="mono compact" data-libelle="Telephone">{{ p.telPatient or '-' }}</td>
+          <td data-libelle="Residence">
+            {{ p.nomDepartement }}
+            <span class="table-sous-ligne">{{ p.nomRegion }}</span>
+          </td>
+          <td class="nombre" data-libelle="Consultations">{{ p.nbConsultations }}</td>
+          <td class="action" data-libelle="Actions">
+            <a class="bouton bouton-secondaire bouton-petit"
+               href="{{ url_for('accueil.fiche_patient', id_patient=p.idPatient) }}">
+              Ouvrir
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {% if terme %}
+      {{ m.etat_vide("Aucun patient ne correspond a cette recherche",
+                     "Verifiez l'orthographe, ou enregistrez une nouvelle fiche.",
+                     "recherche") }}
+    {% else %}
+      {{ m.etat_vide("Aucun patient enregistre",
+                     "Commencez par enregistrer un premier patient.", "personnes") }}
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('administration.liste_utilisateurs') }}">Utilisateurs</a>
+  <span>/</span><span>Nouveau compte</span>
+</p>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+  <section class="carte">
+    <div class="carte-entete"><h2>Creer un compte</h2></div>
+    <div class="carte-corps">
+      {{ m.bloc_erreurs(erreurs) }}
+
+      <form method="post" class="formulaire" autocomplete="off" novalidate>
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+
+        <div class="formulaire-grille">
+          <div class="champ">
+            <label for="login" class="champ-obligatoire">Identifiant</label>
+            <input type="text" id="login" name="login" required minlength="4"
+                   maxlength="40" autocapitalize="none" spellcheck="false"
+                   value="{{ donnees.login|default('') }}"
+                   placeholder="accueil.kaolack">
+          </div>
+          <div class="champ">
+            <label for="nomComplet" class="champ-obligatoire">Nom complet</label>
+            <input type="text" id="nomComplet" name="nomComplet" required
+                   maxlength="80" value="{{ donnees.nomComplet|default('') }}">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="codeProfil" class="champ-obligatoire">Profil</label>
+          <select id="codeProfil" name="codeProfil" required>
+            <option value="">Choisir un profil</option>
+            {% for p in profils %}
+            <option value="{{ p.codeProfil }}"
+              {{ 'selected' if donnees.codeProfil == p.codeProfil }}>
+              {{ p.libelleProfil }} - {{ p.descriptionP }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="formulaire-grille">
+          <div class="champ">
+            <label for="codeStructure">Structure de rattachement</label>
+            <select id="codeStructure" name="codeStructure"
+                    data-source-services="codeService">
+              <option value="">Aucune (perimetre national)</option>
+              {% for s in structures %}
+              <option value="{{ s.codeStructure }}"
+                {{ 'selected' if donnees.codeStructure == s.codeStructure }}>
+                {{ s.nomStructure }}
+              </option>
+              {% endfor %}
+            </select>
+            <span class="champ-aide">Obligatoire pour les profils accueil,
+              praticien et laboratoire.</span>
+          </div>
+          <div class="champ">
+            <label for="codeService">Service</label>
+            <select id="codeService" name="codeService">
+              <option value="">Choisir d'abord une structure</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="matricule">Praticien associe</label>
+          <select id="matricule" name="matricule">
+            <option value="">Aucun</option>
+            {% for p in praticiens %}
+            <option value="{{ p.matricule }}"
+              {{ 'selected' if donnees.matricule == p.matricule }}>
+              {{ p.matricule }} - {{ p.prenomPraticien }} {{ p.nomPraticien }}
+              ({{ p.categoriePrat|lisible }})
+            </option>
+            {% endfor %}
+          </select>
+          <span class="champ-aide">Obligatoire pour un compte praticien ou
+            laboratoire : c'est ce lien qui rattache les actes a un soignant
+            identifie.</span>
+        </div>
+
+        <div class="champ">
+          <label for="motDePasse" class="champ-obligatoire">Mot de passe initial</label>
+          <input type="password" id="motDePasse" name="motDePasse" required
+                 minlength="8" autocomplete="new-password">
+          <span class="champ-aide">Au moins 8 caracteres melangeant lettres et
+            chiffres. Il sera transforme en empreinte avant stockage.</span>
+        </div>
+
+        <div class="actions-formulaire">
+          <button type="submit" class="bouton bouton-primaire">Creer le compte</button>
+          <a class="bouton bouton-secondaire"
+             href="{{ url_for('administration.liste_utilisateurs') }}">Annuler</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside class="carte">
+    <div class="carte-entete"><h2>Coherence exigee</h2></div>
+    <div class="carte-corps">
+      <dl class="description">
+        <dt>ACCU</dt><dd>Agent d'accueil : structure et service obligatoires.</dd>
+        <dt>PRAT</dt><dd>Praticien : structure, service et matricule obligatoires.</dd>
+        <dt>LABO</dt><dd>Laboratoire : idem, et le matricule doit correspondre
+          a un technicien de laboratoire.</dd>
+        <dt>RESP</dt><dd>Responsable : aucun rattachement, perimetre national,
+          agregats seulement.</dd>
+        <dt>ADMI</dt><dd>Administrateur : aucun rattachement, acces complet.</dd>
+      </dl>
+    </div>
+  </aside>
+</div>
+{% endblock %}

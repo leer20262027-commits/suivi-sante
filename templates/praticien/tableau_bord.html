@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<a class="bouton bouton-primaire" href="{{ url_for('praticien.liste_patients') }}">
+  <svg aria-hidden="true"><use href="#i-recherche"></use></svg> Rechercher un patient
+</a>
+{% endblock %}
+
+{% block contenu %}
+
+{% if affectation %}
+<div class="message message-info">
+  <svg aria-hidden="true"><use href="#i-info"></use></svg>
+  <span>
+    Vous exercez actuellement au service
+    <strong>{{ affectation.libelleService }}</strong> de
+    <strong>{{ affectation.nomStructure }}</strong>, depuis le
+    {{ affectation.dateDebutAffect|date_fr(true) }}. Toute consultation que vous
+    enregistrez sera rattachee a ce service.
+  </span>
+</div>
+{% endif %}
+
+<div class="grille grille-4">
+  {{ m.tuile(nb_du_jour, "Consultations du jour", "vos actes aujourd'hui") }}
+  {{ m.tuile(indicateurs.nbConsultations, "Consultations", "dans votre structure") }}
+  {{ m.tuile(indicateurs.nbPatients, "Patients suivis", "au moins une venue") }}
+  {{ m.tuile(indicateurs.nbExamensEnAttente, "Examens en attente",
+             "au laboratoire", "alerte" if indicateurs.nbExamensEnAttente else "") }}
+</div>
+
+<div class="grille grille-large-etroite">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Activite mensuelle de la structure</h2>
+      <span class="petit faible">nombre de consultations par mois</span>
+    </div>
+    <div class="carte-corps">
+      <figure data-graphique="lignes" style="margin:0">
+        <script type="application/json">
+          {"libelles": {{ evolution|map(attribute='mois')|list|tojson }},
+           "series": [{"nom": "Consultations",
+                       "valeurs": {{ evolution|map(attribute='nbConsultations')|list|tojson }}}],
+           "titre": "Consultations par mois"}
+        </script>
+      </figure>
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete"><h2>Motifs dominants</h2></div>
+    <div class="carte-corps">
+      {% if top_maladies %}
+      <figure data-graphique="classement" style="margin:0">
+        <script type="application/json">
+          {"lignes": [
+            {% for maladie in top_maladies %}
+            {"libelle": {{ maladie.libelleMaladie|tojson }}, "valeur": {{ maladie.nbCas }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ], "largeurLibelle": 320}
+        </script>
+      </figure>
+      {% else %}
+        {{ m.etat_vide("Aucun diagnostic enregistre") }}
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Dernieres consultations</h2>
+    <a class="bouton bouton-discret bouton-petit"
+       href="{{ url_for('praticien.mes_consultations') }}">Tout voir</a>
+  </div>
+  {% if consultations %}
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr>
+          <th>Date</th><th>Patient</th><th>Type</th><th>Motif</th>
+          <th>Service</th><th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in consultations %}
+        <tr>
+          <td class="compact" data-libelle="Date">{{ c.dateHeureConsult|heure_fr }}</td>
+          <td data-libelle="Patient">
+            <span class="table-titre-ligne">{{ c.prenomPatient }} {{ c.nomPatient }}</span>
+            <span class="table-sous-ligne mono">{{ c.idPatient }}</span>
+          </td>
+          <td data-libelle="Type">{{ m.etiquette_type_consultation(c.typeConsultation) }}</td>
+          <td data-libelle="Motif">{{ c.motifConsultation }}</td>
+          <td class="petit" data-libelle="Service">{{ c.libelleService }}</td>
+          <td class="action">
+            <a class="bouton bouton-secondaire bouton-petit"
+               href="{{ url_for('praticien.consultation', id_consultation=c.idConsultation) }}">
+              Ouvrir
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    {{ m.etat_vide("Aucune consultation enregistree",
+                   "Recherchez un patient pour demarrer une consultation.") }}
+  {% endif %}
+</section>
+{% endblock %}

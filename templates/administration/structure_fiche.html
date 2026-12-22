@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('administration.liste_structures') }}">Structures</a>
+  <span>/</span><span class="mono">{{ structure.codeStructure }}</span>
+</p>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Services et equipes</h2>
+      <span class="petit faible">{{ services|length }} service{{ 's' if services|length > 1 }}</span>
+    </div>
+    <div class="carte-corps">
+      {% for service in services %}
+      <details class="bloc" {{ 'open' if loop.first }}>
+        <summary>
+          {{ service.libelleService }}
+          <span class="jeton">{{ structure.codeStructure }} / {{ service.codeService }}</span>
+          <span class="petit faible" style="margin-left:auto">
+            {{ equipes[service.codeService]|length }} agent{{ 's' if equipes[service.codeService]|length > 1 }}
+          </span>
+        </summary>
+        <div class="bloc-corps">
+          {% if equipes[service.codeService] %}
+          <div class="table-enveloppe">
+            <table class="table">
+              <thead>
+                <tr><th>Matricule</th><th>Agent</th><th>Qualite</th>
+                    <th>Affecte depuis</th></tr>
+              </thead>
+              <tbody>
+                {% for agent in equipes[service.codeService] %}
+                <tr>
+                  <td class="mono compact">{{ agent.matricule }}</td>
+                  <td class="table-titre-ligne">
+                    {{ agent.prenomPraticien }} {{ agent.nomPraticien }}
+                  </td>
+                  <td class="petit">{{ agent.categoriePrat|lisible }}</td>
+                  <td class="compact petit">{{ agent.dateDebutAffect|date_fr(true) }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="petit faible">Aucun agent affecte a ce service actuellement.</p>
+          {% endif %}
+          {% if service.capaciteAccueil %}
+          <p class="petit faible" style="margin-top:.5rem">
+            Capacite d'accueil : {{ service.capaciteAccueil }} places.
+          </p>
+          {% endif %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside style="display:grid;gap:1rem;align-content:start">
+    <section class="carte">
+      <div class="carte-entete"><h2>{{ structure.nomStructure }}</h2></div>
+      <div class="carte-corps">
+        <dl class="description">
+          <dt>Code</dt><dd class="mono">{{ structure.codeStructure }}</dd>
+          <dt>Type</dt><dd>{{ structure.libelleType }}</dd>
+          <dt>Statut</dt><dd>{{ structure.statutJuridique|lisible }}</dd>
+          <dt>Adresse</dt><dd>{{ structure.adresseStructure or '-' }}</dd>
+          <dt>Telephone</dt><dd class="mono">{{ structure.telStructure or '-' }}</dd>
+          <dt>Departement</dt><dd>{{ structure.nomDepartement }}</dd>
+          <dt>Region</dt><dd>{{ structure.nomRegion }}</dd>
+          <dt>Ouverture</dt><dd>{{ structure.dateOuverture|date_fr }}</dd>
+          {% if structure.latitude %}
+          <dt>Coordonnees</dt>
+          <dd class="mono petit">{{ structure.latitude }}, {{ structure.longitude }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

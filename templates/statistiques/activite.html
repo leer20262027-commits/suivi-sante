@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+{{ m.periode(debut, fin, url_for('statistiques.activite')) }}
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Activite par structure</h2>
+    <span class="petit faible">{{ structures|length }} structure{{ 's' if structures|length > 1 }} avec activite</span>
+  </div>
+  {% if structures %}
+  {% set maxi = structures|map(attribute='nbConsultations')|max %}
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr>
+          <th>Structure</th><th>Type</th><th>Region</th>
+          <th class="nombre">Consultations</th>
+          <th class="nombre">Patients</th><th class="nombre">Recette</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in structures %}
+        <tr>
+          <td class="table-titre-ligne" data-libelle="Structure">{{ s.nomStructure }}</td>
+          <td class="petit" data-libelle="Type">{{ s.libelleType }}</td>
+          <td class="petit" data-libelle="Region">{{ s.nomRegion }}</td>
+          <td class="nombre gras avec-part" data-libelle="Consultations">
+            {{ s.nbConsultations }}
+            {{ m.barre_part(s.nbConsultations, maxi) }}
+          </td>
+          <td class="nombre" data-libelle="Patients">{{ s.nbPatients }}</td>
+          <td class="nombre compact" data-libelle="Recette">{{ s.recette|montant }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}{{ m.etat_vide("Aucune activite sur la periode", none, "hopital") }}{% endif %}
+</section>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Recours aux soins hors du departement de residence</h2>
+  </div>
+  <div class="carte-corps serre">
+    <p class="petit doux">
+      Part des consultations realisees dans une structure situee hors du
+      departement ou reside le patient. Un taux eleve signale soit une offre de
+      soins insuffisante dans le departement d'origine, soit l'attractivite
+      d'un etablissement de reference.
+    </p>
+  </div>
+  {% if recours %}
+  <div class="table-enveloppe">
+    <table class="table adaptative">
+      <thead>
+        <tr><th>Region de la structure</th><th class="nombre">Consultations</th>
+            <th class="nombre">Hors departement</th>
+            <th class="nombre">Part</th></tr>
+      </thead>
+      <tbody>
+        {% for r in recours %}
+        <tr>
+          <td class="table-titre-ligne" data-libelle="Region de la structure">{{ r.regionStructure }}</td>
+          <td class="nombre" data-libelle="Consultations">{{ r.nbConsultations }}</td>
+          <td class="nombre" data-libelle="Hors departement">{{ r.nbHorsDepartement }}</td>
+          <td class="nombre gras avec-part" data-libelle="Part">
+            {{ r.partHorsDepartement }} %
+            {{ m.barre_part(r.partHorsDepartement, 100) }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}{{ m.etat_vide("Aucune donnee sur la periode") }}{% endif %}
+</section>
+{% endblock %}

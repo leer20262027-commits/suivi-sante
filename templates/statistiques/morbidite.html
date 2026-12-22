@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block actions_entete %}
+<a class="bouton bouton-secondaire"
+   href="{{ url_for('statistiques.export_csv', debut=debut, fin=fin) }}">
+  Exporter en CSV
+</a>
+{% endblock %}
+
+{% block contenu %}
+{{ m.periode(debut, fin, url_for('statistiques.morbidite')) }}
+
+<div class="grille grille-2">
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Premiere cause de consultation par region</h2>
+      <span class="petit faible">cause la plus frequente</span>
+    </div>
+    {% if premieres %}
+    <div class="table-enveloppe">
+      <table class="table adaptative">
+        <thead>
+          <tr><th>Region</th><th>Premiere cause</th><th class="nombre">Cas</th></tr>
+        </thead>
+        <tbody>
+          {% set maxi = premieres|map(attribute='nbCas')|max %}
+          {% for ligne in premieres %}
+          <tr>
+            <td class="table-titre-ligne" data-libelle="Region">{{ ligne.nomRegion }}</td>
+            <td data-libelle="Premiere cause">
+              {{ ligne.libelleMaladie }}
+              {{ m.barre_part(ligne.nbCas, maxi) }}
+            </td>
+            <td class="nombre gras" data-libelle="Cas">{{ ligne.nbCas }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ m.etat_vide("Aucun diagnostic sur la periode") }}{% endif %}
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Classement national</h2>
+      <span class="petit faible">15 premieres causes</span>
+    </div>
+    <div class="carte-corps">
+      {% if maladies %}
+      <figure data-graphique="classement" style="margin:0">
+        <script type="application/json">
+          {"lignes": [
+            {% for maladie in maladies %}
+            {"libelle": {{ maladie.libelleMaladie|tojson }}, "valeur": {{ maladie.nbCas }}}{{ "," if not loop.last }}
+            {% endfor %}
+          ], "largeurLibelle": 330}
+        </script>
+      </figure>
+      {% else %}{{ m.etat_vide("Aucun diagnostic sur la periode") }}{% endif %}
+    </div>
+  </section>
+</div>
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Morbidite detaillee par region</h2>
+    <span class="petit faible" id="compteur-morbidite">{{ lignes|length }} lignes</span>
+  </div>
+  <div class="carte-corps serre">
+    <div class="champ">
+      <label for="filtre">Filtrer par region ou par maladie</label>
+      <input type="search" id="filtre" data-filtre="#table-morbidite"
+             data-compteur="#compteur-morbidite"
+             placeholder="Dakar, paludisme...">
+    </div>
+  </div>
+  {% if lignes %}
+  <div class="table-enveloppe defilante">
+    <table class="table adaptative" id="table-morbidite">
+      <thead>
+        <tr><th>Region</th><th>Maladie</th><th class="nombre">Cas</th></tr>
+      </thead>
+      <tbody>
+        {% for ligne in lignes %}
+        <tr>
+          <td data-libelle="Region">{{ ligne.nomRegion }}</td>
+          <td data-libelle="Maladie">{{ ligne.libelleMaladie }}</td>
+          <td class="nombre" data-libelle="Cas">{{ ligne.nbCas }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}{{ m.etat_vide("Aucune donnee sur la periode choisie") }}{% endif %}
+</section>
+{% endblock %}

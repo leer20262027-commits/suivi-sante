@@ -1,0 +1,26 @@
+# Secrets : ne doivent JAMAIS partir sur GitHub
+.env
+*.env
+!.env.example
+
+# Environnement Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Base de demonstration locale
+demo.sqlite
+*.sqlite3
+
+# Captures et sorties de travail
+captures/
+*.log
+
+# Systeme
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

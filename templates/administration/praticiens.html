@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+{% if sans_affectation %}
+<div class="message message-alerte">
+  <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
+  <div>
+    <strong>{{ sans_affectation|length }} praticien{{ 's' if sans_affectation|length > 1 }}
+      sans affectation en cours</strong>
+    <ul>
+      {% for p in sans_affectation %}
+      <li>{{ p.prenomPraticien }} {{ p.nomPraticien }}
+        <span class="mono petit">({{ p.matricule }})</span> -
+        {{ p.categoriePrat|lisible }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+<section class="carte">
+  <div class="carte-entete">
+    <h2>Personnel soignant</h2>
+    <span class="petit faible" id="compteur-praticiens">
+      {{ praticiens|length }} agents
+    </span>
+  </div>
+  <div class="carte-corps serre">
+    <div class="champ">
+      <label for="filtre">Filtrer</label>
+      <input type="search" id="filtre" data-filtre="#table-praticiens"
+             data-compteur="#compteur-praticiens"
+             placeholder="Nom, matricule, structure, qualite...">
+    </div>
+  </div>
+
+  <div class="table-enveloppe defilante">
+    <table class="table adaptative" id="table-praticiens">
+      <thead>
+        <tr>
+          <th>Matricule</th><th>Agent</th><th>Qualite</th>
+          <th>Affectation en cours</th><th class="nombre">Consultations</th>
+          <th class="action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in praticiens %}
+        <tr>
+          <td class="mono compact" data-libelle="Matricule">{{ p.matricule }}</td>
+          <td data-libelle="Agent">
+            <span class="table-titre-ligne">{{ p.prenomPraticien }} {{ p.nomPraticien }}</span>
+            <span class="table-sous-ligne">{{ p.emailPraticien or '' }}</span>
+          </td>
+          <td class="petit" data-libelle="Qualite">{{ p.categoriePrat|lisible }}</td>
+          <td class="petit" data-libelle="Affectation en cours">
+            {% if p.nomStructure %}
+              {{ p.libelleService }}
+              <span class="table-sous-ligne">{{ p.nomStructure }}</span>
+            {% else %}
+              <span class="etiquette etiquette-alerte">Sans affectation</span>
+            {% endif %}
+          </td>
+          <td class="nombre" data-libelle="Consultations">{{ p.nbConsultations }}</td>
+          <td class="action">
+            <a class="bouton bouton-secondaire bouton-petit"
+               href="{{ url_for('administration.fiche_praticien', matricule=p.matricule) }}">
+              Ouvrir
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <section class="carte">
+    <div class="carte-entete"><h2>Changer mon mot de passe</h2></div>
+    <div class="carte-corps">
+      {{ m.bloc_erreurs(erreurs) }}
+      <form method="post" class="formulaire" autocomplete="off">
+        <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+        <div class="champ">
+          <label for="motDePasseActuel" class="champ-obligatoire">Mot de passe actuel</label>
+          <input type="password" id="motDePasseActuel" name="motDePasseActuel" required
+                 autocomplete="current-password">
+        </div>
+        <div class="champ">
+          <label for="nouveauMotDePasse" class="champ-obligatoire">Nouveau mot de passe</label>
+          <input type="password" id="nouveauMotDePasse" name="nouveauMotDePasse" required
+                 autocomplete="new-password" minlength="8">
+          <span class="champ-aide">Au moins 8 caracteres, melangeant lettres et chiffres.</span>
+        </div>
+        <div class="champ">
+          <label for="confirmation" class="champ-obligatoire">Confirmer</label>
+          <input type="password" id="confirmation" name="confirmation" required
+                 autocomplete="new-password">
+        </div>
+        <div class="actions-formulaire">
+          <button type="submit" class="bouton bouton-primaire">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete"><h2>Mon compte</h2></div>
+    <div class="carte-corps">
+      <dl class="description">
+        <dt>Identifiant</dt><dd class="mono">{{ compte.login }}</dd>
+        <dt>Nom</dt><dd>{{ compte.nomComplet }}</dd>
+        <dt>Profil</dt><dd>{{ compte.libelleProfil }}</dd>
+        {% if compte.codeStructure %}
+        <dt>Rattachement</dt>
+        <dd class="mono">{{ compte.codeStructure }} / {{ compte.codeService }}</dd>
+        {% endif %}
+        {% if compte.matricule %}
+        <dt>Matricule</dt><dd class="mono">{{ compte.matricule }}</dd>
+        {% endif %}
+        <dt>Derniere connexion</dt><dd>{{ derniere_connexion|heure_fr }}</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+{% endblock %}

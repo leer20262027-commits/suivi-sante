@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="background:#fff" viewBox="0 0 1290 800" class="schema" role="img" aria-label="MCD, vue 1 : decoupage territorial et offre de soins" xmlns="http://www.w3.org/2000/svg">
+<line class="trait" x1="226.0" y1="80.0" x2="367.2" y2="80.0"/>
+<text class="carte" x="256.0" y="65.0">1,n</text>
+<line class="trait" x1="512.8" y1="80.0" x2="684.0" y2="80.0"/>
+<text class="carte" x="654.0" y="65.0">1,1</text>
+<line class="trait" x1="760.0" y1="104.0" x2="760.0" y2="228.0"/>
+<text class="carte" x="775.0" y="134.0">0,n</text>
+<line class="trait" x1="760.0" y1="282.0" x2="760.0" y2="406.0"/>
+<text class="carte" x="775.0" y="376.0">1,1</text>
+<line class="trait" x1="229.8" y1="430.0" x2="333.3" y2="430.0"/>
+<text class="carte" x="259.8" y="415.0">0,n</text>
+<line class="trait" x1="466.7" y1="430.0" x2="644.2" y2="430.0"/>
+<text class="carte" x="614.2" y="415.0">1,1</text>
+<line class="trait" x1="760.0" y1="454.0" x2="760.0" y2="573.0"/>
+<text class="carte" x="775.0" y="484.0">1,n</text>
+<line class="trait" x1="760.0" y1="627.0" x2="760.0" y2="721.0"/>
+<text class="carte" x="775.0" y="691.0">1,1 (R)</text>
+<path class="trait" d="M 872 408 C 955 350 1035 362 1063 410"/>
+<path class="trait" d="M 872 452 C 955 510 1035 498 1063 450"/>
+<text class="carte" x="930" y="352">0,1</text>
+<text class="carte" x="930" y="516">0,n</text>
+<text class="role" x="936" y="374">est rattachée à</text>
+<text class="role" x="936" y="498">est référence de</text>
+<rect class="entite" x="74.0" y="56.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="150.0" y="80.0">REGION</text>
+<ellipse class="association" cx="440.0" cy="80.0" rx="72.8" ry="27"/>
+<text class="nom-association" x="440.0" y="80.0">CONTENIR</text>
+<rect class="entite" x="684.0" y="56.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="760.0" y="80.0">DEPARTEMENT</text>
+<ellipse class="association" cx="760.0" cy="255.0" rx="62.0" ry="27"/>
+<text class="nom-association" x="760.0" y="255.0">SITUER</text>
+<rect class="entite" x="644.2" y="406.0" width="231.6" height="48" rx="4"/>
+<text class="nom-entite" x="760.0" y="430.0">STRUCTURE_SANITAIRE</text>
+<ellipse class="association" cx="400.0" cy="430.0" rx="66.7" ry="27"/>
+<text class="nom-association" x="400.0" y="430.0">CLASSER</text>
+<rect class="entite" x="50.2" y="406.0" width="179.6" height="48" rx="4"/>
+<text class="nom-entite" x="140.0" y="430.0">TYPE_STRUCTURE</text>
+<ellipse class="association" cx="1130.0" cy="430.0" rx="78.9" ry="27"/>
+<text class="nom-association" x="1130.0" y="430.0">RATTACHER</text>
+<ellipse class="association" cx="760.0" cy="600.0" rx="78.9" ry="27"/>
+<text class="nom-association" x="760.0" y="600.0">ORGANISER</text>
+<rect class="entite" x="684.0" y="721.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="760.0" y="745.0">SERVICE</text>
+<style>
+.schema { width: 100%; height: auto; display: block; }
+.schema .entite { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
+.schema .entite.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
+.schema .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
+.schema .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
+.schema .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
+  font-weight: 600; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .nom-association { font-family: Inter, sans-serif; font-size: 13px;
+  font-weight: 500; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .propriete { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+  fill: #566a69; text-anchor: middle; }
+.schema .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+  font-weight: 500; fill: #06544b; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .role { font-family: Inter, sans-serif; font-size: 11.5px;
+  font-style: italic; fill: #566a69; text-anchor: middle; }
+.schema .note-schema { font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; fill: #566a69; text-anchor: middle; }
+</style></svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="background:#fff" viewBox="0 0 1320 430" class="schema" role="img" aria-label="MCD, vue 2 : personnel soignant" xmlns="http://www.w3.org/2000/svg">
+<line class="trait" x1="256.0" y1="110.0" x2="513.3" y2="110.0"/>
+<text class="carte" x="286.0" y="95.0">0,n</text>
+<line class="trait" x1="646.7" y1="110.0" x2="844.0" y2="110.0"/>
+<text class="carte" x="814.0" y="95.0">0,n</text>
+<line class="trait" x1="204.0" y1="134.0" x2="375.2" y2="305.2"/>
+<text class="carte" x="235.8" y="144.6">1,n</text>
+<line class="trait" x1="462.0" y1="330.0" x2="604.0" y2="330.0"/>
+<text class="carte" x="574.0" y="315.0">1,1</text>
+<line class="trait" x1="756.0" y1="330.0" x2="878.0" y2="330.0"/>
+<text class="carte" x="786.0" y="315.0">1,1</text>
+<line class="trait" x1="1002.0" y1="330.0" x2="1114.0" y2="330.0"/>
+<text class="carte" x="1084.0" y="315.0">0,n</text>
+<text class="note-schema" x="680" y="392">dateDebutAffect, dateFinAffect</text>
+<rect class="entite" x="104.0" y="86.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="180.0" y="110.0">PRATICIEN</text>
+<ellipse class="association" cx="580.0" cy="110.0" rx="66.7" ry="27"/>
+<text class="nom-association" x="580.0" y="110.0">DETENIR</text>
+<text class="propriete" x="580.0" y="154.0">dateObtention</text>
+<rect class="entite" x="844.0" y="86.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="920.0" y="110.0">SPECIALITE</text>
+<ellipse class="association" cx="400.0" cy="330.0" rx="62.0" ry="27"/>
+<text class="nom-association" x="400.0" y="330.0">PORTER</text>
+<rect class="entite" x="604.0" y="306.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="680.0" y="330.0">AFFECTATION</text>
+<ellipse class="association" cx="940.0" cy="330.0" rx="62.0" ry="27"/>
+<text class="nom-association" x="940.0" y="330.0">VISER</text>
+<rect class="entite rappel" x="1114.0" y="306.0" width="152.0" height="48" rx="4"/>
+<text class="nom-entite" x="1190.0" y="330.0">SERVICE</text>
+<style>
+.schema { width: 100%; height: auto; display: block; }
+.schema .entite { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
+.schema .entite.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
+.schema .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
+.schema .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
+.schema .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
+  font-weight: 600; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .nom-association { font-family: Inter, sans-serif; font-size: 13px;
+  font-weight: 500; fill: #101e1c; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .propriete { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+  fill: #566a69; text-anchor: middle; }
+.schema .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+  font-weight: 500; fill: #06544b; text-anchor: middle;
+  dominant-baseline: central; }
+.schema .role { font-family: Inter, sans-serif; font-size: 11.5px;
+  font-style: italic; fill: #566a69; text-anchor: middle; }
+.schema .note-schema { font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; fill: #566a69; text-anchor: middle; }
+</style></svg>

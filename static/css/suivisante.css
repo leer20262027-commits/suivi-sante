@@ -1,0 +1,1142 @@
+@charset "UTF-8";
+/* =====================================================================
+   SuiviSante - feuille de style
+   ENSAE Senegal - ISE 2e annee - Bases de donnees 01
+
+   Ecrite a la main, sans framework. Trois raisons :
+     1. un cahier des charges d'application de sante impose des ecrans
+        denses et lisibles, pas une grille generique ;
+     2. une page sans Bootstrap ni Tailwind pese ici moins de 30 Ko et
+        s'ouvre vite sur une connexion lente, ce qui compte pour un
+        poste de sante ;
+     3. tout ce qui est affiche est explicable a la soutenance.
+
+   Organisation
+     01. Jetons de conception (couleurs, typographie, espacements)
+     02. Base et accessibilite
+     03. Structure de page (barre laterale, en-tete, contenu)
+     04. Typographie et titres
+     05. Cartes, tuiles d'indicateurs
+     06. Tableaux
+     07. Formulaires
+     08. Boutons
+     09. Etiquettes d'etat
+     10. Messages, etats vides
+     11. Graphiques
+     12. Chronologie, details
+     13. Impression (ordonnance)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   01. JETONS DE CONCEPTION
+   Une seule source de verite pour les couleurs. Le theme sombre ne
+   redefinit que ces variables : aucune regle de composant ne contient
+   de couleur en dur.
+   --------------------------------------------------------------------- */
+:root {
+  /* teintes de marque : un vert petrole clinique, chaud plutot que froid */
+  --vert-900: #04312c;
+  --vert-800: #07463e;
+  --vert-700: #0a5c51;
+  --vert-600: #0d7466;
+  --vert-500: #11917f;
+  --vert-300: #7fcfc1;
+  --vert-100: #d9efea;
+  --vert-050: #eef8f5;
+
+  /* neutres legerement biaises vers le vert : jamais un gris pur */
+  --neutre-950: #0b1413;
+  --neutre-900: #111c1a;
+  --neutre-800: #1a2726;
+  --neutre-700: #2b3b39;
+  --neutre-600: #4a5c59;
+  --neutre-500: #6b7d7a;
+  --neutre-400: #94a5a2;
+  --neutre-300: #c3d0cd;
+  --neutre-200: #dde6e3;
+  --neutre-100: #eef3f1;
+  --neutre-050: #f7faf9;
+
+  /* couleurs semantiques : separees de la couleur de marque */
+  --succes: #157a4a;
+  --succes-fond: #e3f5ea;
+  --alerte: #9a5b12;
+  --alerte-fond: #fcf0dd;
+  --danger: #a32020;
+  --danger-fond: #fbe6e4;
+  --info: #15557a;
+  --info-fond: #e3f0f8;
+
+  /* roles */
+  --fond: var(--neutre-050);
+  --surface: #ffffff;
+  --surface-2: var(--neutre-100);
+  --surface-3: var(--neutre-200);
+  --texte: var(--neutre-900);
+  --texte-doux: var(--neutre-600);
+  --texte-faible: var(--neutre-500);
+  --bordure: var(--neutre-200);
+  --bordure-forte: var(--neutre-300);
+  --primaire: var(--vert-700);
+  --primaire-clair: var(--vert-050);
+  --primaire-texte: #ffffff;
+  --barre-fond: var(--vert-900);
+  --barre-texte: #d7e9e5;
+  --barre-actif: var(--vert-700);
+  --ombre-1: 0 1px 2px rgba(11, 20, 19, .06), 0 1px 3px rgba(11, 20, 19, .04);
+  --ombre-2: 0 2px 4px rgba(11, 20, 19, .06), 0 8px 24px rgba(11, 20, 19, .07);
+
+  /* typographie */
+  --police: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system,
+            BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo,
+                 Consolas, monospace;
+  --t-xs: .75rem;
+  --t-sm: .8125rem;
+  --t-md: .875rem;
+  --t-base: .9375rem;
+  --t-lg: 1.0625rem;
+  --t-xl: 1.3125rem;
+  --t-2xl: 1.625rem;
+  --t-3xl: 2.125rem;
+
+  /* espacements, rayons */
+  --e-1: .25rem;
+  --e-2: .5rem;
+  --e-3: .75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --r-sm: 4px;
+  --r-md: 7px;
+  --r-lg: 11px;
+  --r-pilule: 999px;
+  --largeur-barre: 248px;
+}
+
+:root[data-theme="sombre"],
+:root:not([data-theme="clair"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: var(--neutre-950);
+    --surface: var(--neutre-900);
+    --surface-2: var(--neutre-800);
+    --surface-3: var(--neutre-700);
+    --texte: #e8f0ee;
+    --texte-doux: var(--neutre-300);
+    --texte-faible: var(--neutre-400);
+    --bordure: #24322f;
+    --bordure-forte: #33433f;
+    --primaire: var(--vert-300);
+    --primaire-clair: #0f2b27;
+    --primaire-texte: var(--vert-900);
+    --barre-fond: #081c19;
+    --barre-texte: #bcd6d1;
+    --barre-actif: var(--vert-700);
+    --succes: #5dc98c;
+    --succes-fond: #0f2e1f;
+    --alerte: #e0a861;
+    --alerte-fond: #33240f;
+    --danger: #f08b84;
+    --danger-fond: #3a1614;
+    --info: #78bde8;
+    --info-fond: #10293a;
+    --ombre-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --ombre-2: 0 2px 4px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="sombre"] {
+  --fond: var(--neutre-950);
+  --surface: var(--neutre-900);
+  --surface-2: var(--neutre-800);
+  --surface-3: var(--neutre-700);
+  --texte: #e8f0ee;
+  --texte-doux: var(--neutre-300);
+  --texte-faible: var(--neutre-400);
+  --bordure: #24322f;
+  --bordure-forte: #33433f;
+  --primaire: var(--vert-300);
+  --primaire-clair: #0f2b27;
+  --primaire-texte: var(--vert-900);
+  --barre-fond: #081c19;
+  --barre-texte: #bcd6d1;
+  --barre-actif: var(--vert-700);
+  --succes: #5dc98c;
+  --succes-fond: #0f2e1f;
+  --alerte: #e0a861;
+  --alerte-fond: #33240f;
+  --danger: #f08b84;
+  --danger-fond: #3a1614;
+  --info: #78bde8;
+  --info-fond: #10293a;
+  --ombre-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --ombre-2: 0 2px 4px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   02. BASE ET ACCESSIBILITE
+   --------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Le navigateur n'applique pas sa regle [hidden] aux elements SVG :
+   sans cette ligne, le jeu d'icones occuperait 150 px en haut de page. */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+img, svg { max-width: 100%; }
+
+a { color: var(--primaire); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.saut-contenu {
+  position: absolute;
+  left: -9999px;
+  top: var(--e-2);
+  z-index: 100;
+  background: var(--surface);
+  color: var(--texte);
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--r-md);
+  box-shadow: var(--ombre-2);
+}
+.saut-contenu:focus { left: var(--e-4); }
+
+.lecteur-ecran {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   03. STRUCTURE DE PAGE
+   --------------------------------------------------------------------- */
+.application {
+  display: grid;
+  grid-template-columns: var(--largeur-barre) minmax(0, 1fr);
+  min-height: 100vh;
+  transition: grid-template-columns .26s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Sur grand ecran, le bouton a trois barres replie le menu pour laisser
+   toute la largeur aux tableaux. Le choix est memorise d'une page a
+   l'autre. Sur telephone, le meme bouton ouvre le menu par-dessus. */
+.application.barre-repliee { grid-template-columns: 0 minmax(0, 1fr); }
+.application.barre-repliee > .barre {
+  opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, visibility .18s;
+  visibility: hidden;
+}
+.barre { transition: opacity .2s ease .06s; }
+
+/* --- barre laterale */
+.barre {
+  background: var(--barre-fond);
+  color: var(--barre-texte);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-5) var(--e-4) var(--e-4);
+  color: #fff;
+  text-decoration: none;
+}
+.marque:hover { text-decoration: none; }
+
+.marque-sigle {
+  width: 34px; height: 34px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--vert-500), var(--vert-700));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.marque-sigle svg { width: 19px; height: 19px; }
+
+.marque-texte { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.marque-nom {
+  font-size: var(--t-lg); font-weight: 650; letter-spacing: -.02em; color: #fff;
+}
+.marque-sous {
+  font-size: var(--t-xs); color: var(--vert-300); letter-spacing: .01em;
+}
+
+.navigation { padding: var(--e-2) var(--e-3) var(--e-4); display: grid; gap: 2px; }
+
+.navigation-titre {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .1em;
+  color: rgba(215, 233, 229, .45); padding: var(--e-4) var(--e-3) var(--e-2);
+  font-weight: 600;
+}
+
+.lien-nav {
+  display: flex; align-items: center; gap: var(--e-3);
+  padding: .55rem var(--e-3);
+  border-radius: var(--r-md);
+  color: var(--barre-texte);
+  text-decoration: none;
+  font-size: var(--t-md);
+  font-weight: 500;
+  transition: background .12s ease, color .12s ease;
+}
+.lien-nav:hover { background: rgba(255, 255, 255, .07); color: #fff; text-decoration: none; }
+.lien-nav[aria-current="page"] {
+  background: var(--barre-actif); color: #fff; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.lien-nav svg { width: 17px; height: 17px; flex: none; opacity: .9; }
+
+.barre-pied {
+  margin-top: auto; padding: var(--e-4);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: var(--t-xs); color: rgba(215, 233, 229, .55);
+  display: grid; gap: var(--e-2);
+}
+
+/* --- en-tete */
+.entete {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--bordure);
+  display: flex; align-items: center; gap: var(--e-4);
+  padding: var(--e-3) var(--e-5);
+  min-height: 60px;
+}
+
+.entete-titre { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.entete-titre h1 {
+  margin: 0; font-size: var(--t-xl); font-weight: 640; letter-spacing: -.022em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.entete-fil {
+  font-size: var(--t-xs); color: var(--texte-faible);
+  display: flex; gap: var(--e-2); align-items: center;
+}
+.entete-fil a { color: var(--texte-faible); text-decoration: none; }
+.entete-fil a:hover { color: var(--primaire); text-decoration: underline; }
+
+.entete-actions { display: flex; align-items: center; gap: var(--e-2); }
+
+.compte-bloc {
+  display: flex; align-items: center; gap: var(--e-3);
+  padding-left: var(--e-3); border-left: 1px solid var(--bordure);
+}
+.compte-pastille {
+  width: 32px; height: 32px; border-radius: var(--r-pilule);
+  background: var(--primaire-clair); color: var(--primaire);
+  display: grid; place-items: center;
+  font-weight: 650; font-size: var(--t-sm);
+  flex: none;
+}
+.compte-detail { display: flex; flex-direction: column; line-height: 1.25; }
+.compte-nom { font-size: var(--t-sm); font-weight: 600; }
+.compte-profil { font-size: var(--t-xs); color: var(--texte-faible); }
+
+/* --- contenu */
+.contenu { padding: var(--e-5); max-width: 1320px; }
+.contenu > * + * { margin-top: var(--e-5); }
+
+/* .bouton definit display:inline-flex plus bas dans la feuille : il faut
+   une specificite superieure, sinon la regle ci-dessous est ignoree. */
+.entete .bascule-barre { display: inline-flex; }
+
+/* --- responsive */
+@media (max-width: 960px) {
+  /* En etroit le menu glisse par-dessus le contenu : la grille repasse a
+     une colonne et le repli du grand ecran n'a plus cours. */
+  .application,
+  .application.barre-repliee { grid-template-columns: minmax(0, 1fr); }
+  .barre, .application.barre-repliee > .barre {
+    position: fixed; inset: 0 auto 0 0; width: min(84vw, var(--largeur-barre));
+    transform: translateX(-100%);
+    transition: transform .24s cubic-bezier(.4, 0, .2, 1);
+    z-index: 40; box-shadow: var(--ombre-2);
+    opacity: 1; visibility: visible; pointer-events: auto;
+  }
+  .barre.ouverte { transform: translateX(0); }
+  .contenu { padding: var(--e-4) var(--e-4) var(--e-6); }
+  .entete { padding: var(--e-3) var(--e-4); }
+  .compte-detail { display: none; }
+  .voile {
+    position: fixed; inset: 0; background: rgba(4, 20, 18, .5);
+    z-index: 30; border: 0; cursor: pointer;
+    opacity: 0; transition: opacity .2s ease;
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .voile.visible { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------
+   04. TYPOGRAPHIE
+   --------------------------------------------------------------------- */
+h2, h3, h4 { margin: 0; letter-spacing: -.018em; font-weight: 620; }
+h2 { font-size: var(--t-lg); }
+h3 { font-size: var(--t-base); }
+h4 { font-size: var(--t-md); }
+p { margin: 0; }
+
+.mono { font-family: var(--police-mono); font-size: .92em; }
+.doux { color: var(--texte-doux); }
+.faible { color: var(--texte-faible); }
+.petit { font-size: var(--t-sm); }
+.minuscule { font-size: var(--t-xs); }
+.gras { font-weight: 620; }
+.chiffres { font-variant-numeric: tabular-nums; }
+
+.surtitre {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .09em;
+  color: var(--texte-faible); font-weight: 650;
+}
+
+.note {
+  font-size: var(--t-sm); color: var(--texte-doux);
+  border-left: 2px solid var(--bordure-forte); padding-left: var(--e-3);
+}
+
+/* ---------------------------------------------------------------------
+   05. CARTES ET TUILES
+   --------------------------------------------------------------------- */
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  box-shadow: var(--ombre-1);
+  overflow: hidden;
+}
+
+.carte-entete {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--e-3); flex-wrap: wrap;
+  padding: var(--e-4) var(--e-5);
+  border-bottom: 1px solid var(--bordure);
+}
+.carte-entete h2, .carte-entete h3 { margin: 0; }
+.carte-entete-sous { font-size: var(--t-sm); color: var(--texte-faible); width: 100%; }
+
+.carte-corps { padding: var(--e-5); }
+.carte-corps > * + * { margin-top: var(--e-4); }
+.carte-corps.serre { padding: var(--e-4); }
+.carte-corps.sans { padding: 0; }
+
+.carte-pied {
+  padding: var(--e-3) var(--e-5); border-top: 1px solid var(--bordure);
+  background: var(--surface-2); font-size: var(--t-sm); color: var(--texte-doux);
+}
+
+/* --- grilles */
+/* align-items: start : chaque carte prend la hauteur de son contenu. Sans
+   cela, la carte la plus courte d'une rangee est etiree jusqu'a la plus
+   longue et se termine par une grande zone vide. */
+.grille { display: grid; gap: var(--e-4); align-items: start; }
+.grille-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grille-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grille-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.grille-large-etroite { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+@media (max-width: 1040px) { .grille-large-etroite { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- tuile d'indicateur */
+.tuile {
+  background: var(--surface); border: 1px solid var(--bordure);
+  border-radius: var(--r-lg); padding: var(--e-4) var(--e-5);
+  box-shadow: var(--ombre-1);
+  display: flex; flex-direction: column; gap: var(--e-1);
+  position: relative; overflow: hidden;
+}
+.tuile::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: var(--primaire);
+}
+.tuile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--primaire) 5%, transparent), transparent 55%);
+}
+.tuile > * { position: relative; z-index: 1; }
+.tuile-valeur {
+  font-size: var(--t-3xl); font-weight: 640; letter-spacing: -.03em;
+  line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.tuile-libelle {
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--texte-faible); font-weight: 650;
+}
+.tuile-detail { font-size: var(--t-sm); color: var(--texte-doux); }
+.tuile.alerte::before { background: var(--alerte); }
+.tuile.alerte .tuile-valeur { color: var(--alerte); }
+.tuile.danger::before { background: var(--danger); }
+.tuile.danger .tuile-valeur { color: var(--danger); }
+.tuile.succes::before { background: var(--succes); }
+
+/* ---------------------------------------------------------------------
+   06. TABLEAUX
+   --------------------------------------------------------------------- */
+.table-enveloppe { overflow-x: auto; min-width: 0; }
+
+/* Un tableau de plusieurs centaines de lignes etire la page sur des
+   milliers de pixels. On le borne en hauteur : l'en-tete reste colle en
+   haut et seules les lignes defilent. */
+.table-enveloppe.defilante {
+  max-height: min(60vh, 560px); overflow-y: auto; scrollbar-gutter: stable;
+}
+.table-enveloppe.defilante table.table thead th { z-index: 2; }
+
+table.table {
+  width: 100%; border-collapse: collapse; font-size: var(--t-md);
+}
+
+table.table thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2);
+  text-align: left; font-weight: 650;
+  font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .07em;
+  color: var(--texte-faible);
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--bordure);
+  white-space: nowrap;
+}
+
+table.table tbody td {
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: middle;
+}
+table.table tbody tr:last-child td { border-bottom: 0; }
+table.table tbody tr:hover { background: var(--primaire-clair); }
+
+table.table td.nombre, table.table th.nombre {
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+table.table td.action { text-align: right; white-space: nowrap; }
+table.table td.compact { white-space: nowrap; }
+
+/* Le meme nom sert pour un <td> entier et pour un <span> a l'interieur
+   d'une cellule. Un <td> doit garder display:table-cell, sinon il sort
+   de la ligne du tableau : le display:block ne vise donc que le span. */
+.table-titre-ligne { font-weight: 600; line-height: 1.35; }
+span.table-titre-ligne, div.table-titre-ligne { display: block; }
+.table-sous-ligne {
+  display: block; font-size: var(--t-xs); color: var(--texte-faible);
+  line-height: 1.4; margin-top: 1px;
+}
+.table-sous-ligne .etiquette { margin-top: 3px; }
+
+/* Un nombre et sa barre de proportion dans la meme cellule : la barre
+   se glisse sous le chiffre plutot que d'occuper une colonne en double. */
+table.table td.avec-part { min-width: 104px; }
+table.table td.avec-part .barre-part {
+  margin-top: 5px; margin-left: auto; width: 84px; min-width: 0;
+}
+
+/* barre de proportion dans un tableau */
+.barre-part {
+  display: block; height: 6px; border-radius: var(--r-pilule);
+  background: var(--surface-3); overflow: hidden; min-width: 60px;
+}
+.barre-part > span {
+  display: block; height: 100%; border-radius: var(--r-pilule);
+  background: var(--primaire);
+}
+
+/* --- liste descriptive */
+.description {
+  display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr);
+  gap: var(--e-2) var(--e-4); margin: 0; font-size: var(--t-md);
+}
+.description dt { color: var(--texte-faible); }
+.description dd { margin: 0; font-weight: 500; }
+@media (max-width: 560px) {
+  .description { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .description dt { margin-top: var(--e-3); }
+}
+
+/* ---------------------------------------------------------------------
+   07. FORMULAIRES
+   --------------------------------------------------------------------- */
+.formulaire { display: grid; gap: var(--e-4); }
+.formulaire-grille {
+  display: grid; gap: var(--e-4);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.champ { display: grid; gap: var(--e-2); min-width: 0; }
+.champ.pleine-largeur { grid-column: 1 / -1; }
+
+.champ > label, .etiquette {
+  font-size: var(--t-sm); font-weight: 600; color: var(--texte);
+}
+.champ-obligatoire::after { content: " *"; color: var(--danger); }
+.champ-aide { font-size: var(--t-xs); color: var(--texte-faible); }
+
+input[type="text"], input[type="password"], input[type="date"],
+input[type="datetime-local"], input[type="number"], input[type="search"],
+input[type="tel"], input[type="email"], input[type="month"],
+select, textarea {
+  width: 100%;
+  font: inherit; font-size: var(--t-md);
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--r-md);
+  padding: .5rem .7rem;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) {
+  border-color: var(--texte-faible);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primaire);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primaire) 18%, transparent);
+}
+input:disabled, select:disabled, textarea:disabled {
+  background: var(--surface-2); color: var(--texte-faible); cursor: not-allowed;
+}
+input[aria-invalid="true"], select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+::placeholder { color: var(--texte-faible); opacity: 1; }
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7d7a' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .7rem center;
+  padding-right: 2rem;
+}
+
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--e-3); }
+legend { padding: 0; font-size: var(--t-sm); font-weight: 650; }
+
+.choix-ligne { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.choix {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  padding: .4rem .75rem; border: 1px solid var(--bordure-forte);
+  border-radius: var(--r-pilule); font-size: var(--t-sm); cursor: pointer;
+  background: var(--surface);
+}
+.choix:hover { border-color: var(--primaire); }
+.choix input { accent-color: var(--primaire); margin: 0; }
+.choix:has(input:checked) {
+  border-color: var(--primaire); background: var(--primaire-clair);
+  font-weight: 600; color: var(--primaire);
+}
+
+.barre-recherche {
+  display: flex; gap: var(--e-2); flex-wrap: wrap; align-items: flex-end;
+}
+.barre-recherche .champ { flex: 1 1 220px; }
+
+.actions-formulaire {
+  display: flex; gap: var(--e-3); flex-wrap: wrap; align-items: center;
+  padding-top: var(--e-2);
+}
+
+/* ---------------------------------------------------------------------
+   08. BOUTONS
+   --------------------------------------------------------------------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--e-2);
+  font: inherit; font-size: var(--t-md); font-weight: 600;
+  padding: .5rem .95rem;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  cursor: pointer; text-decoration: none;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+  white-space: nowrap;
+}
+.bouton:hover { text-decoration: none; }
+.bouton svg { width: 16px; height: 16px; flex: none; }
+
+.bouton-primaire { background: var(--primaire); color: var(--primaire-texte); }
+.bouton-primaire:hover { background: var(--vert-800); }
+:root[data-theme="sombre"] .bouton-primaire:hover { background: var(--vert-500); }
+
+.bouton-secondaire {
+  background: var(--surface); color: var(--texte); border-color: var(--bordure-forte);
+}
+.bouton-secondaire:hover { background: var(--surface-2); border-color: var(--texte-faible); }
+
+.bouton-discret { background: transparent; color: var(--texte-doux); }
+.bouton-discret:hover { background: var(--surface-2); color: var(--texte); }
+
+.bouton-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.bouton-danger:hover { background: var(--danger-fond); }
+
+.bouton-petit { font-size: var(--t-sm); padding: .3rem .6rem; }
+.bouton-icone { padding: .45rem; }
+.bouton:disabled, .bouton[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+.groupe-boutons { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------------
+   09. ETIQUETTES D'ETAT
+   --------------------------------------------------------------------- */
+.etiquette {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .15rem .55rem;
+  border-radius: var(--r-pilule);
+  font-size: var(--t-xs); font-weight: 650;
+  letter-spacing: .01em; white-space: nowrap;
+  background: var(--surface-2); color: var(--texte-doux);
+}
+.etiquette::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; flex: none;
+}
+.etiquette.sans-point::before { display: none; }
+.etiquette-succes { background: var(--succes-fond); color: var(--succes); }
+.etiquette-alerte { background: var(--alerte-fond); color: var(--alerte); }
+.etiquette-danger { background: var(--danger-fond); color: var(--danger); }
+.etiquette-info { background: var(--info-fond); color: var(--info); }
+.etiquette-primaire { background: var(--primaire-clair); color: var(--primaire); }
+
+.jeton {
+  display: inline-block; padding: .1rem .4rem;
+  font-family: var(--police-mono); font-size: var(--t-xs);
+  background: var(--surface-2); border: 1px solid var(--bordure);
+  border-radius: var(--r-sm); color: var(--texte-doux);
+}
+
+/* ---------------------------------------------------------------------
+   10. MESSAGES ET ETATS VIDES
+   --------------------------------------------------------------------- */
+.messages { display: grid; gap: var(--e-2); }
+
+.message {
+  display: flex; align-items: flex-start; gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-size: var(--t-md);
+}
+.message svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.message-succes { background: var(--succes-fond); color: var(--succes); border-color: color-mix(in srgb, var(--succes) 30%, transparent); }
+.message-erreur { background: var(--danger-fond); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.message-alerte { background: var(--alerte-fond); color: var(--alerte); border-color: color-mix(in srgb, var(--alerte) 30%, transparent); }
+.message-info { background: var(--info-fond); color: var(--info); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+.message strong { font-weight: 700; }
+.message ul { margin: var(--e-1) 0 0; padding-left: var(--e-4); }
+
+.etat-vide {
+  display: grid; place-items: center; gap: var(--e-2);
+  padding: var(--e-7) var(--e-4); text-align: center;
+  color: var(--texte-faible);
+}
+.etat-vide-titre { font-size: var(--t-base); font-weight: 600; color: var(--texte-doux); }
+.etat-vide svg { width: 34px; height: 34px; opacity: .45; }
+
+/* ---------------------------------------------------------------------
+   11. GRAPHIQUES
+   Dessines en SVG par static/js/graphiques.js. Les couleurs viennent
+   des memes jetons, donc les graphiques suivent le theme.
+   --------------------------------------------------------------------- */
+/* Toutes les classes dessinees portent le prefixe g- : les elements d'un
+   SVG recoivent les memes regles CSS que le reste de la page, et une
+   classe comme .barre, qui habille la barre laterale, s'appliquerait
+   sinon aux rectangles du graphique (hauteur 100vh, fond fonce...). */
+.graphique { width: 100%; display: block; overflow: visible; }
+.graphique text {
+  font-family: var(--police); fill: var(--texte-faible);
+  font-variant-numeric: tabular-nums;
+}
+.graphique .g-axe { stroke: var(--bordure-forte); stroke-width: 1; }
+.graphique .g-grille { stroke: var(--bordure); stroke-width: 1; stroke-dasharray: 2 5; }
+.graphique .g-barre { fill: var(--primaire); transition: fill .15s ease; }
+.graphique .g-barre-2 { fill: var(--alerte); transition: fill .15s ease; }
+.graphique .g-barre:hover, .graphique .g-barre-2:hover { opacity: .82; }
+.graphique .g-piste { fill: var(--surface-3); }
+.graphique .g-ligne {
+  fill: none; stroke: var(--primaire); stroke-width: 2.2;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.graphique .g-aire { fill: color-mix(in srgb, var(--primaire) 14%, transparent); }
+.graphique .g-point { fill: var(--surface); stroke: var(--primaire); stroke-width: 2; }
+.graphique .g-valeur { fill: var(--texte); font-weight: 600; }
+.graphique .g-nom { fill: var(--texte-doux); }
+
+.legende { display: flex; flex-wrap: wrap; gap: var(--e-4); font-size: var(--t-sm); color: var(--texte-doux); }
+.legende-item { display: inline-flex; align-items: center; gap: var(--e-2); }
+.legende-pastille { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+
+/* ---------------------------------------------------------------------
+   12. CHRONOLOGIE ET DETAILS
+   --------------------------------------------------------------------- */
+.chronologie { display: grid; gap: 0; position: relative; }
+.chrono-item {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--e-3);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--bordure);
+}
+.chrono-item:last-child { border-bottom: 0; }
+.chrono-marque {
+  position: relative; display: grid; place-items: start center; padding-top: 4px;
+}
+.chrono-marque::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--primaire); z-index: 1;
+}
+.chrono-marque::after {
+  content: ""; position: absolute; top: 16px; bottom: -22px; width: 1px;
+  background: var(--bordure);
+}
+.chrono-item:last-child .chrono-marque::after { display: none; }
+.chrono-corps { display: grid; gap: var(--e-1); }
+
+details.bloc {
+  border: 1px solid var(--bordure); border-radius: var(--r-md);
+  background: var(--surface);
+}
+details.bloc + details.bloc { margin-top: var(--e-2); }
+details.bloc > summary {
+  cursor: pointer; padding: var(--e-3) var(--e-4); font-weight: 600;
+  font-size: var(--t-md); list-style: none;
+  display: flex; align-items: center; gap: var(--e-2);
+}
+details.bloc > summary::-webkit-details-marker { display: none; }
+details.bloc > summary::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border-left: 5px solid var(--texte-faible);
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .15s ease;
+}
+details.bloc[open] > summary::before { transform: rotate(90deg); }
+details.bloc > summary:hover { background: var(--surface-2); }
+details.bloc .bloc-corps { padding: 0 var(--e-4) var(--e-4); }
+
+/* --- onglets */
+.onglets {
+  display: flex; gap: var(--e-1); border-bottom: 1px solid var(--bordure);
+  overflow-x: auto;
+}
+.onglet {
+  padding: var(--e-3) var(--e-4); border: 0; background: none;
+  font: inherit; font-size: var(--t-md); font-weight: 600; cursor: pointer;
+  color: var(--texte-faible); border-bottom: 2px solid transparent;
+  white-space: nowrap; text-decoration: none;
+}
+.onglet:hover { color: var(--texte); }
+.onglet[aria-selected="true"] { color: var(--primaire); border-bottom-color: var(--primaire); }
+
+/* --- separateur */
+.separateur { height: 1px; background: var(--bordure); border: 0; margin: 0; }
+
+/* --- ligne d'entete de section */
+.section-entete {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--e-3); flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------------
+   13. IMPRESSION
+   L'ordonnance doit sortir proprement sur une feuille A4, sans la
+   navigation ni les boutons.
+   --------------------------------------------------------------------- */
+.page-impression { max-width: 760px; margin: 0 auto; }
+
+@media print {
+  :root { --fond: #fff; --surface: #fff; --texte: #000; --bordure: #999; }
+  .barre, .entete, .messages, .sans-impression, .bascule-barre { display: none !important; }
+  .application { display: block; }
+  .contenu { padding: 0; max-width: none; }
+  .carte { border: 0; box-shadow: none; }
+  .carte-entete { border-bottom: 1px solid #000; }
+  table.table thead th { background: #fff; border-bottom: 1px solid #000; }
+  a { color: #000; text-decoration: none; }
+  @page { margin: 18mm 16mm; }
+}
+
+
+/* =====================================================================
+   14. ADAPTATION AUX PETITS ECRANS
+   Les tableaux de donnees ne se lisent pas sur un telephone : sous
+   720 px, chaque ligne devient une carte et chaque cellule porte le nom
+   de sa colonne, repris de l'en-tete par l'attribut data-libelle.
+   ===================================================================== */
+
+/* Signale qu'un tableau large peut defiler horizontalement */
+.table-enveloppe {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent),
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgba(11,20,19,.14), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgba(11,20,19,.14), transparent) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 36px 100%, 36px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+@media (max-width: 720px) {
+  table.table.adaptative thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  table.table.adaptative,
+  table.table.adaptative tbody { display: block; }
+  table.table.adaptative tbody tr {
+    display: block; background: var(--surface);
+    border: 1px solid var(--bordure); border-radius: var(--r-md);
+    padding: 10px 14px; margin-bottom: 10px;
+  }
+  table.table.adaptative tbody tr:hover { background: var(--surface); }
+  /* La cellule est un bloc et le nom de colonne flotte a gauche : les
+     sous-lignes (nom puis date de naissance, par exemple) restent ainsi
+     empilees a droite au lieu de se mettre cote a cote. */
+  table.table.adaptative tbody td {
+    display: block; text-align: right; overflow: hidden;
+    padding: 6px 0; border-bottom: 1px dashed var(--bordure);
+    white-space: normal;
+  }
+  table.table.adaptative tbody td:last-child { border-bottom: 0; padding-bottom: 0; }
+  table.table.adaptative tbody td::before {
+    content: attr(data-libelle);
+    float: left; max-width: 44%; margin-right: var(--e-3); text-align: left;
+    font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em;
+    color: var(--texte-faible); font-weight: 650; line-height: 1.9;
+  }
+  table.table.adaptative tbody td[data-libelle=""]::before { content: none; }
+  table.table.adaptative tbody td.action,
+  table.table.adaptative tbody td:not([data-libelle]) {
+    padding-top: 10px;
+  }
+  table.table.adaptative tbody td .groupe-boutons { justify-content: flex-end; }
+  table.table.adaptative tbody td .barre-part { margin-left: auto; }
+  table.table.adaptative tbody td.action::before,
+  table.table.adaptative tbody td:not([data-libelle])::before { content: none; }
+  table.table.adaptative .table-titre-ligne,
+  table.table.adaptative .table-sous-ligne { text-align: right; }
+  .table-enveloppe:has(table.adaptative) { background: none; overflow-x: visible; }
+}
+
+/* --- en-tete : le titre ne doit jamais etre ecrase par les actions */
+@media (max-width: 760px) {
+  .entete {
+    flex-wrap: wrap; row-gap: var(--e-2);
+    padding: var(--e-3) var(--e-4) var(--e-3);
+  }
+  .entete-titre { order: 3; flex: 1 0 100%; }
+  .entete-titre h1 {
+    white-space: normal; overflow: visible; font-size: var(--t-lg);
+    line-height: 1.25;
+  }
+  .entete-actions { margin-left: auto; }
+  .entete-actions .bouton { font-size: var(--t-sm); padding: .45rem .7rem; }
+}
+
+/* --- cibles tactiles et champs : pas de zoom involontaire sur iPhone */
+@media (max-width: 760px) {
+  .bouton { min-height: 40px; }
+  .bouton-petit { min-height: 34px; }
+  input[type="text"], input[type="password"], input[type="date"],
+  input[type="datetime-local"], input[type="number"], input[type="search"],
+  input[type="tel"], input[type="email"], input[type="month"],
+  select, textarea { font-size: 16px; }
+  .carte-corps { padding: var(--e-4); }
+  .carte-entete { padding: var(--e-4); }
+  .tuile { padding: var(--e-4); }
+  .tuile-valeur { font-size: var(--t-2xl); }
+  .description { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .barre-recherche .champ { flex: 1 1 100%; }
+  .actions-formulaire .bouton { flex: 1 1 auto; justify-content: center; }
+}
+
+/* --- grilles : une seule colonne des que la place manque */
+@media (max-width: 560px) {
+  .grille-2, .grille-3 { grid-template-columns: minmax(0, 1fr); }
+  /* Les tuiles de chiffres restent a deux par rangee : empilees une par
+     une, elles occupent a elles seules le premier ecran du telephone. */
+  .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+  .contenu { padding: var(--e-4) var(--e-3) var(--e-6); }
+}
+@media (max-width: 360px) {
+  .grille-4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- graphiques : jamais de defilement horizontal de la page */
+.graphique { max-width: 100%; }
+figure[data-graphique] { min-width: 0; overflow: hidden; }
+
+/* ---------------------------------------------------------------------
+   15. FINITIONS : FLUIDITE ET MICRO-INTERACTIONS
+
+   L'application recharge une page entiere a chaque lien. Ces reglages
+   comblent l'attente et donnent du relief aux elements que l'on peut
+   actionner. Tout ce qui bouge ici est annule par le bloc
+   prefers-reduced-motion de la section 02.
+   --------------------------------------------------------------------- */
+
+/* --- fil de progression du chargement, en haut de la fenetre */
+.fil-progression {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg,
+    var(--primaire), color-mix(in srgb, var(--primaire) 45%, #ffffff));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--primaire) 60%, transparent);
+  z-index: 120; opacity: 0; border-radius: 0 2px 2px 0;
+  transition: width .2s ease, opacity .2s ease;
+}
+.fil-progression.actif { opacity: 1; }
+
+/* --- bouton en attente apres un envoi */
+.bouton.occupe { position: relative; color: transparent !important; }
+.bouton.occupe::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  animation: rotation .62s linear infinite;
+}
+.bouton-primaire.occupe::after { border-top-color: var(--primaire-texte); }
+@keyframes rotation { to { transform: rotate(360deg); } }
+.bouton:disabled { cursor: progress; opacity: .9; }
+
+/* --- relief au survol et a l'appui */
+.bouton { transition: background .14s ease, border-color .14s ease,
+          color .14s ease, box-shadow .14s ease, transform .1s ease; }
+.bouton:active:not(:disabled) { transform: translateY(1px); }
+.bouton-primaire:hover { box-shadow: var(--ombre-2); }
+
+.carte { transition: box-shadow .18s ease, border-color .18s ease; }
+/* Seules les cartes qui mènent quelque part se soulevent. */
+a.carte:hover, .carte-cliquable:hover {
+  box-shadow: var(--ombre-2);
+  border-color: color-mix(in srgb, var(--primaire) 35%, var(--bordure));
+}
+
+table.table tbody tr { transition: background .12s ease; }
+
+.lien-nav { transition: background .14s ease, color .14s ease; }
+
+/* --- un contour de focus visible et homogene, au clavier seulement */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.barre :where(a, button):focus-visible { outline-color: #ffffff; }
+
+/* --- arrivee de la page : le contenu monte d'un cheveu en apparaissant */
+@keyframes entree-contenu {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.contenu > * { animation: entree-contenu .32s cubic-bezier(.22, .7, .3, 1) both; }
+.contenu > *:nth-child(1) { animation-delay: 0ms; }
+.contenu > *:nth-child(2) { animation-delay: 40ms; }
+.contenu > *:nth-child(3) { animation-delay: 80ms; }
+.contenu > *:nth-child(n+4) { animation-delay: 110ms; }
+
+/* --- defilement : ancrage doux et barres discretes */
+html { scroll-behavior: smooth; }
+* { scrollbar-width: thin; scrollbar-color: var(--bordure-forte) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--bordure-forte); border-radius: 6px;
+  border: 3px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-clip: content-box;
+  background-color: var(--texte-faible); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* --- les longues listes ne sont peintes qu'a l'approche du regard */
+.table-enveloppe.defilante tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 42px;
+}
+
+/* A l'impression et dans les captures, le contenu doit etre fixe. */
+@media print {
+  .contenu > * { animation: none !important; opacity: 1 !important;
+                 transform: none !important; }
+  .fil-progression { display: none !important; }
+}
+
+/* ---------------------------------------------------------------------
+   16. FINITIONS VISUELLES
+   --------------------------------------------------------------------- */
+
+/* --- barre laterale : un degrade tres leger evite l'aplat de couleur,
+       et l'element courant porte un repere a gauche. */
+.barre {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff 4%, transparent) 0%,
+    transparent 38%,
+    color-mix(in srgb, #000000 10%, transparent) 100%);
+  border-right: 1px solid rgba(255, 255, 255, .06);
+}
+.lien-nav { position: relative; }
+.lien-nav[aria-current="page"]::before {
+  content: ""; position: absolute; left: -.55rem; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--vert-300, #8fd6c4);
+}
+.lien-nav:not([aria-current="page"]):hover { transform: translateX(1px); }
+.lien-nav { transition: background .14s ease, color .14s ease,
+            transform .14s ease; }
+
+/* --- entete : l'ombre n'apparait qu'une fois la page defilee, pour
+       marquer la separation sans alourdir le haut de page au repos. */
+.entete { transition: box-shadow .2s ease, border-color .2s ease; }
+.entete.detachee {
+  box-shadow: 0 1px 12px -4px color-mix(in srgb, var(--texte) 22%, transparent);
+  border-bottom-color: transparent;
+}
+
+/* --- tuiles de chiffres : un voile radial donne du volume, et la tuile
+       repond legerement au survol. */
+.tuile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 100% at 100% 0%,
+    color-mix(in srgb, var(--primaire) 7%, transparent) 0%, transparent 62%);
+}
+.tuile { transition: box-shadow .18s ease, transform .18s ease; }
+.tuile:hover { box-shadow: var(--ombre-2); transform: translateY(-1px); }
+
+/* --- en-tete de tableau : lisible meme colle en haut d'une liste longue */
+table.table thead th {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--bordure-forte);
+}
+
+/* --- separateurs de cartes moins durs */
+.carte-entete { border-bottom-color: color-mix(in srgb,
+  var(--bordure) 70%, transparent); }

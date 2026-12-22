@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set titre = titre|default('Erreur') %}
+{% block titre_page %}{{ code }} - {{ titre }} - {{ nom_application }}{% endblock %}
+
+{% macro corps() %}
+<div class="carte" style="max-width:40rem;margin-inline:auto">
+  <div class="carte-corps" style="text-align:center;padding:3rem 2rem">
+    <p class="surtitre">Erreur {{ code }}</p>
+    <h2 style="font-size:var(--t-2xl);margin:.5rem 0 .75rem;letter-spacing:-.025em">
+      {{ titre }}
+    </h2>
+    <p class="doux">{{ message }}</p>
+    {% if detail %}
+    <details class="bloc" style="margin-top:1.5rem;text-align:left">
+      <summary>Detail technique</summary>
+      <div class="bloc-corps">
+        <p class="mono petit" style="word-break:break-word">{{ detail }}</p>
+      </div>
+    </details>
+    {% endif %}
+    <div class="groupe-boutons" style="justify-content:center;margin-top:1.75rem">
+      <a class="bouton bouton-primaire" href="{{ url_for('auth.racine') }}">
+        Retour a l'accueil
+      </a>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% block contenu %}{{ corps() }}{% endblock %}
+
+{% block hors_session %}
+<main class="contenu" style="padding:4rem 1rem;max-width:none">{{ corps() }}</main>
+{% endblock %}

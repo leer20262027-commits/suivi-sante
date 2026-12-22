@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block fil %}
+<p class="entete-fil">
+  <a href="{{ url_for('accueil.liste_patients') }}">Patients</a>
+  <span>/</span>
+  <span class="mono">{{ patient.idPatient }}</span>
+</p>
+{% endblock %}
+
+{% block actions_entete %}
+<a class="bouton bouton-secondaire"
+   href="{{ url_for('accueil.modifier_patient', id_patient=patient.idPatient) }}">
+  Modifier
+</a>
+{% endblock %}
+
+{% block contenu %}
+<div class="grille grille-large-etroite">
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Fiche administrative</h2>
+      <span class="etiquette etiquette-primaire sans-point">
+        {{ patient.age }} an{{ 's' if patient.age > 1 }}
+      </span>
+    </div>
+    <div class="carte-corps">
+      <dl class="description">
+        <dt>Identifiant</dt><dd class="mono">{{ patient.idPatient }}</dd>
+        <dt>Nom complet</dt>
+        <dd>{{ patient.prenomPatient }} {{ patient.nomPatient }}</dd>
+        <dt>Sexe</dt>
+        <dd>{{ 'Masculin' if patient.sexePatient == 'M' else 'Feminin' }}</dd>
+        <dt>Date de naissance</dt><dd>{{ patient.dateNaissPatient|date_fr }}</dd>
+        <dt>Telephone</dt><dd class="mono">{{ patient.telPatient or 'non renseigne' }}</dd>
+        <dt>Adresse</dt><dd>{{ patient.adressePatient or 'non renseignee' }}</dd>
+        <dt>Departement</dt><dd>{{ patient.nomDepartement }}</dd>
+        <dt>Region</dt><dd>{{ patient.nomRegion }}</dd>
+        <dt>Enregistre le</dt><dd>{{ patient.dateEnregistrement|date_fr }}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <aside style="display:grid;gap:1rem;align-content:start">
+    {{ m.tuile(nb_consultations, "Consultations", "dossier medical") }}
+
+    <section class="carte">
+      <div class="carte-entete"><h2>Dossier medical</h2></div>
+      <div class="carte-corps">
+        <p class="petit doux">Les consultations, diagnostics et prescriptions de ce
+        patient sont consultables par son praticien, depuis son espace.</p>
+      </div>
+    </section>
+
+    <section class="carte">
+      <div class="carte-entete"><h2>Supprimer la fiche</h2></div>
+      <div class="carte-corps">
+        {% if nb_consultations %}
+        <p class="petit doux">
+          Ce patient a {{ nb_consultations }} consultation{{ 's' if nb_consultations > 1 }}
+          enregistree{{ 's' if nb_consultations > 1 }}. La base refusera la
+          suppression : la cle etrangere de CONSULTATION est declaree
+          <span class="jeton">ON DELETE RESTRICT</span>.
+        </p>
+        {% else %}
+        <p class="petit doux">
+          Ce patient n'a aucune consultation : la suppression est possible.
+        </p>
+        {% endif %}
+        <form method="post" data-confirmer="Supprimer definitivement ?"
+              action="{{ url_for('accueil.supprimer_patient', id_patient=patient.idPatient) }}">
+          <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
+          <button type="submit" class="bouton bouton-danger bouton-petit">
+            Supprimer cette fiche
+          </button>
+        </form>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

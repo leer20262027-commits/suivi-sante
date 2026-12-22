@@ -1,0 +1,6 @@
+# SuiviSante - dependances de production
+# Versions figees : un deploiement doit etre reproductible.
+Flask==3.0.3
+PyMySQL==1.1.1
+cryptography==43.0.1
+gunicorn==22.0.0
