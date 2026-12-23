@@ -24,3 +24,9 @@ captures/
 Thumbs.db
 .idea/
 .vscode/
+
+# Fichiers intermediaires produits par LaTeX
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
