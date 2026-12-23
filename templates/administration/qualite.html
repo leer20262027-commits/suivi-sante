@@ -24,12 +24,13 @@
   <div class="table-enveloppe">
     <table class="table adaptative">
       <thead>
-        <tr><th>Controle</th>
+        <tr><th>Code</th><th>Controle</th>
             <th class="nombre">Anomalies</th><th>Resultat</th></tr>
       </thead>
       <tbody>
         {% for controle in controles %}
         <tr>
+          <td data-libelle="Code"><span class="jeton">{{ controle.code }}</span></td>
           <td data-libelle="Controle">{{ controle.libelle }}</td>
           <td class="nombre gras" data-libelle="Anomalies">{{ controle.anomalies }}</td>
           <td data-libelle="Resultat">
@@ -48,15 +49,15 @@
 
 <div class="grille grille-2">
   <section class="carte">
-    <div class="carte-entete"><h2>Contenu de la base</h2></div>
+    <div class="carte-entete"><h2>Volumetrie</h2></div>
     <div class="table-enveloppe" style="max-height:460px;overflow-y:auto">
       <table class="table adaptative">
-        <thead><tr><th>Donnees</th><th class="nombre">Enregistrements</th></tr></thead>
+        <thead><tr><th>Table</th><th class="nombre">Lignes</th></tr></thead>
         <tbody>
           {% for ligne in volumetrie %}
           <tr>
-            <td data-libelle="Donnees">{{ ligne.libelle }}</td>
-            <td class="nombre" data-libelle="Enregistrements">{{ ligne.lignes }}</td>
+            <td class="mono petit" data-libelle="Table">{{ ligne.table }}</td>
+            <td class="nombre" data-libelle="Lignes">{{ ligne.lignes }}</td>
           </tr>
           {% endfor %}
         </tbody>

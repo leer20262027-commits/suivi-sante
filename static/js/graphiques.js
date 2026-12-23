@@ -74,44 +74,6 @@
     return 760;
   }
 
-  /* Largeur d'un texte, mesuree une fois pour toutes dans un canevas.
-     Sans cette mesure, on tronque les libelles au juge et ils finissent
-     par se chevaucher ou etre coupes trop tot. */
-  var mesureur = null;
-  function largeurTexte(contenu, taille, gras) {
-    if (!mesureur) {
-      var toile = document.createElement("canvas");
-      mesureur = toile.getContext ? toile.getContext("2d") : null;
-    }
-    if (!mesureur) { return String(contenu).length * taille * 0.55; }
-    mesureur.font = (gras ? "600 " : "") + taille + "px " +
-      (getComputedStyle(document.body).fontFamily || "sans-serif");
-    return mesureur.measureText(String(contenu)).width;
-  }
-
-  /* Tronque un libelle pour qu'il tienne dans la place disponible. */
-  function tronquer(contenu, place, taille) {
-    if (largeurTexte(contenu, taille) <= place) { return contenu; }
-    var court = String(contenu);
-    while (court.length > 1 &&
-           largeurTexte(court + "...", taille) > place) {
-      court = court.slice(0, -1);
-    }
-    return court.replace(/[\s,;:'-]+$/, "") + "...";
-  }
-
-  /* Combien de libelles d'axe peut-on afficher sans qu'ils se touchent ?
-     On renvoie le pas : 1 = tous, 2 = un sur deux, etc. */
-  function pasLibelles(libelles, placeParLibelle, taille) {
-    var plusLarge = 0;
-    libelles.forEach(function (libelle) {
-      var l = largeurTexte(libelle, taille);
-      if (l > plusLarge) { plusLarge = l; }
-    });
-    var pas = Math.ceil((plusLarge + 10) / Math.max(placeParLibelle, 1));
-    return Math.max(1, pas);
-  }
-
   function creerSvg(largeur, hauteur) {
     var svg = element("svg", {
       "class": "graphique",
@@ -131,7 +93,9 @@
     if (!libelles.length) { return messageVide(hote); }
 
     var L = largeurUtile(hote), H = donnees.hauteur || 260;
-    var police = L < 520 ? 12 : 11;
+    var margeG = 46, margeD = 12, margeH = 16, margeB = 38;
+    var largeurTrace = L - margeG - margeD;
+    var hauteurTrace = H - margeH - margeB;
 
     var maximum = 0;
     series.forEach(function (serie) {
@@ -142,64 +106,46 @@
     var pas = pasAgreable(maximum || 1, 4);
     var plafond = Math.max(pas, Math.ceil((maximum || 1) / pas) * pas);
 
-    /* La marge de gauche depend de la largeur reelle des graduations :
-       "1 500" ne tient pas dans la place reservee a "50". */
-    var margeG = 14;
-    for (var g = 0; g <= plafond + 0.001; g += pas) {
-      margeG = Math.max(margeG, Math.ceil(largeurTexte(formater(g), police)) + 14);
-    }
-    var margeD = 10, margeH = 14;
-    /* La bande du bas appartient aux libelles : aucune barre n'y entre. */
-    var margeB = police + 16;
-    var largeurTrace = L - margeG - margeD;
-    var hauteurTrace = H - margeH - margeB;
-    var base = margeH + hauteurTrace;
-
     var svg = creerSvg(L, H);
     svg.setAttribute("aria-label", donnees.titre || "Graphique en barres");
 
     /* grille horizontale et graduations */
     for (var valeur = 0; valeur <= plafond + 0.001; valeur += pas) {
-      var y = base - (valeur / plafond) * hauteurTrace;
+      var y = margeH + hauteurTrace - (valeur / plafond) * hauteurTrace;
       svg.appendChild(element("line", {
-        "class": valeur === 0 ? "g-axe" : "g-grille",
+        "class": valeur === 0 ? "axe" : "grille-ligne",
         x1: margeG, y1: y, x2: L - margeD, y2: y
       }));
       svg.appendChild(texte(formater(valeur), {
-        x: margeG - 9, y: y + police * 0.36, "text-anchor": "end",
-        "font-size": police
+        x: margeG - 8, y: y + 4, "text-anchor": "end", "font-size": "11"
       }));
     }
 
     var pasX = largeurTrace / libelles.length;
     var nbSeries = series.length;
-    /* Un quart du pas reste vide entre deux groupes de barres : sans cet
-       espace, les barres se touchent et forment un bloc illisible. */
-    var largeurGroupe = Math.min(pasX * 0.72, 40);
-    var largeurBarre = Math.max(3, largeurGroupe / nbSeries - (nbSeries > 1 ? 2 : 0));
-    var saut = pasLibelles(libelles, pasX, police);
+    var largeurBarre = Math.max(4, Math.min(34, (pasX - 8) / nbSeries));
 
     libelles.forEach(function (libelle, index) {
       var centre = margeG + pasX * index + pasX / 2;
-      var totalGroupe = largeurBarre * nbSeries + (nbSeries - 1) * 2;
       series.forEach(function (serie, rang) {
         var v = serie.valeurs[index] || 0;
         var hauteurBarre = plafond ? (v / plafond) * hauteurTrace : 0;
-        if (v > 0 && hauteurBarre < 2) { hauteurBarre = 2; }
-        var x = centre - totalGroupe / 2 + rang * (largeurBarre + 2);
+        var x = centre - (largeurBarre * nbSeries) / 2 + rang * largeurBarre;
         var rect = element("rect", {
-          "class": rang === 0 ? "g-barre" : "g-barre-2",
-          x: x.toFixed(2), y: (base - hauteurBarre).toFixed(2),
-          width: largeurBarre.toFixed(2), height: hauteurBarre.toFixed(2),
-          rx: Math.min(3, largeurBarre / 2)
+          "class": rang === 0 ? "barre" : "barre-secondaire",
+          x: x, y: margeH + hauteurTrace - hauteurBarre,
+          width: largeurBarre - 1.5,
+          height: Math.max(hauteurBarre, v > 0 ? 1.5 : 0),
+          rx: 2
         });
         infobulle(rect, serie.nom + " - " + libelle + " : " + v);
         svg.appendChild(rect);
       });
-      if (index % saut === 0) {
+      /* un libelle sur deux quand il y en a beaucoup */
+      var pas1 = L < 520 ? 3 : (L < 700 ? 2 : 1);
+      if (libelles.length <= 8 || index % pas1 === 0) {
         svg.appendChild(texte(libelle, {
-          x: centre.toFixed(2), y: H - 4, "text-anchor": "middle",
-          "font-size": police
+          x: centre, y: H - margeB + 20, "text-anchor": "middle", "font-size": "11"
         }));
       }
     });
@@ -217,19 +163,13 @@
     if (!libelles.length || !serie) { return messageVide(hote); }
 
     var L = largeurUtile(hote), H = donnees.hauteur || 240;
-    var police = L < 520 ? 12 : 11;
+    var margeG = 46, margeD = 14, margeH = 18, margeB = 34;
+    var largeurTrace = L - margeG - margeD;
+    var hauteurTrace = H - margeH - margeB;
 
     var maximum = Math.max.apply(null, serie.valeurs.concat([1]));
     var pas = pasAgreable(maximum, 4);
     var plafond = Math.max(pas, Math.ceil(maximum / pas) * pas);
-
-    var margeG = 14;
-    for (var g = 0; g <= plafond + 0.001; g += pas) {
-      margeG = Math.max(margeG, Math.ceil(largeurTexte(formater(g), police)) + 14);
-    }
-    var margeD = 12, margeH = 16, margeB = police + 16;
-    var largeurTrace = L - margeG - margeD;
-    var hauteurTrace = H - margeH - margeB;
 
     var svg = creerSvg(L, H);
     svg.setAttribute("aria-label", donnees.titre || "Courbe d'evolution");
@@ -237,12 +177,11 @@
     for (var valeur = 0; valeur <= plafond + 0.001; valeur += pas) {
       var y = margeH + hauteurTrace - (valeur / plafond) * hauteurTrace;
       svg.appendChild(element("line", {
-        "class": valeur === 0 ? "g-axe" : "g-grille",
+        "class": valeur === 0 ? "axe" : "grille-ligne",
         x1: margeG, y1: y, x2: L - margeD, y2: y
       }));
       svg.appendChild(texte(formater(valeur), {
-        x: margeG - 9, y: y + police * 0.36, "text-anchor": "end",
-        "font-size": police
+        x: margeG - 8, y: y + 4, "text-anchor": "end", "font-size": "11"
       }));
     }
 
@@ -260,29 +199,24 @@
 
     if (points.length > 1) {
       svg.appendChild(element("path", {
-        "class": "g-aire",
+        "class": "aire",
         d: chemin + " L" + points[points.length - 1][0].toFixed(1) + " " +
            (margeH + hauteurTrace) + " L" + points[0][0].toFixed(1) + " " +
            (margeH + hauteurTrace) + " Z"
       }));
     }
-    svg.appendChild(element("path", { "class": "g-ligne", d: chemin }));
+    svg.appendChild(element("path", { "class": "ligne", d: chemin }));
 
-    var saut = pasLibelles(libelles, pasX || largeurTrace, police);
     points.forEach(function (point, index) {
       var cercle = element("circle", {
-        "class": "g-point", cx: point[0].toFixed(2), cy: point[1].toFixed(2), r: 3.4
+        "class": "point", cx: point[0], cy: point[1], r: 3.4
       });
       infobulle(cercle, libelles[index] + " : " + serie.valeurs[index]);
       svg.appendChild(cercle);
-      if (index % saut === 0) {
-        /* Le libelle reste centre sur son point ; on le ramene seulement
-           s'il deborde du cadre, pour ne pas creuser l'ecart avec le
-           libelle voisin. */
-        var demi = largeurTexte(libelles[index], police) / 2;
-        var x = Math.min(Math.max(point[0], demi + 1), L - demi - 1);
+      var pas2 = L < 520 ? 3 : (L < 700 ? 2 : 1);
+      if (libelles.length <= 8 || index % pas2 === 0) {
         svg.appendChild(texte(libelles[index], {
-          x: x.toFixed(2), y: H - 4, "text-anchor": "middle", "font-size": police
+          x: point[0], y: H - margeB + 18, "text-anchor": "middle", "font-size": "11"
         }));
       }
     });
@@ -297,62 +231,44 @@
     var lignesDonnees = donnees.lignes || [];
     if (!lignesDonnees.length) { return messageVide(hote); }
 
+    var hauteurLigne = 30;
     var L = largeurUtile(hote);
-    var etroit = L < 520;
-    var police = etroit ? 12 : 12.5;
+    var H = lignesDonnees.length * hauteurLigne + 12;
+    var largeurLibelle = Math.round(
+      Math.min(donnees.largeurLibelle || 290, L * 0.52));
+    var largeurBarre = L - largeurLibelle - 56;
     var maximum = Math.max.apply(null, lignesDonnees.map(function (l) {
       return l.valeur;
     }).concat([1]));
-
-    /* La colonne des valeurs est calee sur le nombre le plus long, pour
-       que les chiffres s'alignent au lieu de flotter. */
-    var largeurValeur = 0;
-    lignesDonnees.forEach(function (ligne) {
-      largeurValeur = Math.max(largeurValeur,
-        Math.ceil(largeurTexte(formater(ligne.valeur), police, true)));
-    });
-
-    /* En colonne etroite, le libelle passe au-dessus de sa barre : il y
-       a la place d'ecrire le nom en entier au lieu de le couper. */
-    var hauteurBarre = 9;
-    var hauteurLigne = etroit ? 42 : 30;
-    var H = lignesDonnees.length * hauteurLigne + 4;
-    var largeurLibelle = etroit ? 0
-      : Math.round(Math.min(donnees.largeurLibelle || 290, L * 0.46));
-    var debutPiste = etroit ? 0 : largeurLibelle + 14;
-    var largeurPiste = L - debutPiste - largeurValeur - 10;
 
     var svg = creerSvg(L, H);
     svg.setAttribute("aria-label", donnees.titre || "Classement");
 
     lignesDonnees.forEach(function (ligne, index) {
-      var haut = index * hauteurLigne;
-      var yBarre = etroit ? haut + 24 : haut + (hauteurLigne - hauteurBarre) / 2;
-      var largeur = Math.max((ligne.valeur / maximum) * largeurPiste, 3);
+      var y = index * hauteurLigne + 6;
+      var largeur = (ligne.valeur / maximum) * largeurBarre;
 
-      svg.appendChild(infobulle(texte(
-        etroit ? tronquer(ligne.libelle, L - largeurValeur - 10, police)
-               : tronquer(ligne.libelle, largeurLibelle, police), {
-          "class": "g-nom",
-          x: 0, y: etroit ? haut + 14 : haut + hauteurLigne / 2 + police * 0.36,
-          "font-size": police
-        }), ligne.libelle));
+      var maxi = Math.max(12, Math.floor(largeurLibelle / 6.4));
+      var libelle = ligne.libelle.length > maxi
+        ? ligne.libelle.slice(0, maxi - 2) + "..." : ligne.libelle;
+      svg.appendChild(infobulle(texte(libelle, {
+        x: 0, y: y + 15, "font-size": "12", fill: "currentColor"
+      }), ligne.libelle));
 
       svg.appendChild(element("rect", {
-        "class": "g-piste",
-        x: debutPiste, y: yBarre, width: largeurPiste,
-        height: hauteurBarre, rx: hauteurBarre / 2
+        x: largeurLibelle, y: y + 4, width: largeurBarre, height: 15, rx: 3,
+        fill: "var(--surface-3)"
       }));
       var barre = element("rect", {
-        "class": "g-barre", x: debutPiste, y: yBarre,
-        width: largeur.toFixed(2), height: hauteurBarre, rx: hauteurBarre / 2
+        "class": "barre", x: largeurLibelle, y: y + 4,
+        width: Math.max(largeur, 2), height: 15, rx: 3
       });
       infobulle(barre, ligne.libelle + " : " + ligne.valeur);
       svg.appendChild(barre);
 
       svg.appendChild(texte(formater(ligne.valeur), {
-        "class": "g-valeur", x: L, y: yBarre + hauteurBarre - 0.5,
-        "text-anchor": "end", "font-size": police
+        "class": "etiquette-valeur",
+        x: largeurLibelle + largeurBarre + 7, y: y + 16, "font-size": "12"
       }));
     });
 

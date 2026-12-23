@@ -1,0 +1,137 @@
+% =====================================================================
+%  suivisante.sty - mise en forme du document de presentation
+%  Equipe 7 - Bases de donnees 01 - ENSAE Pierre Ndiaye - ISE 2e annee
+%
+%  Cette feuille reproduit la mise en page adoptee par l'equipe : police
+%  Times, cadre sur chaque page, carre bleu numerote en tete de section,
+%  tableaux a filets complets, page de garde officielle.
+%  Elle ne contient aucun contenu : celui-ci est dans le fichier .tex.
+%
+%  Compilation : pdflatex deux fois (la seconde pour les renvois).
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{suivisante}[2026/12/23 Mise en forme du rapport SuiviSante]
+
+% --- paquets -----------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[french]{babel}
+\RequirePackage{mathptmx}                 % Times pour le texte et les maths
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{courier}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{array}
+\RequirePackage{float}
+\RequirePackage{multirow}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage{eso-pic}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage[hidelinks]{hyperref}
+
+% --- couleurs ----------------------------------------------------------
+% Relevees sur le document d'origine : le bleu des aplats de couverture
+% n'est pas celui du texte des titres.
+\definecolor{bleuTitre}{HTML}{17365D}     % titres, filets, cadre du titre
+\definecolor{bleuAplat}{HTML}{003399}     % bandeaux pleins de la couverture
+
+\hypersetup{
+  colorlinks=true, linkcolor=bleuTitre, urlcolor=bleuTitre,
+  citecolor=bleuTitre,
+  pdfauthor={Equipe 7 - ENSAE Dakar},
+  pdfcreator={pdflatex}
+}
+
+% --- cadre autour de chaque page ---------------------------------------
+% Le rapport d'origine encadre toutes ses pages, couverture comprise.
+\newlength{\margeCadre}
+\setlength{\margeCadre}{9mm}
+\AddToShipoutPictureBG{%
+  \AtPageLowerLeft{%
+    \put(\LenToUnit{\margeCadre},\LenToUnit{\margeCadre}){%
+      \framebox(\LenToUnit{\dimexpr\paperwidth-2\margeCadre},
+                \LenToUnit{\dimexpr\paperheight-2\margeCadre}){}%
+    }%
+  }%
+}
+
+% --- titres de section -------------------------------------------------
+% Carre bleu portant le numero romain, puis le titre, puis un filet.
+\newcommand{\badgeSection}[1]{%
+  \begin{tcolorbox}[enhanced, colback=bleuTitre, colframe=bleuTitre,
+    width=7.5mm, height=7.5mm, valign=center, halign=center,
+    boxrule=0pt, arc=0.6pt, left=0pt, right=0pt, top=0pt, bottom=0pt,
+    nobeforeafter, box align=center]
+    \textcolor{white}{\bfseries\small #1}%
+  \end{tcolorbox}%
+}
+
+\titleformat{\section}[hang]
+  {\normalfont\large\bfseries\color{bleuTitre}}
+  {\badgeSection{\thesection}\hspace{3mm}\thesection.}
+  {0.7em}{}[\vspace{1.1mm}{\color{bleuTitre}\titlerule[1.1pt]}]
+\titlespacing*{\section}{0pt}{2.6ex plus .8ex minus .2ex}{1.9ex plus .2ex}
+
+\titleformat{\subsection}[hang]
+  {\normalfont\normalsize\bfseries\color{bleuTitre}}
+  {\thesubsection.}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .5ex}{1.0ex}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% --- legendes ----------------------------------------------------------
+% « Tableau 1: ... » et « Figure 1: ... », en petit, sans gras et sans
+% petites capitales : babel-french compose ces etiquettes en petites
+% capitales par defaut, ce que le rapport d'origine n'utilise pas.
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\addto\captionsfrench{%
+  \renewcommand{\tablename}{Tableau}%
+  \renewcommand{\figurename}{Figure}%
+}
+\DeclareCaptionLabelSeparator{deuxpoints}{: }
+\captionsetup{
+  font=small, labelfont={normalfont}, labelsep=deuxpoints,
+  justification=justified, singlelinecheck=false, skip=4pt
+}
+
+% --- tableaux ----------------------------------------------------------
+% Filets complets, en-tetes en gras centres : la presentation du rapport
+% d'origine est conservee telle quelle.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.22}
+
+% --- listes ------------------------------------------------------------
+\setlist[itemize]{leftmargin=5.5mm, itemsep=1.8pt, topsep=3pt, parsep=0pt,
+  label={\textcolor{bleuTitre}{\footnotesize$\blacklozenge$}}}
+\setlist[enumerate]{leftmargin=7mm, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+% --- elements de la page de garde --------------------------------------
+\newcommand{\separateurEtoiles}{%
+  \par\vspace{2.6mm}{\small ********************}\par\vspace{2.6mm}}
+
+% Bandeau bleu plein : « Bases de donnees 01 », « Decembre 2026 ».
+\newcommand{\bandeauPlein}[2][0.60\linewidth]{%
+  \begin{tcolorbox}[enhanced, colback=bleuAplat, colframe=bleuAplat,
+    width=#1, halign=center, arc=0pt, boxrule=0pt,
+    top=1.5mm, bottom=1.5mm, nobeforeafter]
+    \textcolor{white}{\bfseries #2}%
+  \end{tcolorbox}%
+}
+
+% Cadre arrondi du titre du projet.
+\newcommand{\cadreTitre}[1]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=bleuTitre,
+    width=0.74\linewidth, arc=3mm, boxrule=1.1pt,
+    top=3mm, bottom=3mm, left=4mm, right=4mm, nobeforeafter]
+    \color{bleuTitre}\bfseries\Large #1%
+  \end{tcolorbox}%
+}
+
+\endinput

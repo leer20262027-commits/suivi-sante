@@ -77,7 +77,7 @@
   </section>
 
   <section class="carte">
-    <div class="carte-entete"><h2>Consultations par tranche d'age</h2></div>
+    <div class="carte-entete"><h2>Patients par tranche d'age</h2></div>
     <div class="carte-corps">
       {% set total_ages = ages|sum(attribute='nbConsultations') %}
       {% if total_ages %}
@@ -153,8 +153,8 @@
     <table class="table adaptative">
       <thead>
         <tr><th>Mois</th><th class="nombre">Tests realises</th>
-            <th class="nombre">Positifs</th>
-            <th class="nombre">Taux</th></tr>
+            <th class="nombre">Positifs</th><th class="nombre">Taux</th>
+            <th>Part</th></tr>
       </thead>
       <tbody>
         {% for p in positivite %}
@@ -162,10 +162,8 @@
           <td class="mono compact" data-libelle="Mois">{{ p.mois }}</td>
           <td class="nombre" data-libelle="Tests realises">{{ p.nbTests }}</td>
           <td class="nombre" data-libelle="Positifs">{{ p.nbPositifs }}</td>
-          <td class="nombre gras avec-part" data-libelle="Taux">
-            {{ p.tauxPositivite }} %
-            {{ m.barre_part(p.tauxPositivite, 100) }}
-          </td>
+          <td class="nombre gras" data-libelle="Taux">{{ p.tauxPositivite }} %</td>
+          <td style="min-width:120px" data-libelle="Part">{{ m.barre_part(p.tauxPositivite, 100) }}</td>
         </tr>
         {% endfor %}
       </tbody>

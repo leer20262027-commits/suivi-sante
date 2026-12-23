@@ -1,0 +1,476 @@
+% =====================================================================
+%  Document de presentation du projet - Equipe 7
+%  Bases de donnees 01 - ENSAE Pierre Ndiaye - ISE 2e annee 2026-2027
+%
+%  Mise en page d'origine de l'equipe, conservee telle quelle.
+%  Seul le contenu a ete mis a jour : chiffres de verification, nombre
+%  de comptes MySQL, liens de mise en service.
+%
+%  Compilation :  pdflatex <ce fichier>   (deux fois)
+%  Contrainte imposee par l'enseignant : six pages au maximum.
+% =====================================================================
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[top=2.3cm, bottom=2.2cm, left=2.1cm, right=2.1cm]{geometry}
+\usepackage{suivisante}
+
+% --- parametres du projet, a modifier en un seul endroit ---------------
+\newcommand{\lienApplication}{https://suivi-sante-fvae.onrender.com/}
+\newcommand{\lienDepot}{https://github.com/leer20262027-commits/suivi-sante}
+
+\begin{document}
+
+% =====================================================================
+%  PAGE 1 - GARDE  (mise en page d'origine, a ne pas modifier)
+% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{6mm}
+
+  {\Large République du Sénégal}\par\vspace{2.2mm}
+  Un peuple - Un but - Une foi
+  \separateurEtoiles
+
+  Ministère de l'Économie du Plan et de la Coopération\par\vspace{2.5mm}
+  \includegraphics[height=19mm]{images/armoiries.png}
+  \separateurEtoiles
+
+  Agence nationale de la Statistique et de la Démographie\par\vspace{1.2mm}
+  (ANSD)\par\vspace{2.5mm}
+  \includegraphics[height=15mm]{images/ansd.png}
+  \separateurEtoiles
+
+  École nationale de la Statistique et de l'Analyse\par\vspace{0.8mm}
+  économique Pierre Ndiaye\par\vspace{1.2mm}
+  (ENSAE - Dakar)\par\vspace{2.5mm}
+  \includegraphics[height=15mm]{images/ensae.png}
+
+  \vspace{9mm}
+  \bandeauPlein{Bases de données 01}
+
+  \vspace{5mm}
+  \cadreTitre{Conception d'une base de données de suivi des consultations
+  et des patients dans les structures de santé}
+\end{center}
+
+\vspace{10mm}
+\vfill
+
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+  {\itshape\bfseries Rédigé par :}\\[3mm]
+  Safiétou DEME\\
+  David Landry AGNANGMA SANAM\\
+  Parfait Jemmy Prodige NGOYI
+\end{minipage}%
+\begin{minipage}[t]{0.48\linewidth}
+  \raggedleft
+  {\itshape\bfseries Sous la supervision de :}\\[3mm]
+  M. B. D. DIACK
+\end{minipage}
+
+\vspace{13mm}
+
+\begin{center}
+  \bandeauPlein[0.40\linewidth]{Décembre 2026}
+\end{center}
+
+\vspace*{6mm}
+
+\newpage
+\setcounter{page}{2}
+
+% =====================================================================
+%  PAGE 2 - CONTEXTE
+% =====================================================================
+\section{Contexte et problème posé}
+
+Les structures de santé enregistrent chaque jour des consultations sur des
+registres papier. Les données existent matériellement, mais elles ne sont pas
+exploitables : il est impossible de savoir rapidement quelles sont les
+premières causes de consultation d'une région, combien de tests du paludisme
+reviennent positifs, ou si un patient a déjà été vu ailleurs.
+
+Le projet \textbf{SuiviSanté} rétablit cette chaîne numérique continue : une
+base de données relationnelle sous MySQL~8 qui enregistre l'acte de soin au
+moment où il a lieu, et une application web sous Flask qui donne à chaque
+métier l'écran dont il a besoin. Le modèle a été conçu pour qu'une question
+statistique trouve sa réponse par simple parcours des associations, sans
+ajouter une seule colonne redondante.
+
+Le tableau~\ref{tab:indicateurs} récapitule les principaux indicateurs
+quantitatifs du dispositif réalisé dans le cadre du cours \emph{Bases de
+données 01} (ISE 2\textsuperscript{e} année, année universitaire 2026-2027).
+
+\begin{table}[H]
+\caption{Indicateurs quantitatifs du modèle relationnel et de la vérification}
+\label{tab:indicateurs}
+\centering\small
+\begin{tabular}{|C{3.3cm}|C{3.6cm}|C{3.3cm}|C{3.5cm}|}
+\hline
+\textbf{Tables} & \textbf{Clés étrangères} & \textbf{Vues} & \textbf{Profils}\\
+\hline
+19 & 23 & 6 & 5\\
+\hline
+\textbf{Contraintes CHECK} & \textbf{Contraintes d'unicité} & \textbf{Index}
+  & \textbf{Propriétés / Tests}\\
+\hline
+30 & 10 & 19 & 114 / 78\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Périmètre retenu et exclusions volontaires}
+
+La délimitation stricte du domaine couvert garantit la stabilité et la
+lisibilité de l'architecture. Le tableau~\ref{tab:perimetre} distingue les
+éléments pris en charge de ceux volontairement exclus de cette première
+version.
+
+\begin{table}[H]
+\caption{Périmètre fonctionnel retenu et exclusions volontaires}
+\label{tab:perimetre}
+\centering\small
+\begin{tabular}{|L{7.3cm}|L{7.3cm}|}
+\hline
+\centering\textbf{Ce que le modèle couvre}
+  & \centering\arraybackslash\textbf{Ce qu'il ne couvre pas, volontairement}\\
+\hline
+\vspace{-3.2mm}
+\begin{itemize}[leftmargin=4.5mm, topsep=2pt]
+  \item Le découpage territorial et l'offre de soins, de la case de santé à
+        l'établissement public de santé.
+  \item Le personnel soignant, ses spécialités et l'historique daté de ses
+        affectations.
+  \item Le patient, son identité et son département de résidence.
+  \item La consultation, ses constantes vitales, ses diagnostics codés en
+        CIM-10, son ordonnance et ses examens.
+  \item Les comptes utilisateurs et leurs cinq profils d'accès.
+\end{itemize}
+\vspace{-3.2mm}
+&
+\vspace{-3.2mm}
+\begin{itemize}[leftmargin=4.5mm, topsep=2pt]
+  \item L'hospitalisation et les rendez-vous : le modèle s'arrête à la
+        consultation externe.
+  \item La facturation et la gestion des stocks de pharmacie.
+  \item L'historisation des tarifs d'examens.
+\end{itemize}
+\vspace{1.5mm}
+{\footnotesize\itshape Ces exclusions sont des choix délibérés, pas des
+oublis. Chacune se traite ultérieurement par ajout d'entités, sans remettre
+en cause l'existant.}
+\vspace{-3.2mm}
+\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Les quatre questions qui ont guidé la conception}
+
+Quatre interrogations opérationnelles et statistiques ont orienté l'ensemble
+des choix de modélisation afin d'assurer la pertinence décisionnelle du
+système :
+
+\begin{enumerate}
+  \item Quelles sont les premières causes de consultation, par région et par mois ?
+  \item Quel est le taux de positivité du test de diagnostic rapide (TDR) du paludisme ?
+  \item Quelle est la charge de travail réelle de chaque structure ?
+  \item Un patient est-il soigné dans son département de résidence ?
+\end{enumerate}
+
+Après ce cadrage initial, les sections suivantes présentent le modèle
+conceptuel et sa normalisation (section~II), l'application web et ses cinq
+profils (section~III), les garanties d'intégrité et le dispositif de sécurité
+(section~IV), puis les livrables, la mise en service et les perspectives
+d'évolution (section~V).
+
+\newpage
+
+% =====================================================================
+%  PAGE 3 - MCD
+% =====================================================================
+\section{Le modèle conceptuel de données (MCD)}
+
+Quinze entités et dix-neuf associations, déduites de vingt-deux règles de
+gestion, composent le modèle conceptuel complet. Celui-ci est présenté en
+quatre vues dans le document MCD ; la figure~\ref{fig:mcd} reproduit la
+\textbf{Vue 3 : l'acte de soin}, qui porte le cœur clinique du système.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth]{images/mcd-vue3.pdf}
+\caption{Vue 3 : l'acte de soin. La consultation concentre trois liens
+fonctionnels (un patient, un praticien, un service) ; trois associations
+maillées portent l'information clinique.}
+\label{fig:mcd}
+\end{figure}
+
+\vspace{-1mm}
+{\footnotesize\textbf{Légende :} Rectangle : entité \,·\, Ellipse :
+association \,·\, \textsf{x,y} : cardinalités minimale et maximale \,·\,
+\textbf{(R)} : identification relative \,·\, Trait pointillé : entité rappelée
+d'une autre vue \,·\, Sous l'ellipse : propriétés portées par l'association.}
+
+\subsection{Les trois décisions structurantes}
+
+Au-delà du diagramme conceptuel, la fiabilité du modèle repose sur trois choix
+structurants :
+
+\begin{itemize}
+  \item \textbf{Le service porte le lieu.} Une consultation est rattachée à un
+    service, pas à une structure. La structure, le département et la région
+    s'en déduisent par jointure. Aucun libellé n'est recopié, ce qui élimine
+    tout risque d'incohérence.
+  \item \textbf{L'affectation est une entité.} Les mutations du personnel sont
+    datées et conservées. On peut ainsi reconstituer qui exerçait où, à
+    n'importe quelle date passée, ce qu'une simple clé étrangère interdirait.
+  \item \textbf{Les listes de valeurs sont fermées.} L'interprétation d'un
+    examen prend l'une de cinq valeurs prédéfinies. C'est cette contrainte qui
+    rend un taux de positivité calculable : avec un texte libre, l'indicateur
+    serait hors d'atteinte.
+\end{itemize}
+
+\subsection{Passage au modèle logique et normalisation}
+
+Les règles de passage du cours ont été appliquées sans exception, y compris le
+lien identifiant d'\textsc{organiser} qui fait entrer \texttt{codeStructure}
+dans la clé primaire de \textsc{service}. Le schéma obtenu compte
+\textbf{19 relations}, \textbf{23 clés étrangères}, \textbf{30 contraintes
+CHECK}, \textbf{10 contraintes d'unicité} et \textbf{19 index}. Il est vérifié
+en \textbf{forme normale de Boyce-Codd (BCNF)} ; la démonstration relation par
+relation figure dans le dossier de modélisation. Le schéma, les 52 requêtes et
+les cinq profils ont par ailleurs été rejoués sur un serveur MySQL réel, ce qui
+a révélé deux restrictions invisibles sur un moteur plus permissif : l'erreur
+\#3823 et la conversion \texttt{CAST(\dots{} AS SIGNED)}.
+
+\newpage
+
+% =====================================================================
+%  PAGE 4 - APPLICATION
+% =====================================================================
+\section{L'application SuiviSanté et ses cinq profils}
+
+Chaque métier dispose de ses propres écrans. Le cloisonnement n'est pas un
+simple masquage d'affichage : le périmètre de chaque profil est inscrit dans
+la clause \texttt{WHERE} des requêtes SQL, et doublé par une politique de
+droits définie au niveau du SGBD.
+
+\begin{table}[H]
+\caption{Cloisonnement des cinq profils utilisateurs de l'application}
+\label{tab:profils}
+\centering\small
+\begin{tabular}{|L{2.4cm}|L{6.4cm}|L{5.3cm}|}
+\hline
+\centering\textbf{Profil} & \centering\textbf{Ce qu'il voit et fait}
+  & \centering\arraybackslash\textbf{Ce qui lui est refusé}\\
+\hline
+Agent d'accueil & Enregistre et recherche les patients, corrige une identité.
+  & Aucun motif, aucun diagnostic, aucune prescription.\\
+\hline
+Praticien & Réalise les consultations, pose les diagnostics CIM-10, prescrit,
+  demande les examens et imprime l'ordonnance.
+  & La gestion des comptes et des référentiels.\\
+\hline
+Technicien de laboratoire & Saisit les résultats des examens demandés dans sa
+  structure. & Les examens des autres structures, le dossier médical complet.\\
+\hline
+Responsable sanitaire & Lit les indicateurs agrégés, la morbidité par région
+  et l'activité des structures ; exporte en CSV.
+  & Tout accès nominatif : aucun nom de patient ne lui parvient.\\
+\hline
+Administrateur & Gère les structures, le personnel, les référentiels, les
+  comptes, et relance les contrôles d'intégrité.
+  & Rien, mais toutes ses actions passent par les mêmes contraintes.\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Aperçu des écrans principaux}
+
+La figure~\ref{fig:ecrans} présente les deux interfaces les plus
+représentatives de la séparation entre prise en charge clinique nominative
+(Praticien) et pilotage statistique agrégé (Responsable sanitaire).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.485\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/ecran-praticien.png}\\[1.5mm]
+  {\footnotesize\itshape Praticien : diagnostics CIM-10, ordonnance et examens
+   d'une consultation.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/ecran-statistiques.png}\\[1.5mm]
+  {\footnotesize\itshape Responsable sanitaire : indicateurs agrégés et veille
+   des maladies à déclaration obligatoire.}
+\end{minipage}
+\caption{Interfaces clés de l'application SuiviSanté.}
+\label{fig:ecrans}
+\end{figure}
+
+\newpage
+
+% =====================================================================
+%  PAGE 5 - INTEGRITE ET SECURITE
+% =====================================================================
+\section{Garanties d'intégrité, vérifications et sécurité}
+
+Une règle de gestion qui n'est écrite que dans un rapport n'est pas une règle.
+Chacune est portée par un mécanisme technique précis au niveau de la base ou
+de la couche applicative, et le dernier écran de l'application les rejoue en
+direct.
+
+\begin{table}[H]
+\caption{Principales règles de gestion et mécanismes qui les garantissent}
+\label{tab:regles}
+\centering\small
+\begin{tabular}{|C{1.4cm}|L{6.7cm}|L{5.7cm}|}
+\hline
+\textbf{Règle} & \centering\textbf{Énoncé abrégé}
+  & \centering\arraybackslash\textbf{Mécanisme qui la garantit}\\
+\hline
+RG08 & Un patient n'est enregistré qu'une fois.
+  & Index de détection des doublons et contrôle à la saisie.\\
+\hline
+RG12 & Au plus un diagnostic principal par consultation.
+  & Colonne générée et index unique, sans déclencheur.\\
+\hline
+RG14 & Un médicament ne figure qu'une fois par ordonnance.
+  & Clé primaire de \textsc{prescription}.\\
+\hline
+RG16 & Rien de calculable n'est stocké.
+  & Absence de colonne \texttt{age} et \texttt{imc}, vérifiée par un test.\\
+\hline
+RG17 & Un patient avec historique ne s'efface pas.
+  & Clé étrangère \texttt{ON DELETE RESTRICT}.\\
+\hline
+RG19 & Le praticien doit être affecté au service ce jour-là.
+  & Déclencheur, doublé par un contrôle applicatif.\\
+\hline
+RG20 & Pas deux consultations à la même minute pour un patient.
+  & Index unique \texttt{(idPatient, dateHeureConsult)}.\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Vérification sur les données livrées}
+
+Les six contrôles d'intégrité renvoient zéro anomalie sur le jeu de données de
+démonstration (520 patients, 1\,141 consultations). Les \textbf{78 tests
+automatisés} passent avec succès, dont un parcours complet de bout en bout :
+accueil $\rightarrow$ praticien $\rightarrow$ laboratoire. Un audit automatique
+parcourt en outre les quatorze écrans sous les cinq profils, en 1440 et en
+390 pixels de large, et vérifie l'absence d'erreur JavaScript, de débordement
+horizontal et de commande sans effet.
+
+\subsection{Limite connue du formalisme}
+
+Trois règles ne se dessinent pas sur un modèle Entité-Association : RG19, RG07
+et RG15. Elles exigent des déclencheurs (triggers). Or, un hébergement
+mutualisé gratuit les refuse (erreur \#1419, privilège \texttt{SUPER}) ; la
+couche applicative prend alors le relais, et les tests le prouvent.
+
+\subsection{Dispositif de sécurité}
+
+La sécurisation des accès et des données médicales repose sur cinq exigences
+techniques :
+
+\begin{itemize}
+  \item \textbf{Aucun mot de passe en clair} : la base ne contient qu'une
+    empreinte PBKDF2-SHA256 à 260\,000 itérations.
+  \item \textbf{Requêtes préparées} : aucune valeur saisie par l'utilisateur
+    n'est concaténée dans une chaîne SQL.
+  \item \textbf{Protection anti-CSRF} : chaque opération d'écriture exige un
+    jeton anti-CSRF valide.
+  \item \textbf{Absence d'identifiant dans le dépôt} : le fichier
+    \texttt{.env} est exclu via \texttt{.gitignore}, et les valeurs de
+    production sont saisies directement dans l'hébergeur.
+  \item \textbf{Quatre comptes MySQL distincts} : l'application ne peut pas
+    modifier le schéma, le compte statistique n'a de droits que sur les vues
+    agrégées, et un compte de lecture seule sert aux vérifications.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+%  PAGE 6 - LIVRABLES ET MISE EN SERVICE
+% =====================================================================
+\section{Livrables, mise en service et perspectives}
+
+\subsection{Ce qui est livré}
+
+\begin{table}[H]
+\caption{Inventaire des livrables du projet SuiviSanté}
+\label{tab:livrables}
+\centering\small
+\begin{tabular}{|L{3.7cm}|L{10.8cm}|}
+\hline
+\centering\textbf{Livrable} & \centering\arraybackslash\textbf{Contenu}\\
+\hline
+Document de présentation & Le présent document.\\
+\hline
+MCD & Quatre vues commentées, la table des associations et leurs cardinalités,
+  au format PDF et image.\\
+\hline
+Dossier de modélisation & Règles de gestion, dictionnaire des données des
+  114 propriétés, MLD, dépendances fonctionnelles, normalisation jusqu'à la
+  BCNF, inventaire des contraintes, politique de droits, revue critique du
+  premier modèle.\\
+\hline
+Dossier des écrans & Les écrans de l'application, par profil, avec leur rôle.\\
+\hline
+Scripts SQL & Schéma, jeu de données, vues, déclencheurs, bibliothèque de
+  52 requêtes commentées, droits d'accès.\\
+\hline
+Application & Code source complet, 78 tests automatisés, scripts d'audit,
+  guide de déploiement.\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Mise en service}
+
+\begin{enumerate}
+  \item Créer une base MySQL, puis importer dans phpMyAdmin, dans cet ordre :
+    \texttt{01\_schema.sql}, \texttt{02\_donnees.sql}, \texttt{03\_vues.sql}.
+    Le script \texttt{04\_declencheurs.sql} est facultatif : il échoue sur un
+    hébergement sans privilège \texttt{SUPER}, sans dommage pour la base.
+  \item Publier le code sur GitHub. Le fichier \texttt{.gitignore} empêche la
+    publication des identifiants.
+  \item Déployer sur Render en service web Python, commande de démarrage
+    \texttt{gunicorn app:app}, et saisir les variables d'environnement de
+    connexion. Le point de contrôle \texttt{/sante} indique si la base répond.
+\end{enumerate}
+
+\subsection{Suites possibles}
+
+\begin{itemize}
+  \item Ajouter l'hospitalisation par une entité \textsc{sejour} liée à la
+    consultation d'entrée.
+  \item Historiser les tarifs d'examens pour reconstituer une facture ancienne.
+  \item Ouvrir une interface de collecte hors ligne pour les postes de santé
+    sans connexion permanente.
+  \item Brancher un outil de restitution sur les vues agrégées, sans donner
+    accès aux tables nominatives.
+  \item Partitionner \textsc{consultation} par année lorsque la volumétrie
+    l'exigera, et ajouter un journal des accès aux dossiers médicaux.
+\end{itemize}
+
+\subsection{Conclusion}
+
+Une base de données bien conçue ne se juge pas à la beauté de son diagramme,
+mais au nombre d'erreurs qu'elle rend impossibles. Les décisions qui ont le
+plus compté dans ce projet ne sont pas les plus visibles : fermer une liste de
+valeurs, refuser de stocker un âge, transformer une association en entité.
+Chacune ferme la porte à une incohérence qu'aucune relecture humaine n'aurait
+rattrapée.
+
+\subsection{Liens du projet}
+
+Lien d'accès à l'application : \href{\lienApplication}{Suivi Santé -
+Accéder à l'application}\\
+Code source : \href{\lienDepot}{dépôt GitHub du projet}
+
+\end{document}

@@ -53,7 +53,6 @@ def creer_application(config=None):
             "jeton_csrf": securite.jeton_csrf,
             "PROFILS": securite,
             "nom_application": application.config["NOM_APPLICATION"],
-            "version": application.config["VERSION"],
             "sous_titre": application.config["SOUS_TITRE"],
             "etablissement": application.config["ETABLISSEMENT"],
             "annee": dt.date.today().year,
@@ -80,8 +79,7 @@ def creer_application(config=None):
         etat = bd.etat_base()
         if not etat["accessible"]:
             return jsonify({"statut": "base_indisponible"}), 503
-        return jsonify({"statut": "ok",
-                        "version": application.config["VERSION"], **etat})
+        return jsonify({"statut": "ok", **etat})
 
     # --- pages d'erreur
     @application.errorhandler(400)

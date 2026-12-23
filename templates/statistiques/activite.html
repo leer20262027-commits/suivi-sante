@@ -16,7 +16,7 @@
       <thead>
         <tr>
           <th>Structure</th><th>Type</th><th>Region</th>
-          <th class="nombre">Consultations</th>
+          <th class="nombre">Consultations</th><th>Part</th>
           <th class="nombre">Patients</th><th class="nombre">Recette</th>
         </tr>
       </thead>
@@ -26,12 +26,10 @@
           <td class="table-titre-ligne" data-libelle="Structure">{{ s.nomStructure }}</td>
           <td class="petit" data-libelle="Type">{{ s.libelleType }}</td>
           <td class="petit" data-libelle="Region">{{ s.nomRegion }}</td>
-          <td class="nombre gras avec-part" data-libelle="Consultations">
-            {{ s.nbConsultations }}
-            {{ m.barre_part(s.nbConsultations, maxi) }}
-          </td>
+          <td class="nombre gras" data-libelle="Consultations">{{ s.nbConsultations }}</td>
+          <td style="min-width:110px" data-libelle="Part">{{ m.barre_part(s.nbConsultations, maxi) }}</td>
           <td class="nombre" data-libelle="Patients">{{ s.nbPatients }}</td>
-          <td class="nombre compact" data-libelle="Recette">{{ s.recette|montant }}</td>
+          <td class="nombre" data-libelle="Recette">{{ s.recette|montant }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -57,8 +55,8 @@
     <table class="table adaptative">
       <thead>
         <tr><th>Region de la structure</th><th class="nombre">Consultations</th>
-            <th class="nombre">Hors departement</th>
-            <th class="nombre">Part</th></tr>
+            <th class="nombre">Hors departement</th><th class="nombre">Part</th>
+            <th>Part</th></tr>
       </thead>
       <tbody>
         {% for r in recours %}
@@ -66,10 +64,8 @@
           <td class="table-titre-ligne" data-libelle="Region de la structure">{{ r.regionStructure }}</td>
           <td class="nombre" data-libelle="Consultations">{{ r.nbConsultations }}</td>
           <td class="nombre" data-libelle="Hors departement">{{ r.nbHorsDepartement }}</td>
-          <td class="nombre gras avec-part" data-libelle="Part">
-            {{ r.partHorsDepartement }} %
-            {{ m.barre_part(r.partHorsDepartement, 100) }}
-          </td>
+          <td class="nombre gras" data-libelle="Part">{{ r.partHorsDepartement }} %</td>
+          <td style="min-width:110px" data-libelle="Part">{{ m.barre_part(r.partHorsDepartement, 100) }}</td>
         </tr>
         {% endfor %}
       </tbody>

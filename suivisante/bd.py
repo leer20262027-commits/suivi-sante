@@ -91,10 +91,8 @@ def expression_age(colonne_naissance: str, date_reference: str) -> str:
     L'age n'etant jamais stocke (RG16), il est toujours calcule ainsi.
     """
     n, r = colonne_naissance, date_reference
-    # MySQL n'accepte pas INTEGER comme cible de CAST : il faut SIGNED.
-    entier = "INTEGER" if moteur() == "sqlite" else "SIGNED"
-    return (f"(CAST(SUBSTR({r}, 1, 4) AS {entier})"
-            f" - CAST(SUBSTR({n}, 1, 4) AS {entier})"
+    return (f"(CAST(SUBSTR({r}, 1, 4) AS INTEGER)"
+            f" - CAST(SUBSTR({n}, 1, 4) AS INTEGER)"
             f" - (CASE WHEN SUBSTR({r}, 6, 5) < SUBSTR({n}, 6, 5)"
             f" THEN 1 ELSE 0 END))")
 

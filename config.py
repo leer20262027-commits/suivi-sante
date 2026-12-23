@@ -56,7 +56,6 @@ class Configuration:
 
     # --- application
     DEBUG = _booleen("FLASK_DEBUG")
-    VERSION = "1.5"
     NOM_APPLICATION = "SuiviSante"
     SOUS_TITRE = "Suivi des consultations et des patients"
     ETABLISSEMENT = "ENSAE Senegal - ISE 2e annee - Bases de donnees 01"

@@ -13,7 +13,7 @@
       <input type="search" id="filtre-maladies" data-filtre="#table-maladies"
              placeholder="paludisme, B50, respiratoire...">
     </div>
-    <div class="table-enveloppe defilante">
+    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
       <table class="table" id="table-maladies">
         <thead>
           <tr><th>Code</th><th>Libelle</th><th>Chapitre</th><th>Declaration</th></tr>
@@ -42,7 +42,7 @@
     <span class="petit faible" style="margin-left:auto">{{ medicaments|length }} references</span>
   </summary>
   <div class="bloc-corps">
-    <div class="table-enveloppe defilante">
+    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
       <table class="table">
         <thead>
           <tr><th>Code</th><th>DCI</th><th>Nom commercial</th><th>Forme</th>
@@ -104,7 +104,7 @@
     </span>
   </summary>
   <div class="bloc-corps">
-    <div class="table-enveloppe defilante">
+    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
       <table class="table">
         <thead><tr><th>Code</th><th>Departement</th><th>Region</th></tr></thead>
         <tbody>

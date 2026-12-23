@@ -6122,19 +6122,19 @@ INSERT INTO PROFIL (codeProfil, libelleProfil, descriptionP) VALUES
   ('LABO', 'Technicien de laboratoire', 'Saisit les resultats des examens demandes dans sa structure.'),
   ('RESP', 'Responsable sanitaire', 'Consulte les statistiques agregees, sans acces nominatif aux dossiers.');
 INSERT INTO UTILISATEUR (login, motDePasseHash, nomComplet, codeProfil, codeStructure, codeService, matricule, actif, dateCreationCpt) VALUES
-  ('admin', 'pbkdf2:sha256:260000$S5574UauTpkYqmvA$536b14a2a053bd13312e0d43a1341eba2d8ac275055ace643d7fbcbe977c2ce2', 'Administrateur de la base', 'ADMI', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
-  ('resp.national', 'pbkdf2:sha256:260000$y2cNnFaylPrUPjl6$bf8d187436c1a637affc1afc4d46cae0253487cef2c955ab28e9ec34c6199af7', 'Responsable national du suivi sanitaire', 'RESP', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
-  ('resp.thies', 'pbkdf2:sha256:260000$WJrlppG4i98CkmU4$29204daa562b376bde0c86e38a7edb435cf4657a6ba93b2ecc8f46b1fe5bba39', 'Responsable regional de Thies', 'RESP', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
-  ('accueil.pikine', 'pbkdf2:sha256:260000$HbK5cEyLvNIfb08e$16834944e8aecc5d1a9230de2a8993de62a3bb39a862b608c444e0fb0d6a26ec', 'Agent d''accueil - Pikine', 'ACCU', 'STR003', 'S01', NULL, 1, '2026-01-05 08:00:00'),
-  ('accueil.thies', 'pbkdf2:sha256:260000$QxMDx3Gqv2m9yI1X$e348cde7e1763209536004a5c753b58352f630a2318f76313fb7f543c7984e0b', 'Agent d''accueil - Thies', 'ACCU', 'STR006', 'S01', NULL, 1, '2026-01-05 08:00:00'),
-  ('accueil.ziguinchor', 'pbkdf2:sha256:260000$uKgMXMvUGMl5z7fT$9904d26bd448d57a8b87d9b8faecc1e2e66eb8d92f72d1220538b286a495873b', 'Agent d''accueil - Ziguinchor', 'ACCU', 'STR009', 'S01', NULL, 1, '2026-01-05 08:00:00'),
-  ('accueil.dakar', 'pbkdf2:sha256:260000$U6OZHwFWnvBUnBpy$2b6ae1d5af71f9a3e8bde58e4160d79199b43bf15163d4688e1b04d624cfd1d4', 'Agent d''accueil - Hopital Principal', 'ACCU', 'STR001', 'S06', NULL, 1, '2026-01-05 08:00:00'),
-  ('dr.pikine', 'pbkdf2:sha256:260000$f3URkO61DH2bAkhw$0bfcb8ddb705829f4b6ef69a436fc7e5675271c0664b6b2fb8cf2e44698a5d14', 'Medecin - Centre de sante de Pikine', 'PRAT', 'STR003', 'S01', 'MAT10019', 1, '2026-01-05 08:00:00'),
-  ('dr.thies', 'pbkdf2:sha256:260000$FQJuxI0zYObGSLaO$6a9f34b21a41438bc28a6b1129e7cd307e6c751cd2afa421a1fa547edd25d67e', 'Medecin - Hopital regional de Thies', 'PRAT', 'STR006', 'S02', 'MAT10033', 1, '2026-01-05 08:00:00'),
-  ('dr.ziguinchor', 'pbkdf2:sha256:260000$2tiMG3RWjiboHCcs$ba7f163b9a5f824c4163c41d0a48c00af055f753e5e72ccc33fcb19f87f69eb2', 'Medecin - Hopital de Ziguinchor', 'PRAT', 'STR009', 'S01', 'MAT10046', 1, '2026-01-05 08:00:00'),
-  ('dr.dakar', 'pbkdf2:sha256:260000$kbCMpZE7hurwEgq0$0599142805c672069b09ff318f63ec34085799f732bf2562588f456738505264', 'Medecin - Hopital Principal de Dakar', 'PRAT', 'STR001', 'S02', 'MAT10002', 1, '2026-01-05 08:00:00'),
-  ('labo.pikine', 'pbkdf2:sha256:260000$SMHRbxFuFS89t3Ke$f24ed177e266e9906995bb3142c6b1612694b196a925fb9c4da2d643c7eac692', 'Technicien de laboratoire - Pikine', 'LABO', 'STR003', 'S04', 'MAT10017', 1, '2026-01-05 08:00:00'),
-  ('labo.thies', 'pbkdf2:sha256:260000$bXHcudcBXuk9neou$b2e5bce01f3c0abafe01085db5c7c1eb104ef4a4e56d0ac17489acf87899d626', 'Technicien de laboratoire - Thies', 'LABO', 'STR006', 'S04', 'MAT10031', 1, '2026-01-05 08:00:00');
+  ('admin', 'pbkdf2:sha256:260000$I9I4Sou04WdiElVA$b0a730c60fcbfbc5f7707c65fc60b7211738d3f5fec7b6dd2c161b6dd4f846ac', 'Administrateur de la base', 'ADMI', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
+  ('resp.national', 'pbkdf2:sha256:260000$xVY30Rb23hvfUTSs$ca4527fd062e7fb3b13862aef4225dbf3e81f6ed3c2b7175c622b91b881216b9', 'Responsable national du suivi sanitaire', 'RESP', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
+  ('resp.thies', 'pbkdf2:sha256:260000$0zou6yrsIyf23Bp0$42cc53ccd62a87c28e55a345c0ea9660b9538c2235c9d6ee88511632c6413b53', 'Responsable regional de Thies', 'RESP', NULL, NULL, NULL, 1, '2026-01-05 08:00:00'),
+  ('accueil.pikine', 'pbkdf2:sha256:260000$g3CqxhOMcKYWDgMD$7ae190aaa11673118ef0f3d961aece0f1a42ed2214a1e124ffff14109a9ebaa0', 'Agent d''accueil - Pikine', 'ACCU', 'STR003', 'S01', NULL, 1, '2026-01-05 08:00:00'),
+  ('accueil.thies', 'pbkdf2:sha256:260000$UR7fSMZFQSS9jwE7$54ae5575ea726db486fa8db2695a38240a8dd4874385c59a27fe2357e5d2dba7', 'Agent d''accueil - Thies', 'ACCU', 'STR006', 'S01', NULL, 1, '2026-01-05 08:00:00'),
+  ('accueil.ziguinchor', 'pbkdf2:sha256:260000$4tO2D4XWnBkQ9JcM$81799c3140bcc4ca9a63dd81457f84524f51a478261c8d76b276ccafd1d2bdaa', 'Agent d''accueil - Ziguinchor', 'ACCU', 'STR009', 'S01', NULL, 1, '2026-01-05 08:00:00'),
+  ('accueil.dakar', 'pbkdf2:sha256:260000$MvpfaZcwCzq8nT9x$34dffb5b58d5cb39842b0a6bd6990c3500458691477e95ac597d484c7aa50458', 'Agent d''accueil - Hopital Principal', 'ACCU', 'STR001', 'S06', NULL, 1, '2026-01-05 08:00:00'),
+  ('dr.pikine', 'pbkdf2:sha256:260000$gO6V8gUllvvsryhq$f597a9e572ee3200a108e90768cf6ea46f1da53fb15f45a8df9240e9bcf982a1', 'Medecin - Centre de sante de Pikine', 'PRAT', 'STR003', 'S01', 'MAT10019', 1, '2026-01-05 08:00:00'),
+  ('dr.thies', 'pbkdf2:sha256:260000$MxC4qNUE7n9N5f1x$4dc6a0bc4606a2e0a80da24a6ed901a249c0f9e9a498a56ebd80dd6b1f78ec44', 'Medecin - Hopital regional de Thies', 'PRAT', 'STR006', 'S01', NULL, 1, '2026-01-05 08:00:00'),
+  ('dr.ziguinchor', 'pbkdf2:sha256:260000$RGmwoJAqfpfSMNu8$7c83bc5010919266ad74cedb592d71e352ebaf5df87ea0f5da63cce26ba2ade8', 'Medecin - Hopital de Ziguinchor', 'PRAT', 'STR009', 'S01', 'MAT10046', 1, '2026-01-05 08:00:00'),
+  ('dr.dakar', 'pbkdf2:sha256:260000$wa2sek8JWDLkTkCC$70d10af5e539adf2bf60dc8b981d76c3e07901e9b0ea67e87a008af33bc77644', 'Medecin - Hopital Principal de Dakar', 'PRAT', 'STR001', 'S01', NULL, 1, '2026-01-05 08:00:00'),
+  ('labo.pikine', 'pbkdf2:sha256:260000$M0Sz6BasNuJ3HdRQ$77349d2f6b26d3eb8cfe0a20423c5f23088f6eacb006ca1f70cd23660a5fad79', 'Technicien de laboratoire - Pikine', 'LABO', 'STR003', 'S04', 'MAT10017', 1, '2026-01-05 08:00:00'),
+  ('labo.thies', 'pbkdf2:sha256:260000$dHe1j6T9CwAV5GZn$e6326e21458acfbd30ac555756f03b2c45369f7440bbb7faa9f187a390f91b1e', 'Technicien de laboratoire - Thies', 'LABO', 'STR006', 'S04', 'MAT10031', 1, '2026-01-05 08:00:00');
 
 -- =====================================================================
 --  Fin du script 02. Controles attendus :

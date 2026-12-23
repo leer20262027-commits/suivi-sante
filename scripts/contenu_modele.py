@@ -415,34 +415,14 @@ CONTRAINTES_HORS_MCD = [
      "estPrincipal) fait le reste, puisque les valeurs NULL n'entrent pas en "
      "conflit dans un index unique MySQL."),
     ("RG22", "Coherence entre le profil d'un compte et son rattachement",
-     "Declencheurs trg_utilisateur_avant_insert et trg_utilisateur_avant_update : "
-     "un compte praticien ou laboratoire exige un matricule et un service, et le "
-     "couple (codeStructure, codeService) est renseigne entierement ou pas du tout."),
-    ("RG04", "Une structure n'est jamais sa propre structure de reference",
-     "Declencheurs trg_structure_avant_insert et trg_structure_avant_update. "
-     "Cette regle avait d'abord ete ecrite en contrainte CHECK, et MySQL 8 l'a "
-     "refusee : une colonne soumise a une action referentielle (ici ON DELETE "
-     "SET NULL sur codeStructureRef) ne peut pas figurer dans un CHECK, c'est "
-     "l'erreur #3823. Le cas est instructif : il montre qu'une regle de gestion "
-     "parfaitement exprimable sur le papier peut se heurter a une limite du "
-     "SGBD, et qu'il faut alors changer de mecanisme sans changer la regle."),
+     "Contrainte CHECK ck_utilisateur_service pour le couple structure-service, "
+     "et declencheur trg_utilisateur_avant_insert pour l'obligation de matricule."),
 ]
 
 # =====================================================================
 #  7. Revue critique du premier MCD (11 novembre 2026)
 # =====================================================================
 CORRECTIONS = [
-    ("Jeu de donnees en conflit avec la regle RG22",
-     "Deux comptes de profil PRAT, dr.thies et dr.dakar, etaient ecrits sans "
-     "matricule : le generateur cherchait un praticien dans un service precis "
-     "et n'en trouvait aucun. Les scripts se chargeaient quand meme, parce que "
-     "les donnees etaient importees avant les declencheurs. Charges dans "
-     "l'autre ordre, ils etaient refuses par le declencheur de RG22.",
-     "Le generateur elargit desormais sa recherche aux autres services de la "
-     "structure, et s'arrete avec un message explicite si un compte reste sans "
-     "matricule. Les quatre scripts se chargent maintenant dans n'importe quel "
-     "ordre, declencheurs compris. Defaut trouve en rejouant l'ensemble sur un "
-     "serveur MySQL, ce que la verification sur SQLite ne pouvait pas voir."),
     ("Decompte errone dans l'en-tete",
      "Le premier MCD annoncait 13 entites et 3 liens n:m. Le diagramme en "
      "comptait 12 et 5. L'en-tete a ete refaite a partir du diagramme, et non "

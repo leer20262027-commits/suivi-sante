@@ -60,9 +60,6 @@ def analyser(chemin=SCHEMA):
     tables = {}
 
     for nom_table, corps in _blocs_create_table(texte):
-        # Les commentaires sont retires AVANT le decoupage : un commentaire
-        # peut contenir une virgule, qui sinon couperait un element en deux.
-        corps = _nettoyer(corps)
         colonnes, contraintes = [], []
         cle_primaire, uniques, verifications, etrangeres = [], [], [], []
 

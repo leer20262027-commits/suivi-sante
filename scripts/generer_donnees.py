@@ -616,40 +616,13 @@ COMPTES = [
     ("labo.thies", "Labo@2026", "Technicien de laboratoire - Thies", "LABO", "STR006", "S04", "TECHNICIEN_LABO"),
 ]
 
-def service_et_praticien(cs, prefere, categorie):
-    """Rattache un compte a un service ou quelqu'un exerce reellement.
-
-    Le service souhaite n'accueille pas toujours un praticien de la
-    categorie voulue : on elargit alors a tout praticien de ce service,
-    puis aux autres services de la meme structure. Sans cette recherche,
-    le compte repartait avec un matricule vide, ce que la regle RG22
-    refuse a l'insertion.
-    """
-    services = services_par_structure[cs]
-    ordre = ([prefere] + [s for s in services if s != prefere]
-             if prefere in services else list(services))
-    for essai in ordre:
-        for cat in ((categorie, None) if categorie else (None,)):
-            trouve = praticien_de(cs, essai, cat)
-            if trouve:
-                return essai, trouve
-    return ordre[0], None
-
-
 utilisateurs = []
 for login, mdp, nom_complet, profil, cs, srv, categorie in COMPTES:
     matricule = None
     if cs:
+        srv = service_de(cs, srv)
         if categorie:
-            srv, matricule = service_et_praticien(cs, srv, categorie)
-        else:
-            srv = service_de(cs, srv)
-    if profil in ("PRAT", "LABO") and matricule is None:
-        raise SystemExit(
-            f"Compte {login} sans matricule : aucun praticien n'exerce dans "
-            f"la structure {cs}. La regle RG22 refuserait cette ligne.")
-    if profil in ("PRAT", "LABO", "ACCU") and not cs:
-        raise SystemExit(f"Compte {login} sans service de rattachement.")
+            matricule = praticien_de(cs, srv, categorie) or praticien_de(cs, srv)
     utilisateurs.append((login, hacher(mdp), nom_complet, profil, cs, srv,
                          matricule, 1, "2026-01-05 08:00:00"))
 

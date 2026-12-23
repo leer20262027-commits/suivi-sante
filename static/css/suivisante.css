@@ -245,19 +245,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid;
   grid-template-columns: var(--largeur-barre) minmax(0, 1fr);
   min-height: 100vh;
-  transition: grid-template-columns .26s cubic-bezier(.4, 0, .2, 1);
 }
-
-/* Sur grand ecran, le bouton a trois barres replie le menu pour laisser
-   toute la largeur aux tableaux. Le choix est memorise d'une page a
-   l'autre. Sur telephone, le meme bouton ouvre le menu par-dessus. */
-.application.barre-repliee { grid-template-columns: 0 minmax(0, 1fr); }
-.application.barre-repliee > .barre {
-  opacity: 0; pointer-events: none;
-  transition: opacity .18s ease, visibility .18s;
-  visibility: hidden;
-}
-.barre { transition: opacity .2s ease .06s; }
 
 /* --- barre laterale */
 .barre {
@@ -374,34 +362,25 @@ a:hover { text-decoration-thickness: 2px; }
 .contenu { padding: var(--e-5); max-width: 1320px; }
 .contenu > * + * { margin-top: var(--e-5); }
 
-/* .bouton definit display:inline-flex plus bas dans la feuille : il faut
-   une specificite superieure, sinon la regle ci-dessous est ignoree. */
-.entete .bascule-barre { display: inline-flex; }
+.bascule-barre { display: none; }
 
 /* --- responsive */
 @media (max-width: 960px) {
-  /* En etroit le menu glisse par-dessus le contenu : la grille repasse a
-     une colonne et le repli du grand ecran n'a plus cours. */
-  .application,
-  .application.barre-repliee { grid-template-columns: minmax(0, 1fr); }
-  .barre, .application.barre-repliee > .barre {
+  .application { grid-template-columns: minmax(0, 1fr); }
+  .barre {
     position: fixed; inset: 0 auto 0 0; width: min(84vw, var(--largeur-barre));
-    transform: translateX(-100%);
-    transition: transform .24s cubic-bezier(.4, 0, .2, 1);
-    z-index: 40; box-shadow: var(--ombre-2);
-    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translateX(-100%); transition: transform .2s ease; z-index: 40;
+    box-shadow: var(--ombre-2);
   }
   .barre.ouverte { transform: translateX(0); }
+  .bascule-barre { display: inline-flex; }
   .contenu { padding: var(--e-4) var(--e-4) var(--e-6); }
   .entete { padding: var(--e-3) var(--e-4); }
   .compte-detail { display: none; }
   .voile {
     position: fixed; inset: 0; background: rgba(4, 20, 18, .5);
-    z-index: 30; border: 0; cursor: pointer;
-    opacity: 0; transition: opacity .2s ease;
-    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    z-index: 30; border: 0;
   }
-  .voile.visible { opacity: 1; }
 }
 
 /* ---------------------------------------------------------------------
@@ -462,10 +441,7 @@ p { margin: 0; }
 }
 
 /* --- grilles */
-/* align-items: start : chaque carte prend la hauteur de son contenu. Sans
-   cela, la carte la plus courte d'une rangee est etiree jusqu'a la plus
-   longue et se termine par une grande zone vide. */
-.grille { display: grid; gap: var(--e-4); align-items: start; }
+.grille { display: grid; gap: var(--e-4); }
 .grille-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grille-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .grille-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
@@ -510,14 +486,6 @@ p { margin: 0; }
    --------------------------------------------------------------------- */
 .table-enveloppe { overflow-x: auto; min-width: 0; }
 
-/* Un tableau de plusieurs centaines de lignes etire la page sur des
-   milliers de pixels. On le borne en hauteur : l'en-tete reste colle en
-   haut et seules les lignes defilent. */
-.table-enveloppe.defilante {
-  max-height: min(60vh, 560px); overflow-y: auto; scrollbar-gutter: stable;
-}
-.table-enveloppe.defilante table.table thead th { z-index: 2; }
-
 table.table {
   width: 100%; border-collapse: collapse; font-size: var(--t-md);
 }
@@ -547,23 +515,12 @@ table.table td.nombre, table.table th.nombre {
 table.table td.action { text-align: right; white-space: nowrap; }
 table.table td.compact { white-space: nowrap; }
 
-/* Le meme nom sert pour un <td> entier et pour un <span> a l'interieur
-   d'une cellule. Un <td> doit garder display:table-cell, sinon il sort
-   de la ligne du tableau : le display:block ne vise donc que le span. */
-.table-titre-ligne { font-weight: 600; line-height: 1.35; }
-span.table-titre-ligne, div.table-titre-ligne { display: block; }
+.table-titre-ligne { font-weight: 600; display: block; line-height: 1.35; }
 .table-sous-ligne {
   display: block; font-size: var(--t-xs); color: var(--texte-faible);
   line-height: 1.4; margin-top: 1px;
 }
 .table-sous-ligne .etiquette { margin-top: 3px; }
-
-/* Un nombre et sa barre de proportion dans la meme cellule : la barre
-   se glisse sous le chiffre plutot que d'occuper une colonne en double. */
-table.table td.avec-part { min-width: 104px; }
-table.table td.avec-part .barre-part {
-  margin-top: 5px; margin-left: auto; width: 84px; min-width: 0;
-}
 
 /* barre de proportion dans un tableau */
 .barre-part {
@@ -770,29 +727,16 @@ legend { padding: 0; font-size: var(--t-sm); font-weight: 650; }
    Dessines en SVG par static/js/graphiques.js. Les couleurs viennent
    des memes jetons, donc les graphiques suivent le theme.
    --------------------------------------------------------------------- */
-/* Toutes les classes dessinees portent le prefixe g- : les elements d'un
-   SVG recoivent les memes regles CSS que le reste de la page, et une
-   classe comme .barre, qui habille la barre laterale, s'appliquerait
-   sinon aux rectangles du graphique (hauteur 100vh, fond fonce...). */
-.graphique { width: 100%; display: block; overflow: visible; }
-.graphique text {
-  font-family: var(--police); fill: var(--texte-faible);
-  font-variant-numeric: tabular-nums;
-}
-.graphique .g-axe { stroke: var(--bordure-forte); stroke-width: 1; }
-.graphique .g-grille { stroke: var(--bordure); stroke-width: 1; stroke-dasharray: 2 5; }
-.graphique .g-barre { fill: var(--primaire); transition: fill .15s ease; }
-.graphique .g-barre-2 { fill: var(--alerte); transition: fill .15s ease; }
-.graphique .g-barre:hover, .graphique .g-barre-2:hover { opacity: .82; }
-.graphique .g-piste { fill: var(--surface-3); }
-.graphique .g-ligne {
-  fill: none; stroke: var(--primaire); stroke-width: 2.2;
-  stroke-linejoin: round; stroke-linecap: round;
-}
-.graphique .g-aire { fill: color-mix(in srgb, var(--primaire) 14%, transparent); }
-.graphique .g-point { fill: var(--surface); stroke: var(--primaire); stroke-width: 2; }
-.graphique .g-valeur { fill: var(--texte); font-weight: 600; }
-.graphique .g-nom { fill: var(--texte-doux); }
+.graphique { width: 100%; display: block; }
+.graphique text { font-family: var(--police); fill: var(--texte-faible); }
+.graphique .axe { stroke: var(--bordure); stroke-width: 1; }
+.graphique .grille-ligne { stroke: var(--bordure); stroke-width: 1; stroke-dasharray: 2 4; }
+.graphique .barre { fill: var(--primaire); }
+.graphique .barre-secondaire { fill: var(--alerte); }
+.graphique .ligne { fill: none; stroke: var(--primaire); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.graphique .aire { fill: color-mix(in srgb, var(--primaire) 14%, transparent); }
+.graphique .point { fill: var(--surface); stroke: var(--primaire); stroke-width: 2; }
+.graphique .etiquette-valeur { fill: var(--texte); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .legende { display: flex; flex-wrap: wrap; gap: var(--e-4); font-size: var(--t-sm); color: var(--texte-doux); }
 .legende-item { display: inline-flex; align-items: center; gap: var(--e-2); }
@@ -981,162 +925,10 @@ details.bloc .bloc-corps { padding: 0 var(--e-4) var(--e-4); }
 
 /* --- grilles : une seule colonne des que la place manque */
 @media (max-width: 560px) {
-  .grille-2, .grille-3 { grid-template-columns: minmax(0, 1fr); }
-  /* Les tuiles de chiffres restent a deux par rangee : empilees une par
-     une, elles occupent a elles seules le premier ecran du telephone. */
-  .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+  .grille-2, .grille-3, .grille-4 { grid-template-columns: minmax(0, 1fr); }
   .contenu { padding: var(--e-4) var(--e-3) var(--e-6); }
-}
-@media (max-width: 360px) {
-  .grille-4 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* --- graphiques : jamais de defilement horizontal de la page */
 .graphique { max-width: 100%; }
 figure[data-graphique] { min-width: 0; overflow: hidden; }
-
-/* ---------------------------------------------------------------------
-   15. FINITIONS : FLUIDITE ET MICRO-INTERACTIONS
-
-   L'application recharge une page entiere a chaque lien. Ces reglages
-   comblent l'attente et donnent du relief aux elements que l'on peut
-   actionner. Tout ce qui bouge ici est annule par le bloc
-   prefers-reduced-motion de la section 02.
-   --------------------------------------------------------------------- */
-
-/* --- fil de progression du chargement, en haut de la fenetre */
-.fil-progression {
-  position: fixed; top: 0; left: 0; height: 2px; width: 0;
-  background: linear-gradient(90deg,
-    var(--primaire), color-mix(in srgb, var(--primaire) 45%, #ffffff));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--primaire) 60%, transparent);
-  z-index: 120; opacity: 0; border-radius: 0 2px 2px 0;
-  transition: width .2s ease, opacity .2s ease;
-}
-.fil-progression.actif { opacity: 1; }
-
-/* --- bouton en attente apres un envoi */
-.bouton.occupe { position: relative; color: transparent !important; }
-.bouton.occupe::after {
-  content: ""; position: absolute; inset: 0; margin: auto;
-  width: 15px; height: 15px; border-radius: 50%;
-  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
-  border-top-color: currentColor;
-  animation: rotation .62s linear infinite;
-}
-.bouton-primaire.occupe::after { border-top-color: var(--primaire-texte); }
-@keyframes rotation { to { transform: rotate(360deg); } }
-.bouton:disabled { cursor: progress; opacity: .9; }
-
-/* --- relief au survol et a l'appui */
-.bouton { transition: background .14s ease, border-color .14s ease,
-          color .14s ease, box-shadow .14s ease, transform .1s ease; }
-.bouton:active:not(:disabled) { transform: translateY(1px); }
-.bouton-primaire:hover { box-shadow: var(--ombre-2); }
-
-.carte { transition: box-shadow .18s ease, border-color .18s ease; }
-/* Seules les cartes qui mènent quelque part se soulevent. */
-a.carte:hover, .carte-cliquable:hover {
-  box-shadow: var(--ombre-2);
-  border-color: color-mix(in srgb, var(--primaire) 35%, var(--bordure));
-}
-
-table.table tbody tr { transition: background .12s ease; }
-
-.lien-nav { transition: background .14s ease, color .14s ease; }
-
-/* --- un contour de focus visible et homogene, au clavier seulement */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--primaire);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
-.barre :where(a, button):focus-visible { outline-color: #ffffff; }
-
-/* --- arrivee de la page : le contenu monte d'un cheveu en apparaissant */
-@keyframes entree-contenu {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
-}
-.contenu > * { animation: entree-contenu .32s cubic-bezier(.22, .7, .3, 1) both; }
-.contenu > *:nth-child(1) { animation-delay: 0ms; }
-.contenu > *:nth-child(2) { animation-delay: 40ms; }
-.contenu > *:nth-child(3) { animation-delay: 80ms; }
-.contenu > *:nth-child(n+4) { animation-delay: 110ms; }
-
-/* --- defilement : ancrage doux et barres discretes */
-html { scroll-behavior: smooth; }
-* { scrollbar-width: thin; scrollbar-color: var(--bordure-forte) transparent; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb {
-  background: var(--bordure-forte); border-radius: 6px;
-  border: 3px solid transparent; background-clip: content-box;
-}
-::-webkit-scrollbar-thumb:hover { background-clip: content-box;
-  background-color: var(--texte-faible); }
-::-webkit-scrollbar-track { background: transparent; }
-
-/* --- les longues listes ne sont peintes qu'a l'approche du regard */
-.table-enveloppe.defilante tbody tr {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 42px;
-}
-
-/* A l'impression et dans les captures, le contenu doit etre fixe. */
-@media print {
-  .contenu > * { animation: none !important; opacity: 1 !important;
-                 transform: none !important; }
-  .fil-progression { display: none !important; }
-}
-
-/* ---------------------------------------------------------------------
-   16. FINITIONS VISUELLES
-   --------------------------------------------------------------------- */
-
-/* --- barre laterale : un degrade tres leger evite l'aplat de couleur,
-       et l'element courant porte un repere a gauche. */
-.barre {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, #ffffff 4%, transparent) 0%,
-    transparent 38%,
-    color-mix(in srgb, #000000 10%, transparent) 100%);
-  border-right: 1px solid rgba(255, 255, 255, .06);
-}
-.lien-nav { position: relative; }
-.lien-nav[aria-current="page"]::before {
-  content: ""; position: absolute; left: -.55rem; top: 20%; bottom: 20%;
-  width: 3px; border-radius: 0 3px 3px 0;
-  background: var(--vert-300, #8fd6c4);
-}
-.lien-nav:not([aria-current="page"]):hover { transform: translateX(1px); }
-.lien-nav { transition: background .14s ease, color .14s ease,
-            transform .14s ease; }
-
-/* --- entete : l'ombre n'apparait qu'une fois la page defilee, pour
-       marquer la separation sans alourdir le haut de page au repos. */
-.entete { transition: box-shadow .2s ease, border-color .2s ease; }
-.entete.detachee {
-  box-shadow: 0 1px 12px -4px color-mix(in srgb, var(--texte) 22%, transparent);
-  border-bottom-color: transparent;
-}
-
-/* --- tuiles de chiffres : un voile radial donne du volume, et la tuile
-       repond legerement au survol. */
-.tuile::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 100% at 100% 0%,
-    color-mix(in srgb, var(--primaire) 7%, transparent) 0%, transparent 62%);
-}
-.tuile { transition: box-shadow .18s ease, transform .18s ease; }
-.tuile:hover { box-shadow: var(--ombre-2); transform: translateY(-1px); }
-
-/* --- en-tete de tableau : lisible meme colle en haut d'une liste longue */
-table.table thead th {
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--bordure-forte);
-}
-
-/* --- separateurs de cartes moins durs */
-.carte-entete { border-bottom-color: color-mix(in srgb,
-  var(--bordure) 70%, transparent); }
