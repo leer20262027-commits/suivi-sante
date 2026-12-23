@@ -47,7 +47,7 @@
                 <span class="table-titre-ligne">{{ d.libelleMaladie }}</span>
                 <span class="table-sous-ligne">{{ d.chapitreCIM }}</span>
                 {% if d.declarObligatoire %}
-                <span class="etiquette etiquette-danger">Declaration obligatoire</span>
+                <span class="etiquette etiquette-danger">Déclaration obligatoire</span>
                 {% endif %}
               </td>
               <td data-libelle="Type">{{ m.etiquette_diagnostic(d.typeDiagnostic) }}</td>
@@ -120,8 +120,8 @@
       <div class="table-enveloppe">
         <table class="table adaptative">
           <thead>
-            <tr><th>Medicament</th><th>Forme</th><th>Posologie</th>
-                <th class="nombre">Duree</th><th class="nombre">Quantite</th>
+            <tr><th>Médicament</th><th>Forme</th><th>Posologie</th>
+                <th class="nombre">Durée</th><th class="nombre">Quantité</th>
                 <th class="action"></th></tr>
           </thead>
           <tbody>
@@ -163,9 +163,9 @@
               action="{{ url_for('praticien.ajouter_prescription', id_consultation=c.idConsultation) }}">
           <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
           <div class="champ" style="flex:2 1 220px">
-            <label for="codeMedicament">Medicament</label>
+            <label for="codeMedicament">Médicament</label>
             <select id="codeMedicament" name="codeMedicament" required>
-              <option value="">Choisir un medicament</option>
+              <option value="">Choisir un médicament</option>
               {% for med in medicaments %}
               <option value="{{ med.codeMedicament }}">
                 {{ med.dci }}{% if med.dosage %} {{ med.dosage }}{% endif %}
@@ -180,12 +180,12 @@
                    maxlength="80" placeholder="1 comprime matin et soir">
           </div>
           <div class="champ" style="flex:0 1 110px">
-            <label for="dureeTraitement">Duree (j)</label>
+            <label for="dureeTraitement">Durée (j)</label>
             <input type="number" id="dureeTraitement" name="dureeTraitement"
                    required min="1" max="365" value="5">
           </div>
           <div class="champ" style="flex:0 1 110px">
-            <label for="quantitePrescrite">Quantite</label>
+            <label for="quantitePrescrite">Quantité</label>
             <input type="number" id="quantitePrescrite" name="quantitePrescrite"
                    required min="1" max="500" value="10">
           </div>
@@ -197,15 +197,15 @@
     {# --------------------------------------------------------- examens #}
     <section class="carte" id="examens">
       <div class="carte-entete">
-        <h2>Examens complementaires</h2>
+        <h2>Examens complémentaires</h2>
       </div>
 
       {% if examens %}
       <div class="table-enveloppe">
         <table class="table adaptative">
           <thead>
-            <tr><th>Examen</th><th>Statut</th><th>Resultat</th>
-                <th>Interpretation</th><th class="action"></th></tr>
+            <tr><th>Examen</th><th>Statut</th><th>Résultat</th>
+                <th>Interprétation</th><th class="action"></th></tr>
           </thead>
           <tbody>
             {% for e in examens %}
@@ -249,7 +249,7 @@
               action="{{ url_for('praticien.demander_examen', id_consultation=c.idConsultation) }}">
           <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
           <div class="champ" style="flex:2 1 260px">
-            <label for="codeExamen">Examen a demander</label>
+            <label for="codeExamen">Examen à demander</label>
             <select id="codeExamen" name="codeExamen" required>
               <option value="">Choisir un examen</option>
               {% for examen in types_examen %}
@@ -262,7 +262,7 @@
           <button type="submit" class="bouton bouton-primaire">Demander</button>
         </form>
         <p class="champ-aide" style="margin-top:.5rem">
-          L'examen demande apparait immediatement dans la file d'attente du
+          L'examen demande apparaît immédiatement dans la file d'attente du
           laboratoire de cette structure.
         </p>
       </div>
@@ -289,7 +289,7 @@
           <dt>Lieu</dt>
           <dd>{{ c.libelleService }}<br>
             <span class="petit faible">{{ c.nomStructure }}</span></dd>
-          <dt>Cout</dt><dd>{{ c.coutConsultation|montant }}</dd>
+          <dt>Coût</dt><dd>{{ c.coutConsultation|montant }}</dd>
         </dl>
       </div>
     </section>
@@ -298,7 +298,7 @@
       <div class="carte-entete"><h2>Constantes</h2></div>
       <div class="carte-corps">
         <dl class="description">
-          <dt>Temperature</dt>
+          <dt>Température</dt>
           <dd class="chiffres">{{ (c.temperature ~ ' degres') if c.temperature else '-' }}</dd>
           <dt>Poids</dt>
           <dd class="chiffres">{{ (c.poids ~ ' kg') if c.poids else '-' }}</dd>

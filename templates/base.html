@@ -80,10 +80,10 @@
       <form method="post" action="{{ url_for('auth.deconnexion') }}">
         <input type="hidden" name="jeton_csrf" value="{{ jeton_csrf() }}">
         <button type="submit" class="bouton bouton-discret bouton-petit"
-                style="color:inherit;padding-left:0">Se deconnecter</button>
+                style="color:inherit;padding-left:0">Se déconnecter</button>
       </form>
       <p class="minuscule" style="margin-top:.4rem;opacity:.8">
-        {{ etablissement }}
+        {{ etablissement }}<br>version {{ version }}
       </p>
     </div>
   </nav>

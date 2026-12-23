@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Contenu redactionnel du dossier de modelisation.
+Contenu rédactionnel du dossier de modélisation.
 
-Ce module ne contient AUCUNE structure technique : les types, les cles,
+Ce module ne contient AUCUNE structure technique : les types, les clés,
 les contraintes et les index sont lus directement dans sql/01_schema.sql
-par scripts/analyser_schema.py. Ici ne figurent que les elements qui
-demandent un jugement humain : les commentaires fonctionnels, les regles
-de gestion, la lecture des associations, les dependances fonctionnelles
+par scripts/analyser_schema.py. Ici ne figurent que les éléments qui
+demandent un jugement humain : les commentaires fonctionnels, les règles
+de gestion, la lecture des associations, les dépendances fonctionnelles
 et les choix de conception.
 """
 
@@ -14,25 +14,25 @@ et les choix de conception.
 #  1. Role de chaque relation
 # =====================================================================
 ROLES = {
-    "REGION": "Referentiel",
-    "DEPARTEMENT": "Referentiel",
-    "TYPE_STRUCTURE": "Referentiel",
-    "STRUCTURE_SANITAIRE": "Operationnelle",
-    "SERVICE": "Operationnelle (identification relative)",
-    "SPECIALITE": "Referentiel",
-    "MALADIE": "Referentiel (CIM-10)",
-    "MEDICAMENT": "Referentiel",
-    "TYPE_EXAMEN": "Referentiel",
-    "PRATICIEN": "Operationnelle",
-    "DETENIR": "Association maillee n:m",
-    "AFFECTATION": "Entite d'historisation",
-    "PATIENT": "Operationnelle",
-    "CONSULTATION": "Operationnelle (coeur du modele)",
-    "DIAGNOSTIC": "Association maillee n:m",
-    "PRESCRIPTION": "Association maillee n:m",
-    "EXAMEN": "Association maillee n:m",
-    "PROFIL": "Referentiel applicatif",
-    "UTILISATEUR": "Operationnelle (securite)",
+    "REGION": "Référentiel",
+    "DEPARTEMENT": "Référentiel",
+    "TYPE_STRUCTURE": "Référentiel",
+    "STRUCTURE_SANITAIRE": "Opérationnelle",
+    "SERVICE": "Opérationnelle (identification relative)",
+    "SPECIALITE": "Référentiel",
+    "MALADIE": "Référentiel (CIM-10)",
+    "MEDICAMENT": "Référentiel",
+    "TYPE_EXAMEN": "Référentiel",
+    "PRATICIEN": "Opérationnelle",
+    "DETENIR": "Association maillée n:m",
+    "AFFECTATION": "Entité d'historisation",
+    "PATIENT": "Opérationnelle",
+    "CONSULTATION": "Opérationnelle (coeur du modèle)",
+    "DIAGNOSTIC": "Association maillée n:m",
+    "PRESCRIPTION": "Association maillée n:m",
+    "EXAMEN": "Association maillée n:m",
+    "PROFIL": "Référentiel applicatif",
+    "UTILISATEUR": "Opérationnelle (sécurité)",
 }
 
 # =====================================================================
@@ -42,71 +42,71 @@ ROLES = {
 # =====================================================================
 COMMENTAIRES = {
     # --- REGION
-    "REGION.codeRegion": "Code officiel de la region, sur deux chiffres",
-    "REGION.nomRegion": "Nom de la region, unique dans la base",
+    "REGION.codeRegion": "Code officiel de la région, sur deux chiffres",
+    "REGION.nomRegion": "Nom de la région, unique dans la base",
     # --- DEPARTEMENT
-    "DEPARTEMENT.codeDepartement": "Code du departement : les deux chiffres de la region suivis de deux chiffres",
-    "DEPARTEMENT.nomDepartement": "Nom du departement",
-    "DEPARTEMENT.codeRegion": "Region d'appartenance (association CONTENIR)",
+    "DEPARTEMENT.codeDepartement": "Code du département : les deux chiffres de la région suivis de deux chiffres",
+    "DEPARTEMENT.nomDepartement": "Nom du département",
+    "DEPARTEMENT.codeRegion": "Région d'appartenance (association CONTENIR)",
     # --- TYPE_STRUCTURE
     "TYPE_STRUCTURE.codeType": "Code du type de structure",
-    "TYPE_STRUCTURE.libelleType": "Libelle : EPS niveaux 1 a 3, centre, poste ou case de sante",
-    "TYPE_STRUCTURE.niveauPyramide": "Niveau dans la pyramide sanitaire : 1 peripherique, 2 intermediaire, 3 central",
+    "TYPE_STRUCTURE.libelleType": "Libelle : EPS niveaux 1 à 3, centre, poste ou case de santé",
+    "TYPE_STRUCTURE.niveauPyramide": "Niveau dans la pyramide sanitaire : 1 périphérique, 2 intermédiaire, 3 central",
     # --- STRUCTURE_SANITAIRE
     "STRUCTURE_SANITAIRE.codeStructure": "Identifiant de la structure sanitaire",
-    "STRUCTURE_SANITAIRE.nomStructure": "Nom usuel de l'etablissement",
+    "STRUCTURE_SANITAIRE.nomStructure": "Nom usuel de l'établissement",
     "STRUCTURE_SANITAIRE.adresseStructure": "Quartier et ville d'implantation",
-    "STRUCTURE_SANITAIRE.telStructure": "Telephone de l'accueil",
+    "STRUCTURE_SANITAIRE.telStructure": "Téléphone de l'accueil",
     "STRUCTURE_SANITAIRE.statutJuridique": "Public, prive ou confessionnel",
-    "STRUCTURE_SANITAIRE.dateOuverture": "Date d'ouverture de l'etablissement",
+    "STRUCTURE_SANITAIRE.dateOuverture": "Date d'ouverture de l'établissement",
     "STRUCTURE_SANITAIRE.latitude": "Latitude, pour la cartographie des indicateurs",
     "STRUCTURE_SANITAIRE.longitude": "Longitude, pour la cartographie des indicateurs",
-    "STRUCTURE_SANITAIRE.codeDepartement": "Departement d'implantation (association SITUER)",
+    "STRUCTURE_SANITAIRE.codeDepartement": "Département d'implantation (association SITUER)",
     "STRUCTURE_SANITAIRE.codeType": "Type de structure (association CLASSER)",
-    "STRUCTURE_SANITAIRE.codeStructureRef": "Structure de reference, vide au sommet de la pyramide (association reflexive RATTACHER)",
+    "STRUCTURE_SANITAIRE.codeStructureRef": "Structure de référence, vide au sommet de la pyramide (association réflexive RATTACHER)",
     # --- SERVICE
-    "SERVICE.codeStructure": "Structure a laquelle le service appartient : fait partie de la cle",
-    "SERVICE.codeService": "Code du service, unique seulement a l'interieur de la structure",
-    "SERVICE.libelleService": "Medecine generale, pediatrie, maternite, laboratoire, urgences",
+    "SERVICE.codeStructure": "Structure à laquelle le service appartient : fait partie de la clé",
+    "SERVICE.codeService": "Code du service, unique seulement à l'intérieur de la structure",
+    "SERVICE.libelleService": "Médecine générale, pédiatrie, maternité, laboratoire, urgences",
     "SERVICE.capaciteAccueil": "Nombre de places d'accueil du service",
     # --- SPECIALITE
-    "SPECIALITE.codeSpecialite": "Code de la specialite medicale",
-    "SPECIALITE.libelleSpecialite": "Intitule de la specialite",
+    "SPECIALITE.codeSpecialite": "Code de la spécialité médicale",
+    "SPECIALITE.libelleSpecialite": "Intitulé de la spécialité",
     # --- MALADIE
-    "MALADIE.codeCIM": "Code de la classification internationale des maladies, 10e revision",
+    "MALADIE.codeCIM": "Code de la classification internationale des maladies, 10e révision",
     "MALADIE.libelleMaladie": "Libelle officiel de la maladie",
     "MALADIE.chapitreCIM": "Chapitre de la classification, pour les regroupements statistiques",
-    "MALADIE.declarObligatoire": "Vrai si la maladie est a declaration obligatoire : declenche l'alerte sanitaire",
+    "MALADIE.declarObligatoire": "Vrai si la maladie est à déclaration obligatoire : déclenche l'alerte sanitaire",
     # --- MEDICAMENT
-    "MEDICAMENT.codeMedicament": "Code interne du medicament",
-    "MEDICAMENT.dci": "Denomination commune internationale, le nom scientifique de la molecule",
+    "MEDICAMENT.codeMedicament": "Code interne du médicament",
+    "MEDICAMENT.dci": "Dénomination commune internationale, le nom scientifique de la molécule",
     "MEDICAMENT.nomCommercial": "Nom de marque, facultatif",
-    "MEDICAMENT.formeGalenique": "Comprime, sirop, injectable, suppositoire, pommade, gelule, sachet, goutte",
-    "MEDICAMENT.dosage": "Dosage par unite de prise",
-    "MEDICAMENT.classeTherap": "Classe therapeutique : antipaludeen, antibiotique, antalgique...",
-    "MEDICAMENT.medicEssentiel": "Vrai si le medicament figure sur la liste nationale des medicaments essentiels",
+    "MEDICAMENT.formeGalenique": "Comprime, sirop, injectable, suppositoire, pommade, gélule, sachet, goutte",
+    "MEDICAMENT.dosage": "Dosage par unité de prise",
+    "MEDICAMENT.classeTherap": "Classe thérapeutique : antipaludéen, antibiotique, antalgique...",
+    "MEDICAMENT.medicEssentiel": "Vrai si le médicament figure sur la liste nationale des médicaments essentiels",
     # --- TYPE_EXAMEN
     "TYPE_EXAMEN.codeExamen": "Code du type d'examen",
-    "TYPE_EXAMEN.libelleExamen": "Intitule de l'examen",
+    "TYPE_EXAMEN.libelleExamen": "Intitulé de l'examen",
     "TYPE_EXAMEN.categorieExamen": "Biologie, imagerie, fonctionnel ou autre",
-    "TYPE_EXAMEN.uniteMesure": "Unite du resultat quand il est quantitatif ; vide pour un examen qualitatif",
+    "TYPE_EXAMEN.uniteMesure": "Unité du résultat quand il est quantitatif ; vide pour un examen qualitatif",
     "TYPE_EXAMEN.tarifExamen": "Tarif courant de l'examen, en francs CFA",
     # --- PRATICIEN
     "PRATICIEN.matricule": "Matricule du personnel soignant",
     "PRATICIEN.nomPraticien": "Nom de famille",
-    "PRATICIEN.prenomPraticien": "Prenom",
+    "PRATICIEN.prenomPraticien": "Prénom",
     "PRATICIEN.sexePraticien": "M ou F",
     "PRATICIEN.dateNaissPrat": "Date de naissance",
-    "PRATICIEN.categoriePrat": "Medecin, sage-femme, infirmier ou technicien de laboratoire",
-    "PRATICIEN.telPraticien": "Telephone professionnel",
-    "PRATICIEN.emailPraticien": "Courriel professionnel, unique s'il est renseigne",
-    "PRATICIEN.dateRecrutement": "Date d'entree en fonction",
+    "PRATICIEN.categoriePrat": "Médecin, sage-femme, infirmier ou technicien de laboratoire",
+    "PRATICIEN.telPraticien": "Téléphone professionnel",
+    "PRATICIEN.emailPraticien": "Courriel professionnel, unique s'il est renseigné",
+    "PRATICIEN.dateRecrutement": "Date d'entrée en fonction",
     # --- DETENIR
     "DETENIR.matricule": "Praticien concerne",
-    "DETENIR.codeSpecialite": "Specialite detenue",
-    "DETENIR.dateObtention": "Date d'obtention du diplome : propriete portee par l'association",
+    "DETENIR.codeSpecialite": "Spécialité détenue",
+    "DETENIR.dateObtention": "Date d'obtention du diplôme : propriété portée par l'association",
     # --- AFFECTATION
-    "AFFECTATION.idAffectation": "Cle technique de l'affectation, pour la designer sans manipuler quatre colonnes",
+    "AFFECTATION.idAffectation": "Clé technique de l'affectation, pour la designer sans manipuler quatre colonnes",
     "AFFECTATION.matricule": "Praticien affecte",
     "AFFECTATION.codeStructure": "Structure d'affectation",
     "AFFECTATION.codeService": "Service d'affectation",
@@ -115,93 +115,93 @@ COMMENTAIRES = {
     # --- PATIENT
     "PATIENT.idPatient": "Identifiant attribue au patient lors de son enregistrement",
     "PATIENT.nomPatient": "Nom de famille",
-    "PATIENT.prenomPatient": "Prenom",
+    "PATIENT.prenomPatient": "Prénom",
     "PATIENT.sexePatient": "M ou F",
-    "PATIENT.dateNaissPatient": "Date de naissance. L'age n'est jamais stocke : il se calcule (RG16)",
-    "PATIENT.telPatient": "Telephone du patient ou de son accompagnant",
-    "PATIENT.adressePatient": "Adresse precise a l'interieur du departement de residence",
-    "PATIENT.dateEnregistrement": "Date de creation de la fiche",
-    "PATIENT.codeDepartement": "Departement de residence (association RESIDER)",
+    "PATIENT.dateNaissPatient": "Date de naissance. L'age n'est jamais stocké : il se calcule (RG16)",
+    "PATIENT.telPatient": "Téléphone du patient ou de son accompagnant",
+    "PATIENT.adressePatient": "Adresse précise à l'intérieur du département de résidence",
+    "PATIENT.dateEnregistrement": "Date de création de la fiche",
+    "PATIENT.codeDepartement": "Département de résidence (association RESIDER)",
     # --- CONSULTATION
     "CONSULTATION.idConsultation": "Identifiant de la consultation",
     "CONSULTATION.dateHeureConsult": "Date et heure de l'acte",
-    "CONSULTATION.typeConsultation": "Premiere visite, suivi ou urgence",
-    "CONSULTATION.motifConsultation": "Plainte exprimee par le patient, en texte libre",
-    "CONSULTATION.temperature": "Temperature en degres Celsius, entre 30 et 45",
+    "CONSULTATION.typeConsultation": "Première visite, suivi ou urgence",
+    "CONSULTATION.motifConsultation": "Plainte exprimée par le patient, en texte libre",
+    "CONSULTATION.temperature": "Température en degrés Celsius, entre 30 et 45",
     "CONSULTATION.poids": "Poids en kilogrammes",
-    "CONSULTATION.taille": "Taille en metres",
+    "CONSULTATION.taille": "Taille en mètrès",
     "CONSULTATION.tensionSyst": "Tension systolique en mmHg",
-    "CONSULTATION.tensionDiast": "Tension diastolique en mmHg, toujours inferieure a la systolique",
+    "CONSULTATION.tensionDiast": "Tension diastolique en mmHg, toujours inférieure à la systolique",
     "CONSULTATION.observation": "Compte rendu clinique du praticien",
     "CONSULTATION.coutConsultation": "Montant facture pour l'acte, en francs CFA",
-    "CONSULTATION.idPatient": "Patient recu (association CONCERNER)",
-    "CONSULTATION.matricule": "Praticien ayant realise l'acte (association REALISER)",
+    "CONSULTATION.idPatient": "Patient reçu (association CONCERNER)",
+    "CONSULTATION.matricule": "Praticien ayant réalisé l'acte (association REALISER)",
     "CONSULTATION.codeStructure": "Structure du service d'accueil (association ACCUEILLIR)",
     "CONSULTATION.codeService": "Service d'accueil (association ACCUEILLIR)",
     # --- DIAGNOSTIC
     "DIAGNOSTIC.idConsultation": "Consultation au cours de laquelle le diagnostic est pose",
-    "DIAGNOSTIC.codeCIM": "Maladie diagnostiquee",
+    "DIAGNOSTIC.codeCIM": "Maladie diagnostiquée",
     "DIAGNOSTIC.typeDiagnostic": "Principal, secondaire ou suspicion",
-    "DIAGNOSTIC.stadeGravite": "Simple, grave ou tres grave",
-    "DIAGNOSTIC.estPrincipal": "Colonne generee : vaut 1 pour un diagnostic principal, NULL sinon. Sert uniquement a l'index unique qui garantit la RG12",
+    "DIAGNOSTIC.stadeGravite": "Simple, grave ou très grave",
+    "DIAGNOSTIC.estPrincipal": "Colonne générée : vaut 1 pour un diagnostic principal, NULL sinon. Sert uniquement à l'index unique qui garantit la RG12",
     # --- PRESCRIPTION
     "PRESCRIPTION.idConsultation": "Consultation qui porte l'ordonnance",
-    "PRESCRIPTION.codeMedicament": "Medicament prescrit",
+    "PRESCRIPTION.codeMedicament": "Médicament prescrit",
     "PRESCRIPTION.posologie": "Mode de prise, en clair sur l'ordonnance",
-    "PRESCRIPTION.dureeTraitement": "Duree du traitement en jours, de 1 a 365",
-    "PRESCRIPTION.quantitePrescrite": "Nombre d'unites delivrees, de 1 a 500",
+    "PRESCRIPTION.dureeTraitement": "Durée du traitement en jours, de 1 à 365",
+    "PRESCRIPTION.quantitePrescrite": "Nombre d'unités délivrées, de 1 à 500",
     # --- EXAMEN
-    "EXAMEN.idConsultation": "Consultation a l'origine de la demande",
+    "EXAMEN.idConsultation": "Consultation à l'origine de la demande",
     "EXAMEN.codeExamen": "Type d'examen demande",
-    "EXAMEN.statutExamen": "En attente, realise ou annule",
-    "EXAMEN.dateRealisation": "Date et heure de realisation au laboratoire",
-    "EXAMEN.valeurResultat": "Valeur mesuree, pour un examen quantitatif",
-    "EXAMEN.interpretation": "Positif, negatif, normal, anormal ou non concluant. Liste FERMEE : c'est elle qui rend les taux calculables",
-    "EXAMEN.matriculeLabo": "Technicien de laboratoire ayant saisi le resultat",
+    "EXAMEN.statutExamen": "En attente, réalisé ou annule",
+    "EXAMEN.dateRealisation": "Date et heure de réalisation au laboratoire",
+    "EXAMEN.valeurResultat": "Valeur mesurée, pour un examen quantitatif",
+    "EXAMEN.interpretation": "Positif, négatif, normal, anormal ou non concluant. Liste FERMEE : c'est elle qui rend les taux calculables",
+    "EXAMEN.matriculeLabo": "Technicien de laboratoire ayant saisi le résultat",
     # --- PROFIL
     "PROFIL.codeProfil": "Code du profil applicatif",
-    "PROFIL.libelleProfil": "Intitule du profil",
+    "PROFIL.libelleProfil": "Intitulé du profil",
     "PROFIL.descriptionP": "Ce que le profil autorise, en une phrase",
     # --- UTILISATEUR
-    "UTILISATEUR.idUtilisateur": "Cle technique du compte",
+    "UTILISATEUR.idUtilisateur": "Clé technique du compte",
     "UTILISATEUR.login": "Identifiant de connexion, unique",
     "UTILISATEUR.motDePasseHash": "Empreinte PBKDF2-SHA256 du mot de passe. Le mot de passe en clair n'existe nulle part",
     "UTILISATEUR.nomComplet": "Nom affiche dans l'application",
     "UTILISATEUR.codeProfil": "Profil applicatif du compte",
-    "UTILISATEUR.codeStructure": "Structure de rattachement ; vide pour un perimetre national",
-    "UTILISATEUR.codeService": "Service de rattachement ; vide pour un perimetre national",
+    "UTILISATEUR.codeStructure": "Structure de rattachement ; vide pour un périmètre national",
+    "UTILISATEUR.codeService": "Service de rattachement ; vide pour un périmètre national",
     "UTILISATEUR.matricule": "Praticien associe, obligatoire pour les profils praticien et laboratoire",
     "UTILISATEUR.actif": "Vrai si le compte peut se connecter",
-    "UTILISATEUR.dateCreationCpt": "Date de creation du compte",
-    "UTILISATEUR.derniereConnex": "Date de la derniere connexion reussie",
+    "UTILISATEUR.dateCreationCpt": "Date de création du compte",
+    "UTILISATEUR.derniereConnex": "Date de la dernière connexion réussie",
 }
 
 # =====================================================================
 #  3. Regles de gestion
 # =====================================================================
 REGLES = [
-    ("RG01", "Le territoire est decoupe en regions, chaque region en departements. Un departement appartient a une seule region."),
-    ("RG02", "Une structure sanitaire est implantee dans un et un seul departement."),
-    ("RG03", "Chaque structure releve d'un seul type : EPS, centre de sante, poste de sante ou case de sante."),
-    ("RG04", "Une structure peut etre rattachee a au plus une structure de reference, et une structure peut servir de reference a plusieurs autres. C'est la pyramide sanitaire."),
-    ("RG05", "Une structure est organisee en services. Un service appartient a une seule structure et son code n'est unique qu'a l'interieur de celle-ci."),
-    ("RG06", "Un praticien peut detenir plusieurs specialites, chacune avec sa date d'obtention. Une meme specialite est detenue par plusieurs praticiens."),
-    ("RG07", "Un praticien est affecte a au moins un service. Chaque affectation est datee et l'historique est conserve. Deux affectations d'un meme praticien ne peuvent pas se chevaucher."),
-    ("RG08", "Un patient est enregistre une seule fois et identifie par un numero unique."),
-    ("RG09", "Un patient reside dans un et un seul departement."),
-    ("RG10", "Une consultation concerne un seul patient, est realisee par un seul praticien et se deroule dans un seul service."),
-    ("RG11", "Un patient peut avoir plusieurs consultations. L'historique complet est conserve."),
-    ("RG12", "Une consultation donne lieu a zero, un ou plusieurs diagnostics, dont AU PLUS UN diagnostic principal. Chaque diagnostic porte sur une maladie du referentiel CIM-10."),
-    ("RG13", "Une meme maladie peut etre diagnostiquee lors de plusieurs consultations."),
-    ("RG14", "Une consultation peut donner lieu a des prescriptions de medicaments, avec posologie, duree et quantite. Un meme medicament ne figure qu'une seule fois dans une consultation donnee."),
-    ("RG15", "Une consultation peut donner lieu a des examens. Le resultat est saisi par un technicien de laboratoire de la structure, et son interpretation est choisie dans une liste fermee de cinq valeurs."),
-    ("RG16", "L'age du patient, l'indice de masse corporelle et tout total calculable ne sont jamais stockes : ce sont des donnees derivees."),
-    ("RG17", "Un patient ne peut pas etre supprime tant qu'il possede des consultations."),
-    ("RG18", "Les referentiels sont alimentes independamment des consultations et ne sont pas modifiables par l'application courante."),
-    ("RG19", "Le praticien d'une consultation doit etre affecte, a la date de celle-ci, au service ou la consultation est realisee."),
-    ("RG20", "Deux consultations d'un meme patient ne peuvent pas avoir la meme date et la meme heure."),
-    ("RG21", "Chaque utilisateur de l'application possede un et un seul profil, qui determine les ecrans et les donnees auxquels il accede."),
-    ("RG22", "Un compte de profil praticien ou laboratoire est obligatoirement rattache a un praticien et a un service."),
+    ("RG01", "Le territoire est découpé en régions, chaque région en départements. Un département appartient à une seule région."),
+    ("RG02", "Une structure sanitaire est implantée dans un et un seul département."),
+    ("RG03", "Chaque structure relève d'un seul type : EPS, centre de santé, poste de santé ou case de santé."),
+    ("RG04", "Une structure peut être rattachée à au plus une structure de référence, et une structure peut servir de référence à plusieurs autres. C'est la pyramide sanitaire."),
+    ("RG05", "Une structure est organisée en services. Un service appartient à une seule structure et son code n'est unique qu'à l'intérieur de celle-ci."),
+    ("RG06", "Un praticien peut détenir plusieurs spécialités, chacune avec sa date d'obtention. Une même spécialité est détenue par plusieurs praticiens."),
+    ("RG07", "Un praticien est affecté à au moins un service. Chaque affectation est datée et l'historique est conservé. Deux affectations d'un même praticien ne peuvent pas se chevaucher."),
+    ("RG08", "Un patient est enregistré une seule fois et identifie par un numéro unique."),
+    ("RG09", "Un patient réside dans un et un seul département."),
+    ("RG10", "Une consultation concerne un seul patient, est réalisée par un seul praticien et se déroule dans un seul service."),
+    ("RG11", "Un patient peut avoir plusieurs consultations. L'historique complet est conservé."),
+    ("RG12", "Une consultation donne lieu à zéro, un ou plusieurs diagnostics, dont AU PLUS UN diagnostic principal. Chaque diagnostic porte sur une maladie du référentiel CIM-10."),
+    ("RG13", "Une même maladie peut être diagnostiquée lors de plusieurs consultations."),
+    ("RG14", "Une consultation peut donner lieu à des prescriptions de médicaments, avec posologie, durée et quantité. Un même médicament ne figure qu'une seule fois dans une consultation donnée."),
+    ("RG15", "Une consultation peut donner lieu à des examens. Le résultat est saisi par un technicien de laboratoire de la structure, et son interpretation est choisie dans une liste fermée de cinq valeurs."),
+    ("RG16", "L'age du patient, l'indice de masse corporelle et tout total calculable ne sont jamais stockes : ce sont des données dérivées."),
+    ("RG17", "Un patient ne peut pas être supprimé tant qu'il possède des consultations."),
+    ("RG18", "Les référentiels sont alimentes indépendamment des consultations et ne sont pas modifiables par l'application courante."),
+    ("RG19", "Le praticien d'une consultation doit être affecté, à la date de celle-ci, au service ou la consultation est réalisée."),
+    ("RG20", "Deux consultations d'un même patient ne peuvent pas avoir la même date et la même heure."),
+    ("RG21", "Chaque utilisateur de l'application possède un et un seul profil, qui détermine les écrans et les données auxquels il accède."),
+    ("RG22", "Un compte de profil praticien ou laboratoire est obligatoirement rattache à un praticien et à un service."),
 ]
 
 # =====================================================================
@@ -228,28 +228,28 @@ ENTITES_MCD = [
 # (nom, entite1, card1, entite2, card2, proprietes, type, lecture, regles)
 ASSOCIATIONS_MCD = [
     ("CONTENIR", "REGION", "1,n", "DEPARTEMENT", "1,1", [],
-     "Hierarchique n:1",
-     "Une region contient au moins un departement ; un departement appartient a une seule region.",
+     "Hiérarchique n:1",
+     "Une région contient au moins un département ; un département appartient à une seule région.",
      "RG01"),
     ("SITUER", "DEPARTEMENT", "0,n", "STRUCTURE_SANITAIRE", "1,1", [],
-     "Hierarchique n:1",
-     "Un departement abrite plusieurs structures, ou aucune ; une structure est implantee dans un seul departement.",
+     "Hiérarchique n:1",
+     "Un département abrite plusieurs structures, ou aucune ; une structure est implantée dans un seul département.",
      "RG02"),
     ("CLASSER", "TYPE_STRUCTURE", "0,n", "STRUCTURE_SANITAIRE", "1,1", [],
-     "Hierarchique n:1",
-     "Un type qualifie plusieurs structures ; une structure a un seul type.",
+     "Hiérarchique n:1",
+     "Un type qualifié plusieurs structures ; une structure a un seul type.",
      "RG03"),
     ("RATTACHER", "STRUCTURE_SANITAIRE", "0,n", "STRUCTURE_SANITAIRE", "0,1", [],
-     "Reflexive n:1",
-     "Une structure peut etre rattachee a une structure de reference, qui en chapeaute plusieurs.",
+     "Réflexive n:1",
+     "Une structure peut être rattachée à une structure de référence, qui en chapeaute plusieurs.",
      "RG04"),
     ("ORGANISER", "STRUCTURE_SANITAIRE", "1,n", "SERVICE", "1,1 (R)", [],
      "Lien identifiant",
      "Le (R) signale une identification relative : un service n'existe pas sans sa structure et son identifiant la reprend.",
      "RG05"),
     ("DETENIR", "PRATICIEN", "0,n", "SPECIALITE", "0,n", ["dateObtention"],
-     "Maillee n:m",
-     "Un praticien peut cumuler plusieurs specialites ; une specialite est partagee par plusieurs praticiens.",
+     "Maillée n:m",
+     "Un praticien peut cumuler plusieurs spécialités ; une spécialité est partagée par plusieurs praticiens.",
      "RG06"),
     ("PORTER", "PRATICIEN", "1,n", "AFFECTATION", "1,1", [],
      "Fonctionnel 1:n",
@@ -260,8 +260,8 @@ ASSOCIATIONS_MCD = [
      "Un service accueille plusieurs affectations successives ; une affectation vise un seul service.",
      "RG07"),
     ("RESIDER", "PATIENT", "1,1", "DEPARTEMENT", "0,n", [],
-     "Hierarchique n:1",
-     "Un patient reside dans un seul departement ; un departement compte plusieurs patients.",
+     "Hiérarchique n:1",
+     "Un patient réside dans un seul département ; un département compte plusieurs patients.",
      "RG09"),
     ("CONCERNER", "PATIENT", "0,n", "CONSULTATION", "1,1", [],
      "Fonctionnel 1:n",
@@ -269,40 +269,40 @@ ASSOCIATIONS_MCD = [
      "RG10, RG11"),
     ("REALISER", "PRATICIEN", "0,n", "CONSULTATION", "1,1", [],
      "Fonctionnel 1:n",
-     "Une consultation est realisee par un seul praticien, qui en est responsable.",
+     "Une consultation est réalisée par un seul praticien, qui en est responsable.",
      "RG10"),
     ("ACCUEILLIR", "SERVICE", "0,n", "CONSULTATION", "1,1", [],
      "Fonctionnel 1:n",
-     "Le service porte le lieu de l'acte ; la structure, le departement et la region s'en deduisent sans redondance.",
+     "Le service porte le lieu de l'acte ; la structure, le département et la région s'en déduisent sans redondance.",
      "RG10"),
     ("DIAGNOSTIQUER", "CONSULTATION", "0,n", "MALADIE", "0,n",
-     ["typeDiagnostic", "stadeGravite"], "Maillee n:m",
+     ["typeDiagnostic", "stadeGravite"], "Maillée n:m",
      "Une consultation peut poser plusieurs diagnostics ; une maladie revient dans plusieurs consultations.",
      "RG12, RG13"),
     ("PRESCRIRE", "CONSULTATION", "0,n", "MEDICAMENT", "0,n",
-     ["posologie", "dureeTraitement", "quantitePrescrite"], "Maillee n:m",
-     "L'ordonnance est portee par l'association : la posologie depend du couple consultation-medicament, de rien d'autre.",
+     ["posologie", "dureeTraitement", "quantitePrescrite"], "Maillée n:m",
+     "L'ordonnance est portée par l'association : la posologie dépend du couple consultation-medicament, de rien d'autre.",
      "RG14"),
     ("DEMANDER", "CONSULTATION", "0,n", "TYPE_EXAMEN", "0,n",
      ["statutExamen", "dateRealisation", "valeurResultat", "interpretation"],
-     "Maillee n:m",
-     "Le resultat depend de l'examen demande lors d'une consultation precise, pas du referentiel d'examens.",
+     "Maillée n:m",
+     "Le résultat dépend de l'examen demande lors d'une consultation précise, pas du référentiel d'examens.",
      "RG15"),
     ("SAISIR", "PRATICIEN", "0,n", "DEMANDER", "0,1", [],
      "Fonctionnel 1:n",
-     "Un technicien de laboratoire saisit plusieurs resultats ; un resultat est saisi par un seul technicien.",
+     "Un technicien de laboratoire saisit plusieurs résultats ; un résultat est saisi par un seul technicien.",
      "RG15"),
     ("POSSEDER", "PROFIL", "0,n", "UTILISATEUR", "1,1", [],
-     "Hierarchique n:1",
-     "Un profil est porte par plusieurs comptes ; un compte a un seul profil.",
+     "Hiérarchique n:1",
+     "Un profil est porté par plusieurs comptes ; un compte a un seul profil.",
      "RG21"),
     ("RATTACHER_CPT", "SERVICE", "0,n", "UTILISATEUR", "0,1", [],
-     "Hierarchique n:1",
-     "Un compte peut etre rattache a un service ; un service compte plusieurs comptes.",
+     "Hiérarchique n:1",
+     "Un compte peut être rattaché à un service ; un service compte plusieurs comptes.",
      "RG22"),
     ("INCARNER", "PRATICIEN", "0,1", "UTILISATEUR", "0,1", [],
      "Fonctionnel 1:1",
-     "Un compte praticien ou laboratoire est rattache au praticien qu'il represente.",
+     "Un compte praticien ou laboratoire est rattaché au praticien qu'il représente.",
      "RG22"),
 ]
 
@@ -351,34 +351,34 @@ DEPENDANCES = [
     ("UTILISATEUR",
      "idUtilisateur -> login, motDePasseHash, nomComplet, codeProfil, "
      "codeStructure, codeService, matricule, actif, dateCreationCpt, "
-     "derniereConnex ; login -> idUtilisateur (cle candidate)"),
+     "derniereConnex ; login -> idUtilisateur (clé candidate)"),
 ]
 
 NORMALISATION = [
     ("1FN", "Tout attribut est atomique et mono-value",
-     "Aucune colonne ne contient de liste. Il n'y a ni listeMedicaments dans "
+     "Aucune colonne ne contient de liste. Il n'y à ni listeMedicaments dans "
      "CONSULTATION, ni listeSpecialites dans PRATICIEN : les repetitions sont "
-     "portees par les relations DETENIR, DIAGNOSTIC, PRESCRIPTION et EXAMEN. "
-     "La tension est decoupee en deux colonnes, systolique et diastolique, "
+     "portées par les relations DETENIR, DIAGNOSTIC, PRESCRIPTION et EXAMEN. "
+     "La tension est découpée en deux colonnes, systolique et diastolique, "
      "parce que ce sont bien deux mesures distinctes."),
-    ("2FN", "Aucune dependance partielle d'une cle composee",
-     "Trois relations ont une cle composee. Dans PRESCRIPTION, de cle "
-     "(idConsultation, codeMedicament), la posologie, la duree et la quantite "
-     "dependent du couple entier : la meme molecule n'est pas prescrite de la "
-     "meme facon a deux patients. La DCI et la forme galenique, qui ne "
-     "dependent que du medicament, restent dans MEDICAMENT. Meme raisonnement "
+    ("2FN", "Aucune dépendance partielle d'une clé composée",
+     "Trois relations ont une clé composée. Dans PRESCRIPTION, de clé "
+     "(idConsultation, codeMedicament), la posologie, la durée et la quantité "
+     "dépendent du couple entier : la même molécule n'est pas prescrite de la "
+     "même façon à deux patients. La DCI et la forme galénique, qui ne "
+     "dépendent que du médicament, restent dans MEDICAMENT. Même raisonnement "
      "pour DIAGNOSTIC et pour EXAMEN, ou le tarif reste dans TYPE_EXAMEN."),
-    ("3FN", "Aucune dependance transitive",
-     "Le nom de la region n'est pas recopie dans STRUCTURE_SANITAIRE : il "
+    ("3FN", "Aucune dépendance transitive",
+     "Le nom de la région n'est pas recopié dans STRUCTURE_SANITAIRE : il "
      "s'obtient par DEPARTEMENT puis REGION. Le nom de la structure n'est pas "
      "recopie dans CONSULTATION : il s'obtient par SERVICE. Le libelle de la "
-     "maladie n'est pas recopie dans DIAGNOSTIC. Une information, un seul "
+     "maladie n'est pas recopié dans DIAGNOSTIC. Une information, un seul "
      "endroit."),
-    ("BCNF", "Toute source de dependance fonctionnelle elementaire est une cle",
-     "Aucun attribut non cle n'en determine un autre. Le seul cas qui "
-     "demandait un examen est UTILISATEUR, ou login est une cle candidate au "
-     "meme titre que idUtilisateur : la relation reste en BCNF puisque login "
-     "est bien une cle, declaree UNIQUE."),
+    ("BCNF", "Toute source de dépendance fonctionnelle élémentaire est une clé",
+     "Aucun attribut non clé n'en détermine un autre. Le seul cas qui "
+     "demandait un examen est UTILISATEUR, ou login est une clé candidate au "
+     "même titre que idUtilisateur : la relation reste en BCNF puisque login "
+     "est bien une clé, déclarée UNIQUE."),
 ]
 
 DONNEES_CALCULEES = [
@@ -386,11 +386,11 @@ DONNEES_CALCULEES = [
      "TIMESTAMPDIFF(YEAR, dateNaissPatient, CURDATE())"),
     ("Indice de masse corporelle", "poids et taille de la consultation",
      "ROUND(poids / (taille * taille), 1)"),
-    ("Cout total d'une ordonnance", "quantites et tarifs",
+    ("Coût total d'une ordonnance", "quantités et tarifs",
      "SUM(quantitePrescrite * tarif)"),
     ("Nombre de consultations d'un patient", "la table CONSULTATION",
      "COUNT(*) ... WHERE idPatient = ..."),
-    ("Taux de positivite d'un examen", "la colonne interpretation",
+    ("Taux de positivité d'un examen", "la colonne interpretation",
      "SUM(CASE WHEN interpretation = 'POSITIF' THEN 1 ELSE 0 END) / COUNT(*)"),
 ]
 
@@ -398,66 +398,86 @@ DONNEES_CALCULEES = [
 #  6. Contraintes non exprimables en Entite-Association
 # =====================================================================
 CONTRAINTES_HORS_MCD = [
-    ("RG19", "Le praticien doit etre affecte au service a la date de la consultation",
-     "Declencheur trg_consultation_avant_insert et trg_consultation_avant_update, "
-     "double par un controle applicatif. Un MCD sait dire qu'une consultation a "
-     "un praticien et un service, mais pas que les deux doivent etre compatibles "
-     "a une date donnee."),
-    ("RG07", "Les periodes d'affectation d'un meme praticien ne se chevauchent pas",
-     "Declencheur trg_affectation_avant_insert et trg_affectation_avant_update. "
+    ("RG19", "Le praticien doit être affecté au service à la date de la consultation",
+     "Déclencheur trg_consultation_avant_insert et trg_consultation_avant_update, "
+     "double par un contrôle applicatif. Un MCD sait dire qu'une consultation a "
+     "un praticien et un service, mais pas que les deux doivent être compatibles "
+     "à une date donnée."),
+    ("RG07", "Les périodes d'affectation d'un même praticien ne se chevauchent pas",
+     "Déclencheur trg_affectation_avant_insert et trg_affectation_avant_update. "
      "Une contrainte sur des intervalles de dates ne se dessine pas."),
-    ("RG15", "Seul un technicien de laboratoire de la structure peut saisir un resultat",
-     "Declencheur trg_examen_avant_update. La contrainte croise la categorie du "
+    ("RG15", "Seul un technicien de laboratoire de la structure peut saisir un résultat",
+     "Déclencheur trg_examen_avant_update. La contrainte croise la catégorie du "
      "praticien, son affectation et la structure de la consultation."),
     ("RG12", "Au plus un diagnostic principal par consultation",
-     "Obtenue SANS declencheur : une colonne generee vaut 1 pour un diagnostic "
+     "Obtenue SANS déclencheur : une colonne générée vaut 1 pour un diagnostic "
      "principal et NULL sinon, et un index unique sur (idConsultation, "
      "estPrincipal) fait le reste, puisque les valeurs NULL n'entrent pas en "
      "conflit dans un index unique MySQL."),
-    ("RG22", "Coherence entre le profil d'un compte et son rattachement",
-     "Contrainte CHECK ck_utilisateur_service pour le couple structure-service, "
-     "et declencheur trg_utilisateur_avant_insert pour l'obligation de matricule."),
+    ("RG22", "Cohérence entre le profil d'un compte et son rattachement",
+     "Déclencheurs trg_utilisateur_avant_insert et trg_utilisateur_avant_update : "
+     "un compte praticien ou laboratoire exige un matricule et un service, et le "
+     "couple (codeStructure, codeService) est renseigné entièrement ou pas du tout."),
+    ("RG04", "Une structure n'est jamais sa propre structure de référence",
+     "Déclencheurs trg_structure_avant_insert et trg_structure_avant_update. "
+     "Cette règle avait d'abord été écrite en contrainte CHECK, et MySQL 8 l'a "
+     "refusée : une colonne soumise à une action référentielle (ici ON DELETE "
+     "SET NULL sur codeStructureRef) ne peut pas figurer dans un CHECK, c'est "
+     "l'erreur #3823. Le cas est instructif : il montre qu'une règle de gestion "
+     "parfaitement exprimable sur le papier peut se heurter à une limite du "
+     "SGBD, et qu'il faut alors changer de mécanisme sans changer la règle."),
 ]
 
 # =====================================================================
 #  7. Revue critique du premier MCD (11 novembre 2026)
 # =====================================================================
 CORRECTIONS = [
-    ("Decompte errone dans l'en-tete",
-     "Le premier MCD annoncait 13 entites et 3 liens n:m. Le diagramme en "
-     "comptait 12 et 5. L'en-tete a ete refaite a partir du diagramme, et non "
+    ("Jeu de données en conflit avec la règle RG22",
+     "Deux comptes de profil PRAT, dr.thies et dr.dakar, étaient écrits sans "
+     "matricule : le générateur cherchait un praticien dans un service précis "
+     "et n'en trouvait aucun. Les scripts se chargeaient quand même, parce que "
+     "les données étaient importées avant les déclencheurs. Charges dans "
+     "l'autre ordre, ils étaient refuses par le déclencheur de RG22.",
+     "Le générateur élargit désormais sa recherche aux autres services de la "
+     "structure, et s'arrêté avec un message explicite si un compte reste sans "
+     "matricule. Les quatre scripts se chargent maintenant dans n'importe quel "
+     "ordre, déclencheurs compris. Défaut trouve en rejouant l'ensemble sur un "
+     "serveur MySQL, ce que la vérification sur SQLite ne pouvait pas voir."),
+    ("Décompte erroné dans l'en-tête",
+     "Le premier MCD annonçait 13 entités et 3 liens n:m. Le diagramme en "
+     "comptait 12 et 5. L'en-tête a été refaite à partir du diagramme, et non "
      "l'inverse.",
      "Corrige"),
     ("AFFECTER, association porteuse d'une date dans son identifiant",
-     "En MERISE, l'identifiant d'une association est la concatenation des "
-     "identifiants des entites participantes ; y ajouter dateDebutAffect sort "
-     "du formalisme. Au niveau relationnel la cle (matricule, codeStructure, "
+     "En MERISE, l'identifiant d'une association est la concaténation des "
+     "identifiants des entités participantes ; y ajouter dateDebutAffect sort "
+     "du formalisme. Au niveau relationnel la clé (matricule, codeStructure, "
      "codeService, dateDebutAffect) aurait pourtant fonctionne, et le cours "
-     "lui-meme utilise une date dans la cle de VENTE. Le probleme etait donc "
+     "lui-même utilise une date dans la clé de VENTE. Le problème était donc "
      "formel, pas fonctionnel.",
-     "AFFECTER devient l'entite AFFECTATION. Avantage reel : l'application peut "
-     "designer une affectation precise par idAffectation, au lieu de manipuler "
-     "quatre colonnes a chaque cloture."),
-    ("Interpretation des examens en texte libre",
-     "Un champ libre rend tout taux de positivite incalculable : 'positif', "
-     "'Positif +', 'POS' et 'presence de trophozoites' ne s'agregent pas.",
-     "La colonne interpretation prend ses valeurs dans une liste fermee de "
-     "cinq modalites, imposee par une contrainte CHECK."),
-    ("Statistique annoncee mais hors d'atteinte",
+     "AFFECTER devient l'entité AFFECTATION. Avantage réel : l'application peut "
+     "designer une affectation précise par idAffectation, au lieu de manipuler "
+     "quatre colonnes à chaque clôture."),
+    ("Interprétation des examens en texte libre",
+     "Un champ libre rend tout taux de positivité incalculable : 'positif', "
+     "'Positif +', 'POS' et 'présence de trophozoites' ne s'agrègent pas.",
+     "La colonne interpretation prend ses valeurs dans une liste fermée de "
+     "cinq modalités, imposée par une contrainte CHECK."),
+    ("Statistique annoncée mais hors d'atteinte",
      "Le premier MCD promettait un classement des motifs de consultation. Le "
-     "motif etant un texte libre, ce classement n'etait pas realisable.",
-     "Le classement porte desormais sur les diagnostics CIM-10, qui sont codes. "
+     "motif étant un texte libre, ce classement n'était pas réalisable.",
+     "Le classement porte désormais sur les diagnostics CIM-10, qui sont codes. "
      "Le motif reste en texte libre : c'est la plainte du patient, elle a sa "
      "place dans le dossier mais pas dans un tableau statistique."),
     ("Absence des utilisateurs et de leurs profils",
-     "Le premier MCD ne modelisait pas les comptes, alors que le projet exige "
-     "des vues differentes selon le profil.",
-     "Ajout des entites PROFIL et UTILISATEUR, et des regles RG21 et RG22."),
-    ("Modele logique et dependances fonctionnelles absents",
+     "Le premier MCD ne modélisait pas les comptes, alors que le projet exige "
+     "des vues différentes selon le profil.",
+     "Ajout des entités PROFIL et UTILISATEUR, et des règles RG21 et RG22."),
+    ("Modèle logique et dépendances fonctionnelles absents",
      "Le MCD ne suffit pas : le cours demande le passage au relationnel et la "
-     "demonstration de la normalisation.",
-     "Le present dossier contient le MLD complet, les dependances "
-     "fonctionnelles relation par relation et la justification jusqu'a la BCNF."),
+     "démonstration de la normalisation.",
+     "Le présent dossier contient le MLD complet, les dépendances "
+     "fonctionnelles relation par relation et la justification jusqu'à la BCNF."),
 ]
 
 # =====================================================================
@@ -465,75 +485,75 @@ CORRECTIONS = [
 # =====================================================================
 ECRANS = [
     ("connexion", "Connexion", "Tous",
-     "Point d'entree unique. Le mot de passe est compare a une empreinte "
+     "Point d'entrée unique. Le mot de passe est comparé à une empreinte "
      "PBKDF2-SHA256 ; aucun mot de passe n'existe en clair dans la base."),
     ("accueil-patients", "Accueil : liste des patients", "Agent d'accueil",
-     "Recherche par nom, prenom, identifiant ou telephone, appuyee sur l'index "
-     "ix_patient_nom. L'age affiche est calcule, jamais lu."),
+     "Recherche par nom, prénom, identifiant ou téléphone, appuyée sur l'index "
+     "ix_patient_nom. L'age affiche est calculé, jamais lu."),
     ("accueil-nouveau", "Accueil : nouveau patient", "Agent d'accueil",
-     "Enregistrement d'une fiche. Le controle de doublon (RG08) et le "
-     "departement obligatoire (RG09) sont verifies avant ecriture."),
+     "Enregistrement d'une fiche. Le contrôle de doublon (RG08) et le "
+     "département obligatoire (RG09) sont vérifiés avant écriture."),
     ("accueil-fiche", "Accueil : fiche patient", "Agent d'accueil",
-     "Identite administrative seulement. Aucun motif, aucun diagnostic : le "
-     "cloisonnement est dans les requetes, pas seulement a l'ecran. La "
-     "suppression est tentee puis refusee par la base si des consultations "
+     "Identité administrative seulement. Aucun motif, aucun diagnostic : le "
+     "cloisonnement est dans les requêtes, pas seulement à l'écran. La "
+     "suppression est tentée puis refusée par la base si des consultations "
      "existent (RG17)."),
-    ("praticien-tableau", "Praticien : ma journee", "Praticien",
-     "Affectation en cours, consultations du jour, activite mensuelle de la "
+    ("praticien-tableau", "Praticien : ma journée", "Praticien",
+     "Affectation en cours, consultations du jour, activité mensuelle de la "
      "structure et motifs dominants."),
     ("praticien-dossier", "Praticien : dossier du patient", "Praticien",
-     "Chronologie complete des venues, avec le diagnostic principal de chacune."),
+     "Chronologie complète des venues, avec le diagnostic principal de chacune."),
     ("praticien-nouvelle", "Praticien : nouvelle consultation", "Praticien",
-     "Saisie des constantes vitales, avec calcul de l'IMC a la volee. La RG19 "
-     "est verifiee avant l'enregistrement."),
+     "Saisie des constantes vitales, avec calcul de l'IMC à la volée. La RG19 "
+     "est vérifiée avant l'enregistrement."),
     ("praticien-consultation", "Praticien : consultation", "Praticien",
-     "Ecran de travail central : diagnostics CIM-10, ordonnance et examens. "
-     "La RG12 empeche un second diagnostic principal, la RG14 un medicament "
+     "Écran de travail central : diagnostics CIM-10, ordonnance et examens. "
+     "La RG12 empêche un second diagnostic principal, la RG14 un médicament "
      "en double."),
     ("praticien-ordonnance", "Praticien : ordonnance imprimable", "Praticien",
-     "Mise en page A4 avec une feuille de style d'impression dediee : la "
-     "navigation et les boutons disparaissent a l'impression."),
+     "Mise en page A4 avec une feuille de style d'impression dédiée : la "
+     "navigation et les boutons disparaissent à l'impression."),
     ("labo-file", "Laboratoire : file d'attente", "Technicien de laboratoire",
-     "Examens en attente dans SA structure uniquement, le filtre etant dans la "
+     "Examens en attente dans SA structure uniquement, le filtre étant dans la "
      "clause WHERE."),
-    ("labo-saisie", "Laboratoire : saisie d'un resultat", "Technicien de laboratoire",
-     "Valeur mesuree et interpretation choisie dans la liste fermee. "
-     "Le resultat devient immediatement visible pour le praticien."),
+    ("labo-saisie", "Laboratoire : saisie d'un résultat", "Technicien de laboratoire",
+     "Valeur mesurée et interpretation choisie dans la liste fermée. "
+     "Le résultat devient immédiatement visible pour le praticien."),
     ("stats-tableau", "Responsable : tableau de bord sanitaire", "Responsable",
-     "Indicateurs, veille des maladies a declaration obligatoire, evolution "
-     "mensuelle, pyramide des ages, classements et taux de positivite du TDR "
-     "paludisme. Aucun nom de patient n'apparait."),
-    ("stats-morbidite", "Responsable : morbidite par region", "Responsable",
-     "Premiere cause de consultation par region, obtenue par une fonction de "
-     "fenetrage, et export CSV directement exploitable dans un tableur."),
-    ("stats-activite", "Responsable : activite des structures", "Responsable",
-     "Volume, patients distincts, recettes et part des consultations realisees "
-     "hors du departement de residence."),
+     "Indicateurs, veille des maladies à déclaration obligatoire, évolution "
+     "mensuelle, pyramide des ages, classements et taux de positivité du TDR "
+     "paludisme. Aucun nom de patient n'apparaît."),
+    ("stats-morbidite", "Responsable : morbidité par région", "Responsable",
+     "Première cause de consultation par région, obtenue par une fonction de "
+     "fenêtrage, et export CSV directement exploitable dans un tableur."),
+    ("stats-activite", "Responsable : activité des structures", "Responsable",
+     "Volume, patients distincts, recettes et part des consultations réalisées "
+     "hors du département de résidence."),
     ("admin-tableau", "Administration : tableau de bord", "Administrateur",
-     "Volumetrie des 19 tables et resultat des six controles d'integrite."),
+     "Volumétrie des 19 tables et résultat des six contrôles d'intégrité."),
     ("admin-structures", "Administration : structures", "Administrateur",
-     "Offre de soins rangee par region et par niveau de la pyramide, avec la "
-     "structure de reference issue de l'association reflexive."),
+     "Offre de soins rangée par région et par niveau de la pyramide, avec la "
+     "structure de référence issue de l'association réflexive."),
     ("admin-structure", "Administration : fiche structure", "Administrateur",
-     "Services de la structure et equipe affectee a chacun. Illustre "
-     "l'identification relative : la cle d'un service est le couple "
+     "Services de la structure et équipe affectée à chacun. Illustre "
+     "l'identification relative : la clé d'un service est le couple "
      "(codeStructure, codeService)."),
     ("admin-praticiens", "Administration : personnel", "Administrateur",
      "Liste du personnel avec son affectation en cours, et alerte sur les "
      "praticiens sans affectation."),
     ("admin-praticien", "Administration : fiche praticien", "Administrateur",
      "Historique complet des affectations et mutation en une transaction : "
-     "cloture de l'ancienne et ouverture de la nouvelle, tout ou rien."),
-    ("admin-referentiels", "Administration : referentiels", "Administrateur",
-     "Maladies CIM-10, medicaments, examens, decoupage territorial et "
-     "specialites."),
+     "clôture de l'ancienne et ouverture de la nouvelle, tout ou rien."),
+    ("admin-referentiels", "Administration : référentiels", "Administrateur",
+     "Maladies CIM-10, médicaments, examens, découpage territorial et "
+     "spécialités."),
     ("admin-utilisateurs", "Administration : comptes", "Administrateur",
      "Les cinq profils et les comptes existants, avec activation et "
-     "desactivation."),
-    ("admin-qualite", "Administration : qualite des donnees", "Administrateur",
-     "Les six controles d'integrite rejoues en direct. C'est l'ecran a montrer "
-     "a la soutenance : il prouve que les regles tiennent sur les donnees "
-     "reelles."),
+     "désactivation."),
+    ("admin-qualite", "Administration : qualité des données", "Administrateur",
+     "Les six contrôles d'intégrité rejoues en direct. C'est l'écran à montrer "
+     "à la soutenance : il prouve que les règles tiennent sur les données "
+     "réelles."),
 ]
 
 # =====================================================================
@@ -541,38 +561,38 @@ ECRANS = [
 # =====================================================================
 CHOIX_TECHNIQUES = [
     ("SGBD", "MySQL 8 sur FreeDB, administre par phpMyAdmin",
-     "C'est le SGBD du cours et celui impose par l'enonce. Les colonnes "
-     "generees et les contraintes CHECK, utilisees ici, exigent MySQL 8.0.16 "
-     "ou superieur."),
-    ("Acces aux donnees", "SQL ecrit a la main, sans ORM",
-     "Le projet porte sur les bases de donnees : masquer le SQL derriere un "
-     "ORM reviendrait a masquer l'objet du cours. Toutes les requetes sont "
-     "regroupees dans suivisante/requetes.py et renvoient a sql/05_requetes.sql."),
+     "C'est le SGBD du cours et celui impose par l'énoncé. Les colonnes "
+     "générées et les contraintes CHECK, utilisées ici, exigent MySQL 8.0.16 "
+     "ou supérieur."),
+    ("Accès aux données", "SQL écrit à la main, sans ORM",
+     "Le projet porte sur les bases de données : masquer le SQL derrière un "
+     "ORM reviendrait à masquer l'objet du cours. Toutes les requêtes sont "
+     "regroupées dans suivisante/requetes.py et renvoient à sql/05_requetes.sql."),
     ("Framework web", "Flask",
-     "Django imposerait de laisser son ORM creer les tables, alors que le "
-     "schema est gere dans phpMyAdmin comme le demande l'enonce. Flask se "
-     "contente de servir des pages et laisse la base maitre du schema."),
-    ("Securite des mots de passe", "Empreinte PBKDF2-SHA256, 260 000 iterations",
+     "Django imposerait de laisser son ORM créer les tables, alors que le "
+     "schéma est gère dans phpMyAdmin comme le demande l'énoncé. Flask se "
+     "contente de servir des pages et laisse la base maître du schéma."),
+    ("Sécurité des mots de passe", "Empreinte PBKDF2-SHA256, 260 000 itérations",
      "Aucun mot de passe en clair. Une fuite de la table UTILISATEUR ne livre "
      "aucun mot de passe utilisable."),
-    ("Injection SQL", "Requetes preparees, sans exception",
-     "Aucune valeur n'est concatenee dans une chaine SQL. Les seuls fragments "
-     "interpoles sont produits par le code lui-meme."),
-    ("CSRF", "Jeton de session verifie sur chaque ecriture",
-     "Toute requete POST sans jeton valide est refusee avec un code 400."),
-    ("Interface", "CSS et JavaScript ecrits a la main",
-     "Ni Bootstrap ni Chart.js : la page se charge sans dependance exterieure, "
-     "ce qui compte sur la connexion d'un poste de sante, et chaque ligne est "
+    ("Injection SQL", "Requêtes préparées, sans exception",
+     "Aucune valeur n'est concaténée dans une chaîne SQL. Les seuls fragments "
+     "interpolés sont produits par le code lui-même."),
+    ("CSRF", "Jeton de session vérifie sur chaque écriture",
+     "Toute requête POST sans jeton valide est refusée avec un code 400."),
+    ("Interface", "CSS et JavaScript écrits à la main",
+     "Ni Bootstrap ni Chart.js : la page se charge sans dépendance extérieure, "
+     "ce qui compte sur la connexion d'un poste de santé, et chaque ligne est "
      "explicable. Les graphiques sont des SVG produits par un module de "
      "300 lignes."),
-    ("Theme", "Clair et sombre, suivant le reglage du poste",
-     "Les couleurs sont definies une seule fois sous forme de variables CSS ; "
-     "le theme sombre ne fait que les redefinir."),
+    ("Thème", "Clair et sombre, suivant le réglage du poste",
+     "Les couleurs sont définies une seule fois sous forme de variables CSS ; "
+     "le thème sombre ne fait que les redéfinir."),
     ("Tests", "61 tests automatises",
-     "Ils tournent sur une copie SQLite construite a partir des memes scripts "
-     "SQL que ceux importes dans phpMyAdmin. Tester le vrai schema est le seul "
+     "Ils tournent sur une copie SQLite construite à partir des mêmes scripts "
+     "SQL que ceux importes dans phpMyAdmin. Tester le vrai schéma est le seul "
      "moyen pour qu'un test prouve quelque chose."),
-    ("Hebergement", "GitHub puis Render, variables d'environnement",
-     "Aucun identifiant dans le depot : le fichier .env est exclu par "
+    ("Hébergement", "GitHub puis Render, variables d'environnement",
+     "Aucun identifiant dans le dépôt : le fichier .env est exclu par "
      ".gitignore et les valeurs de production sont saisies dans Render."),
 ]

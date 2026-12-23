@@ -2,10 +2,10 @@
 """
 Profil "agent d'accueil".
 
-Perimetre : l'identite administrative du patient, et rien d'autre. Un
-agent d'accueil n'a acces ni aux motifs, ni aux diagnostics, ni aux
+Périmètre : l'identité administrative du patient, et rien d'autre. Un
+agent d'accueil n'à accès ni aux motifs, ni aux diagnostics, ni aux
 prescriptions. C'est la traduction applicative du principe de moindre
-privilege : chaque profil ne voit que ce dont son metier a besoin.
+privilège : chaque profil ne voit que ce dont son métier a besoin.
 """
 from flask import (Blueprint, abort, flash, redirect, render_template, request,
                    url_for)
@@ -86,7 +86,7 @@ def modifier_patient(id_patient):
             except Exception as erreur:  # noqa: BLE001
                 erreurs.append(_message_sql(erreur))
             else:
-                flash("Fiche patient mise a jour.", "succes")
+                flash("Fiche patient mise à jour.", "succes")
                 return redirect(url_for("accueil.fiche_patient",
                                         id_patient=id_patient))
 
@@ -101,11 +101,11 @@ def modifier_patient(id_patient):
 @securite.profils(securite.ACCUEIL, securite.ADMIN)
 def supprimer_patient(id_patient):
     """
-    La suppression est tentee, puis refusee par la BASE si le patient a
-    des consultations (cle etrangere ON DELETE RESTRICT, RG17). On ne
-    double pas le controle en Python : on laisse le SGBD trancher et on
-    traduit son refus en message lisible. C'est la demonstration la plus
-    nette de l'interet de l'integrite referentielle.
+    La suppression est tentée, puis refusée par la BASE si le patient a
+    des consultations (clé etrangere ON DELETE RESTRICT, RG17). On ne
+    double pas le contrôle en Python : on laisse le SGBD trancher et on
+    traduit son refus en message lisible. C'est la démonstration la plus
+    nette de l'intérêt de l'intégrité référentielle.
     """
     patient = requetes.fiche_patient(id_patient)
     if patient is None:
@@ -117,7 +117,7 @@ def supprimer_patient(id_patient):
         nombre = requetes.nb_consultations_patient(id_patient)
         flash(
             f"Suppression impossible : ce patient a {nombre} consultation(s) "
-            "enregistree(s). Un dossier medical ne peut pas etre efface.", "erreur")
+            "enregistrée(s). Un dossier médical ne peut pas être efface.", "erreur")
         return redirect(url_for("accueil.fiche_patient", id_patient=id_patient))
     flash(f"Patient {id_patient} supprime.", "succes")
     return redirect(url_for("accueil.liste_patients"))
@@ -137,13 +137,13 @@ def _formulaire_patient():
 
 
 def _message_sql(erreur) -> str:
-    """Traduit une erreur du SGBD en phrase comprehensible."""
+    """Traduit une erreur du SGBD en phrase compréhensible."""
     texte = str(erreur)
     if "ck_patient" in texte or "CHECK" in texte.upper():
-        return "Une des valeurs saisies sort des limites autorisees."
+        return "Une des valeurs saisies sort des limites autorisées."
     if "foreign key" in texte.lower() or "1452" in texte:
-        return "Le departement indique n'existe pas."
+        return "Le département indique n'existe pas."
     if "Duplicate" in texte or "1062" in texte or "UNIQUE" in texte.upper():
-        return "Cet enregistrement existe deja."
-    return "L'enregistrement n'a pas pu etre effectue. Reessayez, et "\
-           "signalez le probleme s'il persiste."
+        return "Cet enregistrement existe déjà."
+    return "L'enregistrement n'à pas pu être effectué. Réessayez, et "\
+           "signalez le problème s'il persiste."

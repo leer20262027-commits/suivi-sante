@@ -1,12 +1,12 @@
 # SuiviSante
 
-**Conception d'une base de donnees de suivi des consultations et des patients
-dans les structures de sante**
+**Conception d'une base de données de suivi des consultations et des patients
+dans les structures de santé**
 
-ENSAE Senegal - ISE 2e annee - Bases de donnees 01 - B. D. DIACK - 2026-2027
+ENSAE Sénégal - ISE 2e année - Bases de données 01 - B. D. DIACK - 2026-2027
 
-- Depot GitHub : _a completer apres la mise en ligne_
-- Application en ligne : _a completer apres le deploiement_
+- Dépôt GitHub : https://github.com/leer20262027-commits/suivi-sante
+- Application en ligne : https://suivi-sante-fvae.onrender.com/
 
 ---
 
@@ -14,24 +14,24 @@ ENSAE Senegal - ISE 2e annee - Bases de donnees 01 - B. D. DIACK - 2026-2027
 
 | Dossier | Contenu |
 |---|---|
-| `sql/` | Les six scripts SQL : schema, donnees, vues, declencheurs, requetes, droits |
-| `suivisante/` | L'application Flask : acces aux donnees, securite, requetes, regles de gestion, un blueprint par profil |
+| `sql/` | Les six scripts SQL : schéma, données, vues, déclencheurs, requêtes, droits |
+| `suivisante/` | L'application Flask : accès aux données, sécurité, requêtes, règles de gestion, un blueprint par profil |
 | `templates/` | Les gabarits HTML |
-| `static/` | La feuille de style et les scripts, ecrits a la main |
+| `static/` | La feuille de style et les scripts, écrits a la main |
 | `tests/` | 71 tests automatises |
-| `scripts/` | Generation du jeu de donnees, base de demonstration, diagrammes, documents |
+| `scripts/` | Génération du jeu de données, base de démonstration, diagrammes, documents |
 | `docs/` | Les livrables en PDF et le MCD en image |
-| `captures/` | Les captures d'ecran du dossier des ecrans |
+| `captures/` | Les captures d'écran du dossier des écrans |
 
-Chiffres : **19 tables**, **6 vues**, **7 declencheurs**, **52 requetes
-commentees**, **5 profils d'utilisateur**, **71 tests**.
+Chiffres : **19 tables**, **6 vues**, **7 déclencheurs**, **52 requêtes
+commentées**, **5 profils d'utilisateur**, **71 tests**.
 
-Jeu de donnees de demonstration : 520 patients et 1 141 consultations
-fictives, reparties sur les 14 regions du Senegal, avec de vrais codes CIM-10.
+Jeu de données de démonstration : 520 patients et 1 141 consultations
+fictives, reparties sur les 14 régions du Sénégal, avec de vrais codes CIM-10.
 
 ---
 
-## 2. Comptes de demonstration
+## 2. Comptes de démonstration
 
 | Identifiant | Mot de passe | Profil |
 |---|---|---|
@@ -41,17 +41,17 @@ fictives, reparties sur les 14 regions du Senegal, avec de vrais codes CIM-10.
 | `labo.pikine` | `Labo@2026` | Technicien de laboratoire |
 | `resp.national` | `Resp@2026` | Responsable sanitaire |
 
-Les autres comptes figurent en commentaire en tete de `sql/02_donnees.sql`.
-**Changez ces mots de passe apres la soutenance.**
+Les autres comptes figurent en commentaire en tête de `sql/02_donnees.sql`.
+**Changez ces mots de passe après la soutenance.**
 
 ---
 
-## 3. Mise en service, etape par etape
+## 3. Mise en service, étape par étape
 
-Comptez environ une heure et demie. Chaque phase se termine par un controle :
+Comptez environ une heure et demie. Chaque phase se termine par un contrôle :
 ne passez pas a la suivante tant qu'il n'est pas bon.
 
-### Phase 0 - Verifier l'outillage (5 min)
+### Phase 0 - Vérifier l'outillage (5 min)
 
 Dans Git Bash :
 
@@ -60,20 +60,20 @@ python --version
 git --version
 ```
 
-Les deux doivent afficher un numero de version. Si `python` n'est pas reconnu,
+Les deux doivent afficher un numéro de version. Si `python` n'est pas reconnu,
 utilisez `py` partout a la place.
 
-Il vous faut aussi un compte sur un hebergeur MySQL gratuit (FreeDB par
-exemple), un compte GitHub avec un jeton d'acces personnel, et un compte
+Il vous faut aussi un compte sur un hébergeur MySQL gratuit (FreeDB par
+exemple), un compte GitHub avec un jeton d'accès personnel, et un compte
 Render.
 
 ---
 
-### Phase 1 - Creer la base MySQL (20 min)
+### Phase 1 - Créer la base MySQL (20 min)
 
-1. Creez une **nouvelle** base MySQL chez votre hebergeur. N'en reutilisez pas
+1. Creez une **nouvelle** base MySQL chez votre hébergeur. N'en reutilisez pas
    une d'un autre projet : chaque projet a sa base.
-2. Notez dans un fichier texte, en utilisant les boutons de copie plutot qu'en
+2. Notez dans un fichier texte, en utilisant les boutons de copie plutôt qu'en
    recopiant a la main :
 
    ```
@@ -84,14 +84,14 @@ Render.
    Mot de passe : (celui de la base, pas celui de votre compte)
    ```
 
-   Si le nom de la base est tronque a l'ecran, cliquez sur « Copier l'URI » :
+   Si le nom de la base est tronque a l'écran, cliquez sur « Copier l'URI » :
    le nom complet est ce qui suit le dernier `/`.
-3. **Notez la date du jour.** Sur une offre gratuite, la base est supprimee
+3. **Notez la date du jour.** Sur une offre gratuite, la base est supprimée
    automatiquement au bout de 30 jours, sans sauvegarde.
 
 ### Phase 2 - Importer les scripts dans phpMyAdmin (15 min)
 
-Ouvrez phpMyAdmin depuis le tableau de bord de l'hebergeur et connectez-vous
+Ouvrez phpMyAdmin depuis le tableau de bord de l'hébergeur et connectez-vous
 avec l'utilisateur et le mot de passe **de la base**.
 
 1. Dans la colonne de gauche, **cliquez sur le nom de votre base** pour la
@@ -105,18 +105,18 @@ avec l'utilisateur et le mot de passe **de la base**.
 5. `sql/04_declencheurs.sql` est **facultatif**. Collez-le dans l'onglet SQL
    et executez.
    - S'il passe, tant mieux.
-   - S'il renvoie **l'erreur #1419** (privilege SUPER), ce n'est pas grave :
-     votre base est intacte et les regles concernees sont appliquees par
+   - S'il renvoie **l'erreur #1419** (privilège SUPER), ce n'est pas grave :
+     votre base est intacte et les règles concernées sont appliquées par
      l'application. **Notez-le pour la soutenance**, c'est un bon point a
      expliquer.
 6. **N'executez pas** `sql/05_requetes.sql` en entier : c'est une
-   bibliotheque de requetes a copier une par une. Il contient aussi des ordres
+   bibliothèque de requêtes a copier une par une. Il contient aussi des ordres
    volontairement refuses.
-7. **N'executez pas** `sql/06_droits.sql` : un hebergement gratuit refuse la
-   creation de comptes MySQL (erreur #1227). Ce script fait partie du dossier
+7. **N'executez pas** `sql/06_droits.sql` : un hébergement gratuit refuse la
+   création de comptes MySQL (erreur #1227). Ce script fait partie du dossier
    de conception.
 
-**Controle :** la table `CONSULTATION` doit contenir **1 141 lignes**,
+**Contrôle :** la table `CONSULTATION` doit contenir **1 141 lignes**,
 `PATIENT` **520 lignes** et `UTILISATEUR` **13 lignes**.
 
 ---
@@ -155,14 +155,14 @@ python app.py
 
 Ouvrez http://127.0.0.1:5000
 
-**Controle :** la page de connexion s'affiche. Avec `admin` / `Admin@2026`, le
+**Contrôle :** la page de connexion s'affiche. Avec `admin` / `Admin@2026`, le
 tableau de bord indique 14 structures, 520 patients et 1 141 consultations.
 
 Pour arreter : `Ctrl+C`.
 
 #### Travailler sans MySQL
 
-Pour une demonstration hors ligne, sans hebergeur :
+Pour une démonstration hors ligne, sans hébergeur :
 
 ```bash
 python scripts/demo_sqlite.py
@@ -184,21 +184,21 @@ Faites-le dans cet ordre, en vous deconnectant entre chaque compte.
 
 | # | Compte | Ce que vous faites |
 |---|---|---|
-| 1 | `accueil.pikine` | Enregistrez un patient, departement Pikine. Ouvrez sa fiche : aucune donnee medicale n'apparait. |
-| 2 | `dr.pikine` | Patients → cherchez ce patient → **Consulter**. Motif « Fievre », 39 degres, poids et taille (l'IMC se calcule tout seul). Enregistrez. |
-| 3 | `dr.pikine` | Ajoutez le diagnostic **B50.9 Paludisme** en principal, le medicament **Artemether + lumefantrine**, et demandez le **TDR paludisme**. Cliquez sur **Ordonnance**. |
+| 1 | `accueil.pikine` | Enregistrez un patient, département Pikine. Ouvrez sa fiche : aucune donnée médicale n'apparaît. |
+| 2 | `dr.pikine` | Patients → cherchez ce patient → **Consulter**. Motif « Fièvre », 39 degrés, poids et taille (l'IMC se calcule tout seul). Enregistrez. |
+| 3 | `dr.pikine` | Ajoutez le diagnostic **B50.9 Paludisme** en principal, le médicament **Artemether + lumefantrine**, et demandez le **TDR paludisme**. Cliquez sur **Ordonnance**. |
 | 4 | `labo.pikine` | Le TDR est dans la file d'attente → **Saisir** → Positif → Enregistrer. |
-| 5 | `dr.pikine` | Rouvrez la consultation : le resultat « Positif » s'affiche. |
-| 6 | `resp.national` | Statistiques : indicateurs, veille sanitaire, taux de positivite, export CSV. |
-| 7 | `admin` | Structures, Praticiens (ouvrez une fiche pour voir l'historique des affectations), **Qualite des donnees**. |
+| 5 | `dr.pikine` | Rouvrez la consultation : le résultat « Positif » s'affiche. |
+| 6 | `resp.national` | Statistiques : indicateurs, veille sanitaire, taux de positivité, export CSV. |
+| 7 | `admin` | Structures, Praticiens (ouvrez une fiche pour voir l'historique des affectations), **Qualité des données**. |
 
 Provoquez ensuite les refus, c'est ce qui parle le plus a un correcteur :
 
-- avec `accueil.pikine`, supprimez le patient n°1 → **refuse** (RG17, cle
+- avec `accueil.pikine`, supprimez le patient n°1 → **refuse** (RG17, clé
   etrangere `ON DELETE RESTRICT`) ;
-- avec `dr.pikine`, ajoutez un **deuxieme diagnostic principal** → **refuse**
-  (RG12, index unique sur colonne generee) ;
-- prescrivez **deux fois le meme medicament** → **refuse** (RG14, cle primaire).
+- avec `dr.pikine`, ajoutez un **deuxième diagnostic principal** → **refuse**
+  (RG12, index unique sur colonne générée) ;
+- prescrivez **deux fois le même médicament** → **refuse** (RG14, clé primaire).
 
 ---
 
@@ -214,8 +214,8 @@ git add .
 git status
 ```
 
-**Verifiez la liste affichee : `.env` et `venv/` ne doivent pas y figurer.**
-S'ils apparaissent, arretez-vous : le `.gitignore` n'a pas ete pris en compte.
+**Vérifiez la liste affichee : `.env` et `venv/` ne doivent pas y figurer.**
+S'ils apparaissent, arretez-vous : le `.gitignore` n'a pas été pris en compte.
 
 ```bash
 git commit -m "SuiviSante : base de donnees et application"
@@ -225,16 +225,16 @@ git push -u origin main
 ```
 
 Si un identifiant est demande, le mot de passe est votre **jeton** `ghp_...`,
-pas le mot de passe du compte. Pour le creer : Settings → Developer settings →
+pas le mot de passe du compte. Pour le créer : Settings → Developer settings →
 Personal access tokens → Tokens (classic) → cochez `repo`.
 
-**Controle :** vos fichiers sont sur GitHub, **sans** `.env`.
+**Contrôle :** vos fichiers sont sur GitHub, **sans** `.env`.
 
 ---
 
-### Phase 6 - Deployer sur Render (15 min)
+### Phase 6 - Déployer sur Render (15 min)
 
-1. https://dashboard.render.com → **New +** → **Web Service** → depot
+1. https://dashboard.render.com → **New +** → **Web Service** → dépôt
    `suivi-sante`.
 2. Remplissez :
 
@@ -249,7 +249,7 @@ Personal access tokens → Tokens (classic) → cochez `repo`.
 
 3. Dans **Environment Variables**, ajoutez une ligne par variable :
 
-   | Cle | Valeur |
+   | Clé | Valeur |
    |---|---|
    | `DB_ENGINE` | `mysql` |
    | `DB_HOST` | `sql.freedb.tech` |
@@ -257,7 +257,7 @@ Personal access tokens → Tokens (classic) → cochez `repo`.
    | `DB_NAME` | votre base |
    | `DB_USER` | votre utilisateur |
    | `DB_PASSWORD` | votre mot de passe |
-   | `SECRET_KEY` | une longue chaine aleatoire |
+   | `SECRET_KEY` | une longue chaîne aleatoire |
    | `PYTHON_VERSION` | `3.12.7` |
 
    **N'ajoutez pas `FLASK_DEBUG` sur Render.**
@@ -266,15 +266,15 @@ Personal access tokens → Tokens (classic) → cochez `repo`.
    `/sante`.
 5. **Deploy Web Service**, puis attendez « Your service is live ».
 
-**Controle :** `https://votre-service.onrender.com/sante` renvoie
+**Contrôle :** `https://votre-service.onrender.com/sante` renvoie
 `{"statut":"ok", ...}`, et la page d'accueil accepte `admin` / `Admin@2026`.
 
 Refaites le scenario de la phase 4 sur l'adresse en ligne, puis verifiez dans
-phpMyAdmin que le patient cree en ligne figure bien dans la table `PATIENT` :
-c'est la preuve que Render ecrit dans votre base.
+phpMyAdmin que le patient crée en ligne figure bien dans la table `PATIENT` :
+c'est la preuve que Render écrit dans votre base.
 
-> Sur l'offre gratuite de Render, le service se met en veille apres une
-> periode sans visite. La premiere ouverture peut prendre une minute.
+> Sur l'offre gratuite de Render, le service se met en veille après une
+> période sans visite. La première ouverture peut prendre une minute.
 
 ---
 
@@ -288,27 +288,27 @@ git commit -m "Liens GitHub et Render"
 git push
 ```
 
-2. Completez la page de garde des documents PDF : numero d'equipe, membres,
+2. Completez la page de garde des documents PDF : numéro d'équipe, membres,
    liens.
-3. **Renommez le document de presentation** avec votre numero d'equipe, a la
+3. **Renommez le document de présentation** avec votre numéro d'équipe, a la
    place de `EQUIPE_XX`.
 4. **Sauvegardez la base** avant sa suppression automatique : phpMyAdmin →
-   votre base → Exporter → Rapide → SQL → Executer. Conservez le fichier.
+   votre base → Exporter → Rapide → SQL → Exécuter. Conservez le fichier.
 
 ---
 
-## 4. En cas de probleme
+## 4. En cas de problème
 
 | Message | Cause et solution |
 |---|---|
-| `Access denied for user` | `DB_USER` ou `DB_PASSWORD` faux. Recopiez-les avec le bouton de copie de l'hebergeur. |
-| Page « Base de donnees indisponible » | Variables `DB_*` fausses, ou base expiree. Ouvrez `/sante` pour savoir laquelle manque. |
-| `Table '...PATIENT' doesn't exist` | Les scripts ont ete importes dans une autre base. Selectionnez la bonne base a gauche avant d'importer. |
-| `#1050 Table already exists` | Sans gravite : `01_schema.sql` supprime et recree les tables, relancez-le. |
-| L'import de `02` echoue avec `#1452` | `01` n'a pas ete importe avant, ou a echoue. Refaites `01`, puis `02`. |
-| `#1419` sur `04_declencheurs.sql` | Normal sur un hebergement gratuit. Le script est facultatif, la base est intacte. |
-| `#1227` sur `06_droits.sql` | Normal : la creation de comptes MySQL n'est pas autorisee. Ce script reste un livrable de conception. |
-| « Jeton de securite invalide » | La page etait ouverte depuis trop longtemps. Rechargez avec F5. |
+| `Access denied for user` | `DB_USER` ou `DB_PASSWORD` faux. Recopiez-les avec le bouton de copie de l'hébergeur. |
+| Page « Base de données indisponible » | Variables `DB_*` fausses, ou base expiree. Ouvrez `/sante` pour savoir laquelle manque. |
+| `Table '...PATIENT' doesn't exist` | Les scripts ont été importes dans une autre base. Selectionnez la bonne base a gauche avant d'importer. |
+| `#1050 Table already exists` | Sans gravite : `01_schema.sql` supprime et recrée les tables, relancez-le. |
+| L'import de `02` échoue avec `#1452` | `01` n'a pas été importe avant, ou a échoue. Refaites `01`, puis `02`. |
+| `#1419` sur `04_declencheurs.sql` | Normal sur un hébergement gratuit. Le script est facultatif, la base est intacte. |
+| `#1227` sur `06_droits.sql` | Normal : la création de comptes MySQL n'est pas autorisee. Ce script reste un livrable de conception. |
+| « Jeton de sécurité invalide » | La page était ouverte depuis trop longtemps. Rechargez avec F5. |
 | `git push` refuse | Utilisez votre jeton `ghp_...` comme mot de passe. |
 | Render reste en « Deploy failed » | Ouvrez l'onglet Logs et lisez les 20 dernieres lignes. |
 
@@ -318,12 +318,12 @@ git push
 
 | Livrable | Fichier |
 |---|---|
-| Document de presentation (6 pages) | `docs/EQUIPE_XX_SuiviSante_Conception-base-de-donnees-suivi-consultations-patients.pdf` |
+| Document de présentation (6 pages) | `docs/EQUIPE_XX_SuiviSante_Conception-base-de-donnees-suivi-consultations-patients.pdf` |
 | MCD | `docs/MCD_SuiviSante.pdf` et `docs/MCD_SuiviSante.png` |
-| Dossier des ecrans | `docs/Dossier_des_ecrans_SuiviSante.pdf` |
-| Dossier de modelisation | `docs/Dossier_de_modelisation_SuiviSante.pdf` |
-| Requetes SQL | `sql/05_requetes.sql` |
-| Lien de l'application | a completer apres la phase 6 |
+| Dossier des écrans | `docs/Dossier_des_ecrans_SuiviSante.pdf` |
+| Dossier de modélisation | `docs/Dossier_de_modelisation_SuiviSante.pdf` |
+| Requêtes SQL | `sql/05_requetes.sql` |
+| Lien de l'application | à compléter après la phase 6 |
 
 ---
 

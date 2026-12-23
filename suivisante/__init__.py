@@ -3,10 +3,10 @@
 Fabrique de l'application SuiviSante.
 
 Organisation du paquet :
-    bd.py         acces a la base, requetes preparees, transactions
-    securite.py   authentification, CSRF, controle d'acces par profil
-    requetes.py   toutes les requetes SQL de l'application
-    regles.py     regles de gestion verifiees avant ecriture
+    bd.py         accès à la base, requêtes préparées, transactions
+    securite.py   authentification, CSRF, contrôle d'accès par profil
+    requetes.py   toutes les requêtes SQL de l'application
+    regles.py     règles de gestion vérifiées avant écriture
     vues/         un blueprint par profil utilisateur
 """
 import datetime as dt
@@ -53,6 +53,7 @@ def creer_application(config=None):
             "jeton_csrf": securite.jeton_csrf,
             "PROFILS": securite,
             "nom_application": application.config["NOM_APPLICATION"],
+            "version": application.config["VERSION"],
             "sous_titre": application.config["SOUS_TITRE"],
             "etablissement": application.config["ETABLISSEMENT"],
             "annee": dt.date.today().year,
@@ -67,7 +68,7 @@ def creer_application(config=None):
     # --- routes techniques
     @application.route("/sante")
     def sante():
-        """Point de controle appele par Render (Health Check Path)."""
+        """Point de contrôle appelé par Render (Health Check Path)."""
         if application.config.get("DB_ENGINE", "mysql").lower() == "sqlite":
             manquantes = []
         else:
@@ -79,7 +80,8 @@ def creer_application(config=None):
         etat = bd.etat_base()
         if not etat["accessible"]:
             return jsonify({"statut": "base_indisponible"}), 503
-        return jsonify({"statut": "ok", **etat})
+        return jsonify({"statut": "ok",
+                        "version": application.config["VERSION"], **etat})
 
     # --- pages d'erreur
     @application.errorhandler(400)
@@ -87,13 +89,13 @@ def creer_application(config=None):
         return render_template("erreur.html", code=400,
                               titre="Demande invalide",
                               message=getattr(erreur, "description",
-                                              "La demande n'a pas pu etre traitee.")), 400
+                                              "La demande n'à pas pu être traitée.")), 400
 
     @application.errorhandler(403)
     def _erreur_403(_erreur):
         return render_template(
-            "erreur.html", code=403, titre="Acces refuse",
-            message="Votre profil ne donne pas acces a cette page. "
+            "erreur.html", code=403, titre="Accès refuse",
+            message="Votre profil ne donne pas accès à cette page. "
                     "Si vous pensez qu'il s'agit d'une erreur, "
                     "contactez l'administrateur de la base."), 403
 
@@ -101,15 +103,15 @@ def creer_application(config=None):
     def _erreur_404(_erreur):
         return render_template(
             "erreur.html", code=404, titre="Page introuvable",
-            message="Cette adresse ne correspond a aucune page de l'application."), 404
+            message="Cette adresse ne correspond à aucune page de l'application."), 404
 
     @application.errorhandler(bd.ErreurBase)
     def _erreur_base(erreur):
         return render_template(
-            "erreur.html", code=503, titre="Base de donnees indisponible",
-            message="L'application n'arrive pas a joindre la base de donnees. "
-                    "Verifiez les variables DB_HOST, DB_NAME, DB_USER et "
-                    "DB_PASSWORD, et que la base n'a pas expire.",
+            "erreur.html", code=503, titre="Base de données indisponible",
+            message="L'application n'arrive pas à joindre la base de données. "
+                    "Vérifiez les variables DB_HOST, DB_NAME, DB_USER et "
+                    "DB_PASSWORD, et que la base n'à pas expire.",
             detail=str(erreur)), 503
 
     @application.errorhandler(500)
@@ -117,14 +119,14 @@ def creer_application(config=None):
         return render_template(
             "erreur.html", code=500, titre="Erreur interne",
             message="Une erreur inattendue s'est produite. "
-                    "Elle a ete enregistree dans les journaux."), 500
+                    "Elle a été enregistrée dans les journaux."), 500
 
     return application
 
 
 # ------------------------------------------------------------------ menu
 def _menu_du_profil():
-    """Entrees de navigation, selon le profil connecte."""
+    """Entrées de navigation, selon le profil connecte."""
     compte = securite.utilisateur_courant()
     if compte is None:
         return []
@@ -137,7 +139,7 @@ def _menu_du_profil():
             ("administration.liste_praticiens", "Praticiens", "equipe"),
             ("administration.referentiels", "Referentiels", "livre"),
             ("administration.liste_utilisateurs", "Utilisateurs", "cle"),
-            ("administration.qualite", "Qualite des donnees", "bouclier"),
+            ("administration.qualite", "Qualité des données", "bouclier"),
             ("statistiques.tableau_bord", "Statistiques", "graphique"),
         ]
     elif profil == securite.ACCUEIL:
@@ -147,20 +149,20 @@ def _menu_du_profil():
         ]
     elif profil == securite.PRATICIEN:
         entrees = [
-            ("praticien.tableau_bord", "Ma journee", "grille"),
+            ("praticien.tableau_bord", "Ma journée", "grille"),
             ("praticien.liste_patients", "Patients", "personnes"),
             ("praticien.mes_consultations", "Mes consultations", "dossier"),
         ]
     elif profil == securite.LABORATOIRE:
         entrees = [
             ("laboratoire.file_attente", "File d'attente", "fiole"),
-            ("laboratoire.historique", "Resultats saisis", "dossier"),
+            ("laboratoire.historique", "Résultats saisis", "dossier"),
         ]
     elif profil == securite.RESPONSABLE:
         entrees = [
             ("statistiques.tableau_bord", "Tableau de bord", "graphique"),
             ("statistiques.morbidite", "Morbidite", "virus"),
-            ("statistiques.activite", "Activite des structures", "hopital"),
+            ("statistiques.activite", "Activité des structures", "hopital"),
         ]
     return [{"url": url_for(point), "libelle": libelle, "icone": icone,
              "actif": request.endpoint == point}
@@ -215,7 +217,7 @@ def _filtre_montant(valeur):
 
 
 def _filtre_lisible(valeur):
-    """PREMIERE_VISITE -> Premiere visite, TECHNICIEN_LABO -> Technicien labo."""
+    """PREMIERE_VISITE -> Première visite, TECHNICIEN_LABO -> Technicien labo."""
     if valeur in (None, ""):
         return "-"
     texte = str(valeur).replace("_", " ").lower()

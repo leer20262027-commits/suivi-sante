@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Couche d'acces aux donnees.
+Couche d'accès aux données.
 
 Le test central est celui des valeurs DECIMAL : PyMySQL les rend sous
-forme de decimal.Decimal, que SQLite ne produit jamais. Sans conversion,
+forme de décimal.Décimal, que SQLite ne produit jamais. Sans conversion,
 les pages de statistiques tombaient en TypeError sur MySQL alors que
 tout passait en local. Ce test fige la correction.
 """
@@ -25,13 +25,13 @@ def test_decimal_fractionnaire_devient_flottant():
 
 
 def test_valeur_normalisee_supporte_les_calculs_en_flottant():
-    """C'est exactement l'operation qui levait TypeError."""
+    """C'est exactement l'opération qui levait TypeError."""
     nb_positifs = bd._normaliser(decimal.Decimal("61"))
     assert round(100.0 * nb_positifs / 212, 1) == 28.8
 
 
 def test_valeur_normalisee_est_serialisable_en_json():
-    """Les graphiques passent par tojson : un Decimal ferait echouer."""
+    """Les graphiques passent par tojson : un Décimal ferait échouer."""
     serie = [bd._normaliser(decimal.Decimal(n)) for n in ("12", "0", "7.5")]
     assert json.loads(json.dumps(serie)) == [12, 0, 7.5]
 

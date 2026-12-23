@@ -2,9 +2,9 @@
 """
 Socle des tests.
 
-Les tests tournent sur une copie SQLite construite a partir des MEMES
+Les tests tournent sur une copie SQLite construite à partir des MEMES
 scripts SQL que ceux importes dans phpMyAdmin. Tester sur le vrai
-schema, et non sur un schema simplifie, est le seul moyen pour que les
+schéma, et non sur un schéma simplifie, est le seul moyen pour que les
 tests prouvent quelque chose.
 """
 import shutil
@@ -22,7 +22,7 @@ from suivisante import creer_application  # noqa: E402
 
 @pytest.fixture(scope="session")
 def base_modele(tmp_path_factory):
-    """Construit une fois la base de demonstration, puis la recopie."""
+    """Construit une fois la base de démonstration, puis la recopie."""
     import demo_sqlite
 
     cible = tmp_path_factory.mktemp("bd") / "modele.sqlite"
@@ -57,7 +57,7 @@ def contexte(application):
 
 
 def connecter(client, login, mot_de_passe):
-    """Ouvre une session applicative et renvoie la reponse."""
+    """Ouvre une session applicative et renvoie la réponse."""
     page = client.get("/connexion")
     jeton = _extraire_jeton(page.get_data(as_text=True))
     return client.post("/connexion", data={
@@ -66,7 +66,7 @@ def connecter(client, login, mot_de_passe):
 
 
 def jeton_de(client, chemin):
-    """Recupere le jeton anti-CSRF present dans une page."""
+    """Recupere le jeton anti-CSRF présent dans une page."""
     page = client.get(chemin)
     return _extraire_jeton(page.get_data(as_text=True))
 

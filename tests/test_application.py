@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Authentification, cloisonnement des profils et ecrans principaux."""
+"""Authentification, cloisonnement des profils et écrans principaux."""
 import pytest
 
 from conftest import COMPTES, connecter, jeton_de
@@ -39,7 +39,7 @@ def test_connexion_de_chaque_profil(client, profil):
     login, mot_de_passe = COMPTES[profil]
     reponse = connecter(client, login, mot_de_passe)
     assert reponse.status_code == 200
-    assert "Se deconnecter" in reponse.get_data(as_text=True)
+    assert "Se déconnecter" in reponse.get_data(as_text=True)
 
 
 def test_deconnexion(client):
@@ -107,7 +107,7 @@ ACCES_AUTORISES = [
 def test_ecran_accessible(client, profil, chemin):
     connecter(client, *COMPTES[profil])
     reponse = client.get(chemin)
-    assert reponse.status_code == 200, f"{chemin} a renvoye {reponse.status_code}"
+    assert reponse.status_code == 200, f"{chemin} a renvoyé {reponse.status_code}"
 
 
 # ------------------------------------------------------------- recherche

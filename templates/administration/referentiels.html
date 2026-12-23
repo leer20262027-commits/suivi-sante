@@ -13,10 +13,10 @@
       <input type="search" id="filtre-maladies" data-filtre="#table-maladies"
              placeholder="paludisme, B50, respiratoire...">
     </div>
-    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
+    <div class="table-enveloppe defilante">
       <table class="table" id="table-maladies">
         <thead>
-          <tr><th>Code</th><th>Libelle</th><th>Chapitre</th><th>Declaration</th></tr>
+          <tr><th>Code</th><th>Libelle</th><th>Chapitre</th><th>Déclaration</th></tr>
         </thead>
         <tbody>
           {% for maladie in maladies %}
@@ -38,11 +38,11 @@
 </details>
 
 <details class="bloc">
-  <summary>Medicaments
-    <span class="petit faible" style="margin-left:auto">{{ medicaments|length }} references</span>
+  <summary>Médicaments
+    <span class="petit faible" style="margin-left:auto">{{ medicaments|length }} références</span>
   </summary>
   <div class="bloc-corps">
-    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
+    <div class="table-enveloppe defilante">
       <table class="table">
         <thead>
           <tr><th>Code</th><th>DCI</th><th>Nom commercial</th><th>Forme</th>
@@ -78,8 +78,8 @@
     <div class="table-enveloppe">
       <table class="table">
         <thead>
-          <tr><th>Code</th><th>Examen</th><th>Categorie</th>
-              <th>Unite</th><th class="nombre">Tarif</th></tr>
+          <tr><th>Code</th><th>Examen</th><th>Catégorie</th>
+              <th>Unité</th><th class="nombre">Tarif</th></tr>
         </thead>
         <tbody>
           {% for examen in examens %}
@@ -98,15 +98,15 @@
 </details>
 
 <details class="bloc">
-  <summary>Decoupage territorial
+  <summary>Découpage territorial
     <span class="petit faible" style="margin-left:auto">
-      {{ regions|length }} regions, {{ departements|length }} departements
+      {{ regions|length }} régions, {{ departements|length }} départements
     </span>
   </summary>
   <div class="bloc-corps">
-    <div class="table-enveloppe" style="max-height:420px;overflow-y:auto">
+    <div class="table-enveloppe defilante">
       <table class="table">
-        <thead><tr><th>Code</th><th>Departement</th><th>Region</th></tr></thead>
+        <thead><tr><th>Code</th><th>Département</th><th>Région</th></tr></thead>
         <tbody>
           {% for d in departements %}
           <tr>
@@ -122,7 +122,7 @@
 </details>
 
 <details class="bloc">
-  <summary>Specialites medicales
+  <summary>Spécialités médicales
     <span class="petit faible" style="margin-left:auto">{{ specialites|length }}</span>
   </summary>
   <div class="bloc-corps">

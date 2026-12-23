@@ -13,14 +13,14 @@
     <h2>Rechercher un patient</h2>
     <span class="petit faible" id="compteur-patients">
       {{ patients|length }} fiche{{ 's' if patients|length > 1 else '' }}
-      {% if patients|length == 50 %}(50 premieres){% endif %}
+      {% if patients|length == 50 %}(50 premières){% endif %}
     </span>
   </div>
   <div class="carte-corps serre">
     <form class="barre-recherche" method="get"
           action="{{ url_for('accueil.liste_patients') }}">
       <div class="champ">
-        <label for="q">Nom, prenom, identifiant ou telephone</label>
+        <label for="q">Nom, prénom, identifiant ou téléphone</label>
         <input type="search" id="q" name="q" value="{{ terme }}"
                placeholder="Diop, PAT0000012, 771234567...">
       </div>
@@ -33,7 +33,7 @@
       </a>
       {% endif %}
     </form>
-    <p class="champ-aide">La recherche porte sur le debut du nom ou du prenom.</p>
+    <p class="champ-aide">La recherche porte sur le début du nom ou du prénom.</p>
   </div>
 
   {% if patients %}
@@ -45,8 +45,8 @@
           <th>Patient</th>
           <th class="nombre">Age</th>
           <th>Sexe</th>
-          <th>Telephone</th>
-          <th>Residence</th>
+          <th>Téléphone</th>
+          <th>Résidence</th>
           <th class="nombre">Consultations</th>
           <th class="action"><span class="lecteur-ecran">Actions</span></th>
         </tr>

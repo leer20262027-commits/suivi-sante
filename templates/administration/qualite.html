@@ -5,32 +5,31 @@
 {% if anomalies_totales == 0 %}
 <div class="message message-succes">
   <svg aria-hidden="true"><use href="#i-coche"></use></svg>
-  <span><strong>Aucune anomalie detectee.</strong> Les six controles
-    d'integrite renvoient zero ligne sur les donnees actuellement en base.</span>
+  <span><strong>Aucune anomalie détectée.</strong> Les six contrôles
+    d'intégrité renvoient zéro ligne sur les données actuellement en base.</span>
 </div>
 {% else %}
 <div class="message message-erreur">
   <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
   <span><strong>{{ anomalies_totales }} anomalie{{ 's' if anomalies_totales > 1 }}
-    detectee{{ 's' if anomalies_totales > 1 }}.</strong> Reprenez les controles
+    détectée{{ 's' if anomalies_totales > 1 }}.</strong> Reprenez les contrôles
     ci-dessous ligne par ligne.</span>
 </div>
 {% endif %}
 
 <section class="carte">
   <div class="carte-entete">
-    <h2>Controles d'integrite</h2>
+    <h2>Contrôles d'intégrité</h2>
   </div>
   <div class="table-enveloppe">
     <table class="table adaptative">
       <thead>
-        <tr><th>Code</th><th>Controle</th>
-            <th class="nombre">Anomalies</th><th>Resultat</th></tr>
+        <tr><th>Contrôle</th>
+            <th class="nombre">Anomalies</th><th>Résultat</th></tr>
       </thead>
       <tbody>
         {% for controle in controles %}
         <tr>
-          <td data-libelle="Code"><span class="jeton">{{ controle.code }}</span></td>
           <td data-libelle="Controle">{{ controle.libelle }}</td>
           <td class="nombre gras" data-libelle="Anomalies">{{ controle.anomalies }}</td>
           <td data-libelle="Resultat">
@@ -49,15 +48,15 @@
 
 <div class="grille grille-2">
   <section class="carte">
-    <div class="carte-entete"><h2>Volumetrie</h2></div>
+    <div class="carte-entete"><h2>Contenu de la base</h2></div>
     <div class="table-enveloppe" style="max-height:460px;overflow-y:auto">
       <table class="table adaptative">
-        <thead><tr><th>Table</th><th class="nombre">Lignes</th></tr></thead>
+        <thead><tr><th>Données</th><th class="nombre">Enregistrements</th></tr></thead>
         <tbody>
           {% for ligne in volumetrie %}
           <tr>
-            <td class="mono petit" data-libelle="Table">{{ ligne.table }}</td>
-            <td class="nombre" data-libelle="Lignes">{{ ligne.lignes }}</td>
+            <td data-libelle="Donnees">{{ ligne.libelle }}</td>
+            <td class="nombre" data-libelle="Enregistrements">{{ ligne.lignes }}</td>
           </tr>
           {% endfor %}
         </tbody>

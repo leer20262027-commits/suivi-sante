@@ -13,7 +13,7 @@
 <div style="max-width:720px">
   <section class="carte">
     <div class="carte-entete">
-      <h2>Identite du patient</h2>
+      <h2>Identité du patient</h2>
       <span class="jeton">{{ prochain_id }}</span>
     </div>
     <div class="carte-corps">
@@ -24,7 +24,7 @@
 
         <div class="formulaire-grille">
           <div class="champ">
-            <label for="prenom" class="champ-obligatoire">Prenom</label>
+            <label for="prenom" class="champ-obligatoire">Prénom</label>
             <input type="text" id="prenom" name="prenom" required maxlength="50"
                    value="{{ donnees.prenom|default('') }}" autocapitalize="words">
           </div>
@@ -44,7 +44,7 @@
             </label>
             <label class="choix">
               <input type="radio" name="sexe" value="F" required
-                     {{ 'checked' if donnees.sexe == 'F' }}> Feminin
+                     {{ 'checked' if donnees.sexe == 'F' }}> Féminin
             </label>
           </div>
         </fieldset>
@@ -56,7 +56,7 @@
                    value="{{ donnees.dateNaissance|default('') }}">
           </div>
           <div class="champ">
-            <label for="telephone">Telephone</label>
+            <label for="telephone">Téléphone</label>
             <input type="tel" id="telephone" name="telephone" maxlength="20"
                    inputmode="numeric" value="{{ donnees.telephone|default('') }}"
                    placeholder="77 123 45 67">
@@ -65,10 +65,10 @@
 
         <div class="champ">
           <label for="codeDepartement" class="champ-obligatoire">
-            Departement de residence
+            Département de résidence
           </label>
           <select id="codeDepartement" name="codeDepartement" required>
-            <option value="">Choisir un departement</option>
+            <option value="">Choisir un département</option>
             {% for d in departements %}
             <option value="{{ d.codeDepartement }}"
               {{ 'selected' if donnees.codeDepartement == d.codeDepartement }}>
@@ -79,7 +79,7 @@
         </div>
 
         <div class="champ">
-          <label for="adresse">Adresse precise</label>
+          <label for="adresse">Adresse précise</label>
           <input type="text" id="adresse" name="adresse" maxlength="120"
                  value="{{ donnees.adresse|default('') }}"
                  placeholder="Quartier, rue, reperes">

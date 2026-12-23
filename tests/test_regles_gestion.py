@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Les regles de gestion, verifiees une par une.
+Les règles de gestion, vérifiées une par une.
 
-Ces tests sont la piece la plus utile du projet : ils transforment le
-dossier de modelisation en quelque chose de verifiable. Chaque test
-porte le numero de la regle qu'il controle.
+Ces tests sont la pièce la plus utile du projet : ils transforment le
+dossier de modélisation en quelque chose de vérifiable. Chaque test
+porte le numéro de la règle qu'il contrôle.
 """
 import datetime as dt
 
@@ -18,7 +18,7 @@ from suivisante import bd, regles, requetes
 #  Regles verifiees par la couche applicative
 # =====================================================================
 def test_rg08_doublon_de_patient_refuse(contexte):
-    """Un patient deja enregistre ne peut pas l'etre une seconde fois."""
+    """Un patient déjà enregistré ne peut pas l'être une seconde fois."""
     with contexte.test_request_context():
         existant = requetes.rechercher_patients(limite=1)[0]
         erreurs = regles.valider_patient({
@@ -28,7 +28,7 @@ def test_rg08_doublon_de_patient_refuse(contexte):
             "dateNaissance": str(existant["dateNaissPatient"])[:10],
             "codeDepartement": "0104",
         })
-    assert any("existe" in erreur and "deja" in erreur for erreur in erreurs)
+    assert any("existe" in erreur and "déjà" in erreur for erreur in erreurs)
 
 
 def test_rg09_departement_obligatoire(contexte):
@@ -37,7 +37,7 @@ def test_rg09_departement_obligatoire(contexte):
             "nom": "Sarr", "prenom": "Awa", "sexe": "F",
             "dateNaissance": "1995-04-12", "codeDepartement": "",
         }, verifier_doublon=False)
-    assert any("departement de residence" in erreur for erreur in erreurs)
+    assert any("département de résidence" in erreur for erreur in erreurs)
 
 
 def test_date_de_naissance_future_refusee(contexte):
@@ -52,7 +52,7 @@ def test_date_de_naissance_future_refusee(contexte):
 
 def test_rg19_praticien_non_affecte_refuse(contexte):
     """
-    Le praticien d'une consultation doit etre affecte au service a la
+    Le praticien d'une consultation doit être affecté au service à la
     date de l'acte. On prend un praticien et un service qui ne vont pas
     ensemble.
     """
@@ -71,7 +71,7 @@ def test_rg19_praticien_non_affecte_refuse(contexte):
             "type": "SUIVI", "motif": "Essai RG19",
             "dateHeure": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         })
-    assert any("pas affecte a ce service" in erreur for erreur in erreurs)
+    assert any("pas affecté à ce service" in erreur for erreur in erreurs)
 
 
 def test_rg19_praticien_affecte_accepte(contexte):
@@ -96,7 +96,7 @@ def test_rg12_un_seul_diagnostic_principal(contexte):
                 WHERE typeDiagnostic = 'PRINCIPAL' LIMIT 1""")
         erreurs = regles.valider_diagnostic(
             consultation["idConsultation"], "I10", "PRINCIPAL", "SIMPLE")
-    assert any("deja un diagnostic principal" in erreur for erreur in erreurs)
+    assert any("déjà un diagnostic principal" in erreur for erreur in erreurs)
 
 
 def test_rg07_affectations_sans_chevauchement(contexte):
@@ -141,10 +141,10 @@ def test_tension_incoherente_refusee(contexte):
 
 
 # =====================================================================
-#  Regles verifiees par la BASE elle-meme
+#  Regles verifiees par la BASE elle-même
 # =====================================================================
 def test_rg17_suppression_patient_avec_consultations_refusee(contexte):
-    """Integrite referentielle ON DELETE RESTRICT."""
+    """Intégrité référentielle ON DELETE RESTRICT."""
     with contexte.test_request_context():
         patient = bd.une_ligne(
             "SELECT idPatient FROM CONSULTATION LIMIT 1")
@@ -165,8 +165,8 @@ def test_integrite_referentielle_departement_inexistant(contexte):
 
 def test_rg12_index_unique_bloque_second_principal(contexte):
     """
-    Meme en contournant la couche applicative, la base refuse un second
-    diagnostic principal : c'est l'index unique sur la colonne generee.
+    Même en contournant la couche applicative, la base refuse un second
+    diagnostic principal : c'est l'index unique sur la colonne générée.
     """
     with contexte.test_request_context():
         consultation = bd.une_ligne(
@@ -218,7 +218,7 @@ def test_rg20_deux_consultations_meme_horodatage_refusees(contexte):
 #  Controles de qualite sur le jeu de donnees livre
 # =====================================================================
 def test_tous_les_controles_qualite_sont_a_zero(contexte):
-    """Le jeu de donnees livre respecte toutes les regles de gestion."""
+    """Le jeu de données livre respecte toutes les règles de gestion."""
     with contexte.test_request_context():
         controles = requetes.controles_qualite()
     anomalies = {c["libelle"]: c["anomalies"] for c in controles}
@@ -226,7 +226,7 @@ def test_tous_les_controles_qualite_sont_a_zero(contexte):
 
 
 def test_age_et_imc_ne_sont_pas_stockes(contexte):
-    """RG16 : aucune colonne age ou imc dans le schema."""
+    """RG16 : aucune colonne age ou imc dans le schéma."""
     with contexte.test_request_context():
         colonnes = bd.interroger("SELECT * FROM PATIENT LIMIT 1")[0].keys()
     assert not any(nom.lower().startswith("age") for nom in colonnes)
@@ -242,10 +242,10 @@ def test_parcours_complet_du_patient(client, contexte):
     """
     Scenario de bout en bout, celui de la soutenance :
       1. l'agent d'accueil enregistre un patient ;
-      2. le praticien le recoit, pose un diagnostic, prescrit, demande
+      2. le praticien le reçoit, pose un diagnostic, prescrit, demande
          un examen ;
-      3. le laboratoire saisit le resultat ;
-      4. le praticien voit le resultat.
+      3. le laboratoire saisit le résultat ;
+      4. le praticien voit le résultat.
     """
     # 1. enregistrement par l'accueil
     connecter(client, *COMPTES["accueil"])
@@ -274,10 +274,10 @@ def test_parcours_complet_du_patient(client, contexte):
     reponse = client2.post(chemin, data={
         "jeton_csrf": jeton,
         "dateHeure": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"),
-        "type": "PREMIERE_VISITE", "motif": "Fievre depuis deux jours",
+        "type": "PREMIERE_VISITE", "motif": "Fièvre depuis deux jours",
         "temperature": "39.1", "poids": "62", "taille": "1.65",
         "tensionSyst": "120", "tensionDiast": "80", "cout": "1000",
-        "observation": "Etat general conserve.",
+        "observation": "État général conserve.",
     }, follow_redirects=True)
     assert reponse.status_code == 200
 

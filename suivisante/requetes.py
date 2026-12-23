@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-Toutes les requetes SQL de l'application, regroupees au meme endroit.
+Toutes les requêtes SQL de l'application, regroupées au même endroit.
 
-Pourquoi un seul module : un correcteur, comme un developpeur qui
+Pourquoi un seul module : un correcteur, comme un développeur qui
 reprend le projet, doit pouvoir lire le SQL sans ouvrir dix fichiers.
-Les numeros Rnn renvoient a sql/05_requetes.sql, ou les memes requetes
-sont documentees et commentees pour l'equipe de developpement.
+Les numéros Rnn renvoient à sql/05_requetes.sql, ou les mêmes requêtes
+sont documentées et commentées pour l'équipe de développement.
 
-Regle absolue : aucune valeur n'est concatenee dans une chaine SQL. Les
-seuls elements interpoles sont des fragments produits par le code
-lui-meme (expression d'age, nom de fonction d'horodatage, filtre de
-perimetre), jamais une donnee saisie par un utilisateur.
+Règle absolue : aucune valeur n'est concaténée dans une chaîne SQL. Les
+seuls éléments interpolés sont des fragments produits par le code
+lui-même (expression d'age, nom de fonction d'horodatage, filtre de
+périmètre), jamais une donnée saisie par un utilisateur.
 """
 import datetime as dt
 
@@ -18,7 +18,7 @@ from . import bd
 
 
 def _ref_date() -> str:
-    """Litteral SQL de la date du jour, pour les calculs d'age."""
+    """Littéral SQL de la date du jour, pour les calculs d'age."""
     return "'" + dt.date.today().isoformat() + "'"
 
 
@@ -48,15 +48,15 @@ def structures():
                   st.adresseStructure, st.telStructure, st.dateOuverture,
                   ts.libelleType, ts.niveauPyramide,
                   dp.nomDepartement, rg.nomRegion,
-                  ref.nomStructure AS structureDeReference,
+                  réf.nomStructure AS structureDeReference,
                   (SELECT COUNT(*) FROM SERVICE s
                     WHERE s.codeStructure = st.codeStructure) AS nbServices
              FROM STRUCTURE_SANITAIRE st
                   JOIN TYPE_STRUCTURE ts ON ts.codeType = st.codeType
                   JOIN DEPARTEMENT dp ON dp.codeDepartement = st.codeDepartement
                   JOIN REGION rg ON rg.codeRegion = dp.codeRegion
-                  LEFT JOIN STRUCTURE_SANITAIRE ref
-                         ON ref.codeStructure = st.codeStructureRef
+                  LEFT JOIN STRUCTURE_SANITAIRE réf
+                         ON réf.codeStructure = st.codeStructureRef
             ORDER BY rg.nomRegion, ts.niveauPyramide DESC, st.nomStructure""")
 
 
@@ -162,7 +162,7 @@ def fiche_patient(id_patient):
 
 
 def doublons_possibles(nom, prenom, date_naissance):
-    """R07, applique a la saisie en cours."""
+    """R07, applique à la saisie en cours."""
     return bd.interroger(
         """SELECT idPatient, nomPatient, prenomPatient, dateNaissPatient
              FROM PATIENT
@@ -199,7 +199,7 @@ def modifier_patient(id_patient, donnees):
 
 def supprimer_patient(id_patient):
     """
-    La suppression est volontairement confiee a la base : la cle
+    La suppression est volontairement confiée à la base : la clé
     etrangere ON DELETE RESTRICT de CONSULTATION la refuse si le patient
     a un historique (RG17). L'appelant intercepte l'erreur.
     """
@@ -241,7 +241,7 @@ def consultations_du_patient(id_patient):
 
 
 def fiche_consultation(id_consultation):
-    """R11 - l'IMC est calcule, jamais stocke."""
+    """R11 - l'IMC est calculé, jamais stocke."""
     return bd.une_ligne(
         """SELECT c.*,
                   CASE WHEN c.poids IS NOT NULL AND c.taille IS NOT NULL
@@ -469,7 +469,7 @@ def specialites_du_praticien(matricule):
 
 
 def affectations_du_praticien(matricule):
-    """R36 - l'historique est conserve, c'est tout l'interet de l'entite."""
+    """R36 - l'historique est conservé, c'est tout l'intérêt de l'entité."""
     return bd.interroger(
         """SELECT a.idAffectation, a.codeStructure, a.codeService,
                   st.nomStructure, s.libelleService,
@@ -514,9 +514,9 @@ def praticiens_sans_affectation():
 
 def affectations_qui_chevauchent(matricule, debut, fin):
     """
-    Controle applicatif de la RG07, indispensable quand l'hebergeur
-    refuse les declencheurs. Deux intervalles se chevauchent si
-    debut1 <= fin2 et debut2 <= fin1, une fin vide valant l'infini.
+    Contrôle applicatif de la RG07, indispensable quand l'hébergeur
+    refuse les déclencheurs. Deux intervalles se chevauchent si
+    début1 <= fin2 et début2 <= fin1, une fin vide valant l'infini.
     """
     return bd.interroger(
         """SELECT idAffectation, codeStructure, codeService,
@@ -530,7 +530,7 @@ def affectations_qui_chevauchent(matricule, debut, fin):
 
 def muter_praticien(matricule, code_structure, code_service, date_debut):
     """
-    R39 - cloture de l'affectation en cours et ouverture de la nouvelle,
+    R39 - clôture de l'affectation en cours et ouverture de la nouvelle,
     dans UNE SEULE transaction : les deux ordres reussissent ensemble ou
     echouent ensemble.
     """
@@ -549,8 +549,8 @@ def muter_praticien(matricule, code_structure, code_service, date_debut):
 
 def est_affecte_a_la_date(matricule, code_structure, code_service, date_jour):
     """
-    Controle applicatif de la RG19 : le praticien doit etre affecte au
-    service a la date de la consultation.
+    Contrôle applicatif de la RG19 : le praticien doit être affecté au
+    service à la date de la consultation.
     """
     return bd.une_valeur(
         """SELECT COUNT(*) AS n FROM AFFECTATION
@@ -602,7 +602,7 @@ def _periode(sql, parametres, debut, fin, alias="c"):
 
 
 def evolution_mensuelle(debut=None, fin=None, code_structure=None):
-    """R17 - series du graphique. SUBSTR est portable, DATE_FORMAT non."""
+    """R17 - séries du graphique. SUBSTR est portable, DATE_FORMAT non."""
     sql = """SELECT SUBSTR(c.dateHeureConsult, 1, 7) AS mois,
                     COUNT(*) AS nbConsultations,
                     SUM(CASE WHEN c.typeConsultation = 'URGENCE'
@@ -636,7 +636,7 @@ def top_maladies(limite=10, debut=None, fin=None, code_structure=None):
 
 
 def morbidite_par_region(debut=None, fin=None):
-    """R22 / R23 - premiere cause par region."""
+    """R22 / R23 - première cause par région."""
     sql = """SELECT rg.nomRegion, m.libelleMaladie, COUNT(*) AS nbCas
                FROM DIAGNOSTIC d
                     JOIN MALADIE m ON m.codeCIM = d.codeCIM
@@ -656,8 +656,8 @@ def morbidite_par_region(debut=None, fin=None):
 
 def taux_positivite_tdr(debut=None, fin=None):
     """
-    R24 - taux de positivite du TDR paludisme par mois.
-    Calculable uniquement parce que interpretation est une liste fermee.
+    R24 - taux de positivité du TDR paludisme par mois.
+    Calculable uniquement parce que interpretation est une liste fermée.
     """
     sql = """SELECT SUBSTR(e.dateRealisation, 1, 7) AS mois,
                     COUNT(*) AS nbTests,
@@ -767,83 +767,105 @@ def recours_hors_departement(debut=None, fin=None):
 # =====================================================================
 #  F. CONTROLES DE QUALITE (section G de 05_requetes.sql)
 # =====================================================================
+#: Les six controles d'integrite, avec le denombrement des anomalies que
+#: chacun doit renvoyer a zero. Ils sont decrits ici une seule fois, puis
+#: executes ensemble.
+CONTROLES = [
+    ("Consultations dont le praticien n'était pas affecté au service",
+     """SELECT COUNT(*) FROM CONSULTATION c
+         WHERE NOT EXISTS (
+             SELECT 1 FROM AFFECTATION a
+              WHERE a.matricule = c.matricule
+                AND a.codeStructure = c.codeStructure
+                AND a.codeService = c.codeService
+                AND a.dateDebutAffect <= SUBSTR(c.dateHeureConsult, 1, 10)
+                AND (a.dateFinAffect IS NULL
+                     OR a.dateFinAffect >= SUBSTR(c.dateHeureConsult, 1, 10)))"""),
+    ("Consultations avec plus d'un diagnostic principal",
+     """SELECT COUNT(*) FROM (
+            SELECT idConsultation FROM DIAGNOSTIC
+             WHERE typeDiagnostic = 'PRINCIPAL'
+             GROUP BY idConsultation HAVING COUNT(*) > 1) AS t1"""),
+    ("Affectations qui se chevauchent pour un même praticien",
+     """SELECT COUNT(*)
+          FROM AFFECTATION a1
+               JOIN AFFECTATION a2
+                    ON a2.matricule = a1.matricule
+                   AND a2.idAffectation > a1.idAffectation
+         WHERE a1.dateDebutAffect <= COALESCE(a2.dateFinAffect, '9999-12-31')
+           AND a2.dateDebutAffect <= COALESCE(a1.dateFinAffect, '9999-12-31')"""),
+    ("Examens réalisés sans interpretation ni date",
+     """SELECT COUNT(*) FROM EXAMEN
+         WHERE statutExamen = 'REALISE'
+           AND (interpretation IS NULL OR dateRealisation IS NULL)"""),
+    ("Praticiens sans affectation en cours",
+     """SELECT COUNT(*) FROM PRATICIEN pr
+         WHERE NOT EXISTS (SELECT 1 FROM AFFECTATION a
+                            WHERE a.matricule = pr.matricule
+                              AND a.dateFinAffect IS NULL)"""),
+    ("Fiches patients en doublon (nom, prénom, date de naissance)",
+     """SELECT COUNT(*) FROM (
+            SELECT nomPatient FROM PATIENT
+             GROUP BY nomPatient, prenomPatient, dateNaissPatient
+            HAVING COUNT(*) > 1) AS t2"""),
+]
+
+
 def controles_qualite():
     """
-    Les quatre controles qui doivent tous renvoyer zero. Affiches dans
-    l'ecran d'administration : c'est la preuve, a la soutenance, que les
-    regles tiennent sur les donnees reelles.
+    Les six contrôles qui doivent tous renvoyer zéro. Affiches dans
+    l'écran d'administration : c'est la preuve, à la soutenance, que les
+    règles tiennent sur les données réelles.
+
+    Les six dénombrements partent en une seule requête : sur une base
+    distante, six allers-retours se voient à l'affichage.
     """
-    return [
-        {"code": "RG19",
-         "libelle": "Consultations dont le praticien n'etait pas affecte au service",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n FROM CONSULTATION c
-                 WHERE NOT EXISTS (
-                     SELECT 1 FROM AFFECTATION a
-                      WHERE a.matricule = c.matricule
-                        AND a.codeStructure = c.codeStructure
-                        AND a.codeService = c.codeService
-                        AND a.dateDebutAffect <= SUBSTR(c.dateHeureConsult, 1, 10)
-                        AND (a.dateFinAffect IS NULL
-                             OR a.dateFinAffect >= SUBSTR(c.dateHeureConsult, 1, 10)))""",
-             defaut=0)},
-        {"code": "RG12",
-         "libelle": "Consultations avec plus d'un diagnostic principal",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n FROM (
-                    SELECT idConsultation FROM DIAGNOSTIC
-                     WHERE typeDiagnostic = 'PRINCIPAL'
-                     GROUP BY idConsultation HAVING COUNT(*) > 1) AS t""",
-             defaut=0)},
-        {"code": "RG07",
-         "libelle": "Affectations qui se chevauchent pour un meme praticien",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n
-                  FROM AFFECTATION a1
-                       JOIN AFFECTATION a2
-                            ON a2.matricule = a1.matricule
-                           AND a2.idAffectation > a1.idAffectation
-                 WHERE a1.dateDebutAffect <= COALESCE(a2.dateFinAffect, '9999-12-31')
-                   AND a2.dateDebutAffect <= COALESCE(a1.dateFinAffect, '9999-12-31')""",
-             defaut=0)},
-        {"code": "RG15",
-         "libelle": "Examens realises sans interpretation ni date",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n FROM EXAMEN
-                 WHERE statutExamen = 'REALISE'
-                   AND (interpretation IS NULL OR dateRealisation IS NULL)""",
-             defaut=0)},
-        {"code": "QUAL",
-         "libelle": "Praticiens sans affectation en cours",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n FROM PRATICIEN pr
-                 WHERE NOT EXISTS (SELECT 1 FROM AFFECTATION a
-                                    WHERE a.matricule = pr.matricule
-                                      AND a.dateFinAffect IS NULL)""",
-             defaut=0)},
-        {"code": "QUAL",
-         "libelle": "Fiches patients en doublon (nom, prenom, date de naissance)",
-         "anomalies": bd.une_valeur(
-             """SELECT COUNT(*) AS n FROM (
-                    SELECT nomPatient FROM PATIENT
-                     GROUP BY nomPatient, prenomPatient, dateNaissPatient
-                    HAVING COUNT(*) > 1) AS t""",
-             defaut=0)},
-    ]
+    colonnes = ", ".join(f"({sql}) AS c{rang}"
+                         for rang, (_, sql) in enumerate(CONTROLES))
+    ligne = bd.une_ligne(f"SELECT {colonnes}") or {}
+    return [{"libelle": libelle, "anomalies": ligne.get(f"c{rang}", 0)}
+            for rang, (libelle, _) in enumerate(CONTROLES)]
+
+
+#: Ce que contient la base, en langage d'utilisateur.
+CONTENU = [
+    ("REGION", "Regions"),
+    ("DEPARTEMENT", "Departements"),
+    ("TYPE_STRUCTURE", "Types de structure"),
+    ("STRUCTURE_SANITAIRE", "Structures sanitaires"),
+    ("SERVICE", "Services"),
+    ("SPECIALITE", "Spécialités médicales"),
+    ("PRATICIEN", "Personnel soignant"),
+    ("DETENIR", "Spécialités détenues"),
+    ("AFFECTATION", "Affectations"),
+    ("PATIENT", "Patients"),
+    ("CONSULTATION", "Consultations"),
+    ("MALADIE", "Maladies référencées"),
+    ("DIAGNOSTIC", "Diagnostics poses"),
+    ("MEDICAMENT", "Médicaments référencées"),
+    ("PRESCRIPTION", "Lignes d'ordonnance"),
+    ("TYPE_EXAMEN", "Types d'examen"),
+    ("EXAMEN", "Examens demandes"),
+    ("PROFIL", "Profils"),
+    ("UTILISATEUR", "Comptes utilisateurs"),
+]
 
 
 def volumetrie():
-    """Nombre de lignes par table, pour l'ecran d'administration."""
-    tables = ["REGION", "DEPARTEMENT", "TYPE_STRUCTURE", "STRUCTURE_SANITAIRE",
-              "SERVICE", "SPECIALITE", "PRATICIEN", "DETENIR", "AFFECTATION",
-              "PATIENT", "CONSULTATION", "MALADIE", "DIAGNOSTIC", "MEDICAMENT",
-              "PRESCRIPTION", "TYPE_EXAMEN", "EXAMEN", "PROFIL", "UTILISATEUR"]
-    resultat = []
-    for table in tables:
-        resultat.append({
-            "table": table,
-            "lignes": bd.une_valeur(f"SELECT COUNT(*) AS n FROM {table}", defaut=0)})
-    return resultat
+    """Ce que contient la base, pour l'écran d'administration.
+
+    Les dix-neuf dénombrements tiennent dans une seule requête, sous forme
+    de sous-requetes scalaires. Avec une base hébergée à distance, chaque
+    appel coûte un aller-retour réseau : en grouper dix-neuf en un seul
+    fait passer l'affichage de la page de deux secondes a quelques
+    centièmes.
+    """
+    colonnes = ", ".join(
+        f"(SELECT COUNT(*) FROM {table}) AS c{rang}"
+        for rang, (table, _) in enumerate(CONTENU))
+    ligne = bd.une_ligne(f"SELECT {colonnes}") or {}
+    return [{"libelle": libelle, "lignes": ligne.get(f"c{rang}", 0)}
+            for rang, (_, libelle) in enumerate(CONTENU)]
 
 
 # =====================================================================

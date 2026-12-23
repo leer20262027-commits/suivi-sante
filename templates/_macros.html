@@ -15,7 +15,7 @@
 
 {% macro etiquette_statut(statut) %}
 {% if statut == 'REALISE' %}
-  <span class="etiquette etiquette-succes">Realise</span>
+  <span class="etiquette etiquette-succes">Réalisé</span>
 {% elif statut == 'EN_ATTENTE' %}
   <span class="etiquette etiquette-alerte">En attente</span>
 {% elif statut == 'ANNULE' %}
@@ -30,7 +30,7 @@
 {% if valeur == 'POSITIF' %}
   <span class="etiquette etiquette-danger">Positif</span>
 {% elif valeur == 'NEGATIF' %}
-  <span class="etiquette etiquette-succes">Negatif</span>
+  <span class="etiquette etiquette-succes">Négatif</span>
 {% elif valeur == 'NORMAL' %}
   <span class="etiquette etiquette-succes">Normal</span>
 {% elif valeur == 'ANORMAL' %}
@@ -58,7 +58,7 @@
 {% if type_consultation == 'URGENCE' %}
   <span class="etiquette etiquette-danger">Urgence</span>
 {% elif type_consultation == 'PREMIERE_VISITE' %}
-  <span class="etiquette etiquette-primaire">Premiere visite</span>
+  <span class="etiquette etiquette-primaire">Première visite</span>
 {% else %}
   <span class="etiquette">Suivi</span>
 {% endif %}

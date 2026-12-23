@@ -44,7 +44,7 @@
             <p class="petit faible">
               {{ c.prenomPraticien }} {{ c.nomPraticien }} -
               {{ c.libelleService }}, {{ c.nomStructure }}
-              {% if c.temperature %} - {{ c.temperature }} degres{% endif %}
+              {% if c.temperature %} - {{ c.temperature }} degrés{% endif %}
             </p>
             <p>
               <a class="bouton bouton-secondaire bouton-petit"
@@ -75,8 +75,8 @@
           <dt>Sexe</dt>
           <dd>{{ 'Masculin' if patient.sexePatient == 'M' else 'Feminin' }}</dd>
           <dt>Naissance</dt><dd>{{ patient.dateNaissPatient|date_fr }}</dd>
-          <dt>Telephone</dt><dd class="mono">{{ patient.telPatient or '-' }}</dd>
-          <dt>Residence</dt>
+          <dt>Téléphone</dt><dd class="mono">{{ patient.telPatient or '-' }}</dd>
+          <dt>Résidence</dt>
           <dd>{{ patient.nomDepartement }}<br>
             <span class="petit faible">{{ patient.nomRegion }}</span></dd>
         </dl>
@@ -86,7 +86,7 @@
     {% if not affectation %}
     <div class="message message-alerte">
       <svg aria-hidden="true"><use href="#i-alerte"></use></svg>
-      <span>Votre compte n'a pas d'affectation en cours : vous ne pourrez pas
+      <span>Votre compte n'à pas d'affectation en cours : vous ne pourrez pas
         enregistrer de consultation.</span>
     </div>
     {% endif %}

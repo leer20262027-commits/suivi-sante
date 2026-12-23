@@ -2,11 +2,11 @@
 """
 Profil "administrateur".
 
-Gere l'offre de soins, le personnel, les referentiels et les comptes.
-Contient aussi l'ecran "Qualite des donnees", qui rejoue en direct les
-controles d'integrite de la section G de sql/05_requetes.sql : a la
-soutenance, c'est la preuve que les regles de gestion tiennent sur les
-donnees reelles, et pas seulement sur le papier.
+Gère l'offre de soins, le personnel, les référentiels et les comptes.
+Contient aussi l'écran "Qualité des données", qui rejoue en direct les
+contrôles d'intégrité de la section G de sql/05_requetes.sql : à la
+soutenance, c'est la preuve que les règles de gestion tiennent sur les
+données réelles, et pas seulement sur le papier.
 """
 from flask import (Blueprint, abort, flash, redirect, render_template, request,
                    url_for)
@@ -84,9 +84,9 @@ def fiche_praticien(matricule):
 @securite.profils(securite.ADMIN)
 def muter_praticien(matricule):
     """
-    Mutation = cloture de l'affectation en cours + ouverture de la
+    Mutation = clôture de l'affectation en cours + ouverture de la
     nouvelle, dans une seule transaction (R39). Si le second ordre
-    echoue, le premier est annule : le praticien ne se retrouve jamais
+    échoue, le premier est annulé : le praticien ne se retrouve jamais
     sans affectation.
     """
     if requetes.fiche_praticien(matricule) is None:
@@ -110,9 +110,9 @@ def muter_praticien(matricule):
             requetes.muter_praticien(matricule, code_structure, code_service,
                                      date_debut)
         except Exception as erreur:  # noqa: BLE001
-            flash(f"Mutation annulee, rien n'a ete ecrit : {erreur}", "erreur")
+            flash(f"Mutation annulée, rien n'a été écrit : {erreur}", "erreur")
         else:
-            flash("Mutation enregistree : l'ancienne affectation est cloturee "
+            flash("Mutation enregistrée : l'ancienne affectation est clôturée "
                   "et la nouvelle ouverte.", "succes")
     return redirect(url_for("administration.fiche_praticien",
                             matricule=matricule))
@@ -121,7 +121,7 @@ def muter_praticien(matricule):
 @bp.route("/services/<code_structure>")
 @securite.profils(securite.ADMIN, securite.PRATICIEN)
 def services_json(code_structure):
-    """Liste des services d'une structure, pour les listes liees."""
+    """Liste des services d'une structure, pour les listes liées."""
     return {"services": requetes.services(code_structure)}
 
 
@@ -176,11 +176,11 @@ def nouvel_utilisateur():
             except Exception as erreur:  # noqa: BLE001
                 texte = str(erreur)
                 if "Duplicate" in texte or "1062" in texte or "UNIQUE" in texte.upper():
-                    erreurs.append("Ce login est deja utilise.")
+                    erreurs.append("Ce login est déjà utilisé.")
                 else:
-                    erreurs.append(f"La base a refuse la creation : {texte}")
+                    erreurs.append(f"La base a refuse la création : {texte}")
             else:
-                flash(f"Compte {donnees['login']} cree.", "succes")
+                flash(f"Compte {donnees['login']} crée.", "succes")
                 return redirect(url_for("administration.liste_utilisateurs"))
 
     return render_template("administration/utilisateur_formulaire.html",
@@ -195,7 +195,7 @@ def nouvel_utilisateur():
 def basculer_utilisateur(id_utilisateur):
     compte = securite.utilisateur_courant()
     if compte["idUtilisateur"] == id_utilisateur:
-        flash("Vous ne pouvez pas desactiver votre propre compte.", "erreur")
+        flash("Vous ne pouvez pas désactiver votre propre compte.", "erreur")
     else:
         with bd.transaction():
             requetes.basculer_activation(id_utilisateur)
@@ -212,4 +212,4 @@ def qualite():
                            controles=controles,
                            volumetrie=requetes.volumetrie(),
                            anomalies_totales=sum(c["anomalies"] for c in controles),
-                           titre="Qualite des donnees")
+                           titre="Qualité des données")

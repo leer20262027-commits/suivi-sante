@@ -2,11 +2,11 @@
 """
 Profil "responsable sanitaire".
 
-Ce profil ne voit QUE des agregats. Aucune requete de ce module ne
-renvoie un nom de patient : les ecrans s'appuient sur les vues agregees
+Ce profil ne voit QUE des agrégats. Aucune requête de ce module ne
+renvoie un nom de patient : les écrans s'appuient sur les vues agrégées
 (V_MORBIDITE_MENSUELLE, V_ACTIVITE_STRUCTURE), ce qui illustre l'usage
-des vues comme instrument de confidentialite. La meme politique est
-declaree au niveau du SGBD dans sql/06_droits.sql, pour le compte
+des vues comme instrument de confidentialité. La même politique est
+déclarée au niveau du SGBD dans sql/06_droits.sql, pour le compte
 ss_statisticien.
 """
 import csv
@@ -23,7 +23,7 @@ PROFILS_STATS = (securite.RESPONSABLE, securite.ADMIN)
 
 
 def _periode():
-    """Periode demandee, par defaut l'annee en cours."""
+    """Période demandée, par défaut l'année en cours."""
     aujourdhui = dt.date.today()
     debut = request.args.get("debut") or aujourdhui.replace(month=1, day=1).isoformat()
     fin = request.args.get("fin") or aujourdhui.isoformat()
@@ -70,7 +70,7 @@ def morbidite():
                            maladies=requetes.top_maladies(15, debut, fin),
                            positivite=requetes.taux_positivite_tdr(debut, fin),
                            debut=debut, fin=fin,
-                           titre="Morbidite par region")
+                           titre="Morbidité par région")
 
 
 @bp.route("/activite")
@@ -81,14 +81,14 @@ def activite():
                            structures=requetes.activite_par_structure(debut, fin),
                            recours=requetes.recours_hors_departement(debut, fin),
                            debut=debut, fin=fin,
-                           titre="Activite des structures")
+                           titre="Activité des structures")
 
 
 @bp.route("/export.csv")
 @securite.profils(*PROFILS_STATS)
 def export_csv():
     """
-    Export du tableau de morbidite au format CSV : c'est la sortie que
+    Export du tableau de morbidité au format CSV : c'est la sortie que
     le statisticien attend, directement ouvrable dans un tableur.
     """
     debut, fin = _periode()
@@ -99,7 +99,7 @@ def export_csv():
     for ligne in requetes.morbidite_par_region(debut, fin):
         ecrivain.writerow([ligne["nomRegion"], ligne["libelleMaladie"],
                            ligne["nbCas"], debut, fin])
-    nom = f"morbidite_{debut}_{fin}.csv"
+    nom = f"morbidité_{debut}_{fin}.csv"
     return Response(
         "\ufeff" + tampon.getvalue(),
         mimetype="text/csv; charset=utf-8",

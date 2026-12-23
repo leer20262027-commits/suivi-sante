@@ -2,10 +2,10 @@
 """
 Profil "praticien".
 
-C'est le coeur metier : realiser une consultation, poser les
-diagnostics, prescrire, demander des examens. Toutes les ecritures
+C'est le coeur métier : réaliser une consultation, poser les
+diagnostics, prescrire, demander des examens. Toutes les écritures
 passent par suivisante/regles.py avant d'atteindre la base, et la base
-refait les memes controles de son cote.
+refait les mêmes contrôles de son cote.
 """
 import datetime as dt
 
@@ -22,7 +22,7 @@ PROFILS_SOIGNANTS = (securite.PRATICIEN, securite.ADMIN)
 def _affectation():
     """
     Affectation en cours du praticien connecte. Sans elle, aucune
-    consultation ne peut etre enregistree (RG19).
+    consultation ne peut être enregistrée (RG19).
     """
     compte = securite.utilisateur_courant()
     if not compte or not compte.get("matricule"):
@@ -52,7 +52,7 @@ def tableau_bord():
         indicateurs=requetes.indicateurs(code_structure),
         evolution=requetes.evolution_mensuelle(code_structure=code_structure),
         top_maladies=requetes.top_maladies(6, code_structure=code_structure),
-        titre="Ma journee")
+        titre="Ma journée")
 
 
 @bp.route("/patients")
@@ -103,7 +103,7 @@ def nouvelle_consultation(id_patient):
     }
 
     if affectation is None:
-        flash("Votre compte n'est rattache a aucune affectation en cours : "
+        flash("Votre compte n'est rattaché à aucune affectation en cours : "
               "l'enregistrement d'une consultation est impossible (RG19). "
               "Contactez l'administrateur.", "erreur")
 
@@ -132,7 +132,7 @@ def nouvelle_consultation(id_patient):
             except Exception as erreur:  # noqa: BLE001
                 erreurs.append(_message_sql(erreur))
             else:
-                flash("Consultation enregistree. Ajoutez maintenant le "
+                flash("Consultation enregistrée. Ajoutez maintenant le "
                       "diagnostic, les prescriptions et les examens.", "succes")
                 return redirect(url_for("praticien.consultation",
                                         id_consultation=id_consultation))
@@ -214,7 +214,7 @@ def ajouter_prescription(id_consultation):
     quantite = request.form.get("quantitePrescrite")
     erreurs = regles.valider_prescription(posologie, duree, quantite)
     if not code_medicament:
-        erreurs.append("Le medicament est obligatoire.")
+        erreurs.append("Le médicament est obligatoire.")
     if erreurs:
         for message in erreurs:
             flash(message, "erreur")
@@ -226,12 +226,12 @@ def ajouter_prescription(id_consultation):
         except Exception as erreur:  # noqa: BLE001
             texte = str(erreur)
             if "Duplicate" in texte or "1062" in texte or "UNIQUE" in texte.upper():
-                flash("Ce medicament figure deja dans l'ordonnance de cette "
+                flash("Ce médicament figure déjà dans l'ordonnance de cette "
                       "consultation. Modifiez la ligne existante.", "erreur")
             else:
                 flash(_message_sql(erreur), "erreur")
         else:
-            flash("Prescription ajoutee.", "succes")
+            flash("Prescription ajoutée.", "succes")
     return redirect(url_for("praticien.consultation",
                             id_consultation=id_consultation) + "#ordonnance")
 
@@ -242,7 +242,7 @@ def ajouter_prescription(id_consultation):
 def supprimer_prescription(id_consultation, code_medicament):
     with bd.transaction():
         requetes.supprimer_prescription(id_consultation, code_medicament)
-    flash("Ligne de prescription retiree.", "info")
+    flash("Ligne de prescription retirée.", "info")
     return redirect(url_for("praticien.consultation",
                             id_consultation=id_consultation) + "#ordonnance")
 
@@ -263,12 +263,12 @@ def demander_examen(id_consultation):
         except Exception as erreur:  # noqa: BLE001
             texte = str(erreur)
             if "Duplicate" in texte or "1062" in texte or "UNIQUE" in texte.upper():
-                flash("Cet examen a deja ete demande pour cette consultation.",
+                flash("Cet examen a déjà été demandé pour cette consultation.",
                       "erreur")
             else:
                 flash(_message_sql(erreur), "erreur")
         else:
-            flash("Examen demande : il apparait dans la file du laboratoire.",
+            flash("Examen demande : il apparaît dans la file du laboratoire.",
                   "succes")
     return redirect(url_for("praticien.consultation",
                             id_consultation=id_consultation) + "#examens")
@@ -281,7 +281,7 @@ def annuler_examen(id_consultation, code_examen):
     with bd.transaction():
         modifiees = requetes.annuler_examen(id_consultation, code_examen)
     flash("Examen annule." if modifiees else
-          "Cet examen est deja realise : il ne peut plus etre annule.",
+          "Cet examen est déjà réalisé : il ne peut plus être annulé.",
           "info" if modifiees else "erreur")
     return redirect(url_for("praticien.consultation",
                             id_consultation=id_consultation) + "#examens")
@@ -304,14 +304,14 @@ def ordonnance(id_consultation):
 def _message_sql(erreur) -> str:
     texte = str(erreur)
     if "RG19" in texte:
-        return ("Le praticien n'est pas affecte a ce service a la date de "
+        return ("Le praticien n'est pas affecté à ce service à la date de "
                 "cette consultation.")
     if "ck_consultation" in texte or "CHECK" in texte.upper():
-        return "Une des constantes vitales sort des limites autorisees."
+        return "Une des constantes vitales sort des limites autorisées."
     if "uq_consultation_patient_date" in texte or "1062" in texte:
-        return ("Une consultation existe deja pour ce patient a cette date et "
+        return ("Une consultation existe déjà pour ce patient a cette date et "
                 "cette heure.")
     if "foreign key" in texte.lower() or "1452" in texte:
         return "Une des valeurs choisies n'existe plus. Rechargez la page."
-    return ("L'enregistrement n'a pas pu etre effectue. Reessayez, et "
-            "signalez le probleme s'il persiste.")
+    return ("L'enregistrement n'à pas pu être effectué. Réessayez, et "
+            "signalez le problème s'il persiste.")

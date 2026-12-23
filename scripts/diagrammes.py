@@ -3,13 +3,13 @@
 """
 Dessine le MCD et le MLD en SVG.
 
-Les positions sont fixees a la main, mais les points d'ancrage des
-liens et la place des cardinalites sont CALCULES : chaque trait part
-exactement du bord de la forme et chaque cardinalite se pose a bonne
-distance, ce qui evite les chevauchements.
+Les positions sont fixées à la main, mais les points d'ancrage des
+liens et la place des cardinalités sont CALCULES : chaque trait part
+exactement du bord de la forme et chaque cardinalité se pose à bonne
+distance, ce qui évite les chevauchements.
 
-Le MLD, lui, est entierement derive de sql/01_schema.sql : colonnes,
-cles primaires et cles etrangeres sont lues dans le script livre.
+Le MLD, lui, est entièrement dérivé de sql/01_schema.sql : colonnes,
+clés primaires et clés etrangeres sont lues dans le script livre.
 
 Usage :  python scripts/diagrammes.py
 """
@@ -31,7 +31,7 @@ class Forme:
     def __init__(self, genre, nom, cx, cy, rappel=False, proprietes=None):
         self.genre, self.nom, self.cx, self.cy = genre, nom, cx, cy
         self.rappel, self.proprietes = rappel, proprietes or []
-        if genre == "entite":
+        if genre == "entité":
             self.largeur = max(152, 10.4 * len(nom) + 34)
             self.hauteur = 48
         else:
@@ -41,7 +41,7 @@ class Forme:
     def bord(self, dx, dy):
         norme = math.hypot(dx, dy) or 1
         ux, uy = dx / norme, dy / norme
-        if self.genre == "entite":
+        if self.genre == "entité":
             tx = (self.largeur / 2) / abs(ux) if abs(ux) > 1e-9 else 1e9
             ty = (self.hauteur / 2) / abs(uy) if abs(uy) > 1e-9 else 1e9
             t = min(tx, ty)
@@ -56,8 +56,8 @@ def esc(texte):
 
 def dessiner(formes, liens, extras, largeur, hauteur, titre):
     sortie = [
-        f'<svg viewBox="0 0 {largeur} {hauteur}" class="schema" '
-        f'role="img" aria-label="{esc(titre)}" '
+        f'<svg viewBox="0 0 {largeur} {hauteur}" class="schéma" '
+        f'rôle="img" aria-label="{esc(titre)}" '
         f'xmlns="http://www.w3.org/2000/svg">']
 
     for nom_a, carte_a, nom_b, carte_b in liens:
@@ -80,10 +80,10 @@ def dessiner(formes, liens, extras, largeur, hauteur, titre):
     sortie.extend(extras)
 
     for forme in formes.values():
-        if forme.genre == "entite":
+        if forme.genre == "entité":
             x = forme.cx - forme.largeur / 2
             y = forme.cy - forme.hauteur / 2
-            classe = "entite rappel" if forme.rappel else "entite"
+            classe = "entité rappel" if forme.rappel else "entité"
             sortie.append(f'<rect class="{classe}" x="{x:.1f}" y="{y:.1f}" '
                           f'width="{forme.largeur:.1f}" height="{forme.hauteur}" rx="4"/>')
             sortie.append(f'<text class="nom-entite" x="{forme.cx:.1f}" '
@@ -95,7 +95,7 @@ def dessiner(formes, liens, extras, largeur, hauteur, titre):
                           f'y="{forme.cy:.1f}">{esc(forme.nom)}</text>')
             for rang, propriete in enumerate(forme.proprietes):
                 y = forme.cy + forme.ry + 17 + rang * 14
-                sortie.append(f'<text class="propriete" x="{forme.cx:.1f}" '
+                sortie.append(f'<text class="propriété" x="{forme.cx:.1f}" '
                               f'y="{y:.1f}">{esc(propriete)}</text>')
     sortie.append("</svg>")
     return "\n".join(sortie)
@@ -116,16 +116,16 @@ def _formes(definitions):
 # =====================================================================
 def mcd_vue1():
     formes = _formes([
-        ("entite", "REGION", 150, 80),
+        ("entité", "REGION", 150, 80),
         ("association", "CONTENIR", 440, 80),
-        ("entite", "DEPARTEMENT", 760, 80),
+        ("entité", "DEPARTEMENT", 760, 80),
         ("association", "SITUER", 760, 255),
-        ("entite", "STRUCTURE_SANITAIRE", 760, 430),
+        ("entité", "STRUCTURE_SANITAIRE", 760, 430),
         ("association", "CLASSER", 400, 430),
-        ("entite", "TYPE_STRUCTURE", 140, 430),
+        ("entité", "TYPE_STRUCTURE", 140, 430),
         ("association", "RATTACHER", 1130, 430),
         ("association", "ORGANISER", 760, 600),
-        ("entite", "SERVICE", 760, 745),
+        ("entité", "SERVICE", 760, 745),
     ])
     liens = [
         ("REGION", "1,n", "CONTENIR", ""),
@@ -146,7 +146,7 @@ def mcd_vue1():
         '<text class="role" x="936" y="498">est r\u00e9f\u00e9rence de</text>',
     ]
     return dessiner(formes, liens, extras, 1290, 800,
-                    "MCD, vue 1 : decoupage territorial et offre de soins")
+                    "MCD, vue 1 : découpage territorial et offre de soins")
 
 
 # =====================================================================
@@ -154,13 +154,13 @@ def mcd_vue1():
 # =====================================================================
 def mcd_vue2():
     formes = _formes([
-        ("entite", "PRATICIEN", 180, 110),
+        ("entité", "PRATICIEN", 180, 110),
         ("association", "DETENIR", 580, 110, False, ["dateObtention"]),
-        ("entite", "SPECIALITE", 920, 110),
+        ("entité", "SPECIALITE", 920, 110),
         ("association", "PORTER", 400, 330),
-        ("entite", "AFFECTATION", 680, 330),
+        ("entité", "AFFECTATION", 680, 330),
         ("association", "VISER", 940, 330),
-        ("entite", "SERVICE", 1190, 330, True),
+        ("entité", "SERVICE", 1190, 330, True),
     ])
     liens = [
         ("PRATICIEN", "0,n", "DETENIR", ""),
@@ -183,24 +183,24 @@ def mcd_vue2():
 # =====================================================================
 def mcd_vue3():
     formes = _formes([
-        ("entite", "PATIENT", 155, 430),
+        ("entité", "PATIENT", 155, 430),
         ("association", "CONCERNER", 440, 430),
-        ("entite", "CONSULTATION", 770, 430),
-        ("entite", "PRATICIEN", 770, 95, True),
+        ("entité", "CONSULTATION", 770, 430),
+        ("entité", "PRATICIEN", 770, 95, True),
         ("association", "REALISER", 770, 265),
-        ("entite", "SERVICE", 770, 790, True),
+        ("entité", "SERVICE", 770, 790, True),
         ("association", "ACCUEILLIR", 770, 620),
         ("association", "DIAGNOSTIQUER", 1125, 225, False,
          ["typeDiagnostic", "stadeGravite"]),
-        ("entite", "MALADIE", 1440, 225),
+        ("entité", "MALADIE", 1440, 225),
         ("association", "PRESCRIRE", 1125, 430, False,
          ["posologie", "dureeTraitement", "quantitePrescrite"]),
-        ("entite", "MEDICAMENT", 1440, 430),
+        ("entité", "MEDICAMENT", 1440, 430),
         ("association", "DEMANDER", 1125, 650, False,
          ["statutExamen", "dateRealisation", "valeurResultat", "interpretation"]),
-        ("entite", "TYPE_EXAMEN", 1440, 650),
+        ("entité", "TYPE_EXAMEN", 1440, 650),
         ("association", "RESIDER", 155, 630),
-        ("entite", "DEPARTEMENT", 155, 780, True),
+        ("entité", "DEPARTEMENT", 155, 780, True),
     ])
     liens = [
         ("PATIENT", "0,n", "CONCERNER", ""),
@@ -227,13 +227,13 @@ def mcd_vue3():
 # =====================================================================
 def mcd_vue4():
     formes = _formes([
-        ("entite", "PROFIL", 160, 110),
+        ("entité", "PROFIL", 160, 110),
         ("association", "POSSEDER", 460, 110),
-        ("entite", "UTILISATEUR", 780, 110),
+        ("entité", "UTILISATEUR", 780, 110),
         ("association", "RATTACHER_CPT", 780, 290),
-        ("entite", "SERVICE", 780, 450, True),
+        ("entité", "SERVICE", 780, 450, True),
         ("association", "INCARNER", 1120, 110),
-        ("entite", "PRATICIEN", 1400, 110, True),
+        ("entité", "PRATICIEN", 1400, 110, True),
     ])
     liens = [
         ("PROFIL", "0,n", "POSSEDER", ""),
@@ -263,7 +263,7 @@ def mld_texte():
     """
     Rend le MLD sous la forme textuelle du cours :
       RELATION (cle_primaire, attribut, #cle_etrangere)
-    L'identifiant est souligne, la cle etrangere precedee d'un diese.
+    L'identifiant est souligné, la clé etrangere précédée d'un dièse.
     """
     tables = analyser()
     lignes = []
@@ -289,7 +289,7 @@ def mld_texte():
             lignes.append({
                 "relation": nom,
                 "definition": f"{nom} ({', '.join(morceaux)})",
-                "cle": ", ".join(cle),
+                "clé": ", ".join(cle),
                 "etrangeres": [
                     {"colonnes": ", ".join(fk["colonnes"]),
                      "cible": fk["table_cible"],
@@ -300,25 +300,25 @@ def mld_texte():
 
 
 FEUILLE_SCHEMA = """
-.schema { width: 100%; height: auto; display: block; }
-.schema .entite { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
-.schema .entite.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
-.schema .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
-.schema .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
-.schema .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
+.schéma { width: 100%; height: auto; display: block; }
+.schéma .entité { fill: #ffffff; stroke: #0a5c51; stroke-width: 1.8; }
+.schéma .entité.rappel { stroke: #94a5a2; stroke-dasharray: 5 4; }
+.schéma .association { fill: #e0f0ec; stroke: #06544b; stroke-width: 1.4; }
+.schéma .trait { stroke: #6b7d7a; stroke-width: 1.5; fill: none; }
+.schéma .nom-entite { font-family: Inter, sans-serif; font-size: 15px;
   font-weight: 600; fill: #101e1c; text-anchor: middle;
   dominant-baseline: central; }
-.schema .nom-association { font-family: Inter, sans-serif; font-size: 13px;
+.schéma .nom-association { font-family: Inter, sans-serif; font-size: 13px;
   font-weight: 500; fill: #101e1c; text-anchor: middle;
   dominant-baseline: central; }
-.schema .propriete { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+.schéma .propriété { font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
   fill: #566a69; text-anchor: middle; }
-.schema .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+.schéma .carte { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
   font-weight: 500; fill: #06544b; text-anchor: middle;
   dominant-baseline: central; }
-.schema .role { font-family: Inter, sans-serif; font-size: 11.5px;
+.schéma .rôle { font-family: Inter, sans-serif; font-size: 11.5px;
   font-style: italic; fill: #566a69; text-anchor: middle; }
-.schema .note-schema { font-family: "IBM Plex Mono", monospace;
+.schéma .note-schema { font-family: "IBM Plex Mono", monospace;
   font-size: 11.5px; fill: #566a69; text-anchor: middle; }
 """
 

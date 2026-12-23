@@ -13,7 +13,7 @@
 
   <section class="carte">
     <div class="carte-entete">
-      <h2>Services et equipes</h2>
+      <h2>Services et équipes</h2>
       <span class="petit faible">{{ services|length }} service{{ 's' if services|length > 1 }}</span>
     </div>
     <div class="carte-corps">
@@ -31,7 +31,7 @@
           <div class="table-enveloppe">
             <table class="table">
               <thead>
-                <tr><th>Matricule</th><th>Agent</th><th>Qualite</th>
+                <tr><th>Matricule</th><th>Agent</th><th>Qualité</th>
                     <th>Affecte depuis</th></tr>
               </thead>
               <tbody>
@@ -49,11 +49,11 @@
             </table>
           </div>
           {% else %}
-          <p class="petit faible">Aucun agent affecte a ce service actuellement.</p>
+          <p class="petit faible">Aucun agent affecte à ce service actuellement.</p>
           {% endif %}
           {% if service.capaciteAccueil %}
           <p class="petit faible" style="margin-top:.5rem">
-            Capacite d'accueil : {{ service.capaciteAccueil }} places.
+            Capacité d'accueil : {{ service.capaciteAccueil }} places.
           </p>
           {% endif %}
         </div>
@@ -71,12 +71,12 @@
           <dt>Type</dt><dd>{{ structure.libelleType }}</dd>
           <dt>Statut</dt><dd>{{ structure.statutJuridique|lisible }}</dd>
           <dt>Adresse</dt><dd>{{ structure.adresseStructure or '-' }}</dd>
-          <dt>Telephone</dt><dd class="mono">{{ structure.telStructure or '-' }}</dd>
-          <dt>Departement</dt><dd>{{ structure.nomDepartement }}</dd>
-          <dt>Region</dt><dd>{{ structure.nomRegion }}</dd>
+          <dt>Téléphone</dt><dd class="mono">{{ structure.telStructure or '-' }}</dd>
+          <dt>Département</dt><dd>{{ structure.nomDepartement }}</dd>
+          <dt>Région</dt><dd>{{ structure.nomRegion }}</dd>
           <dt>Ouverture</dt><dd>{{ structure.dateOuverture|date_fr }}</dd>
           {% if structure.latitude %}
-          <dt>Coordonnees</dt>
+          <dt>Coordonnées</dt>
           <dd class="mono petit">{{ structure.latitude }}, {{ structure.longitude }}</dd>
           {% endif %}
         </dl>

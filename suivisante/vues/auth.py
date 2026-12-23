@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Connexion, deconnexion et changement de mot de passe."""
+"""Connexion, déconnexion et changement de mot de passe."""
 from flask import (Blueprint, flash, redirect, render_template, request,
                    session, url_for)
 
@@ -31,7 +31,7 @@ def connexion():
             compte = securite.verifier_identifiants(login, mot_de_passe)
             if compte is None:
                 erreur = ("Identifiant ou mot de passe incorrect, "
-                          "ou compte desactive.")
+                          "ou compte désactive.")
             else:
                 securite.ouvrir_session(compte)
                 suite = request.args.get("suite")
@@ -47,7 +47,7 @@ def connexion():
 @bp.route("/deconnexion", methods=["POST"])
 def deconnexion():
     securite.fermer_session()
-    flash("Vous etes deconnecte.", "info")
+    flash("Vous êtes déconnecte.", "info")
     return redirect(url_for("auth.connexion"))
 
 
@@ -64,16 +64,16 @@ def mon_compte():
             erreurs.append("Le mot de passe actuel est incorrect.")
         if len(nouveau) < 8:
             erreurs.append("Le nouveau mot de passe doit comporter au moins "
-                           "8 caracteres.")
+                           "8 caractères.")
         elif nouveau.isalpha() or nouveau.isdigit():
-            erreurs.append("Le nouveau mot de passe doit melanger lettres "
+            erreurs.append("Le nouveau mot de passe doit mélanger lettres "
                            "et chiffres.")
         if nouveau != confirmation:
             erreurs.append("La confirmation ne correspond pas.")
         if not erreurs:
             securite.changer_mot_de_passe(compte["idUtilisateur"], nouveau)
             bd.connexion().commit()
-            flash("Votre mot de passe a ete modifie.", "succes")
+            flash("Votre mot de passe a été modifié.", "succes")
             return redirect(url_for("auth.mon_compte"))
 
     derniere = bd.une_valeur(

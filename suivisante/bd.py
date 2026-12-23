@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-Acces a la base de donnees.
+Accès à la base de données.
 
 Principes retenus :
-  - AUCUN ORM. Le projet porte sur les bases de donnees : les requetes
-    SQL sont ecrites a la main et visibles dans suivisante/requetes.py.
-  - Toutes les requetes sont PREPAREES. Aucune valeur n'est concatenee
-    dans une chaine SQL, ce qui ferme la porte aux injections.
-  - Une connexion par requete HTTP, fermee a la fin de la requete.
+  - AUCUN ORM. Le projet porte sur les bases de données : les requêtes
+    SQL sont écrites à la main et visibles dans suivisante/requetes.py.
+  - Toutes les requêtes sont PREPAREES. Aucune valeur n'est concaténée
+    dans une chaîne SQL, ce qui ferme la porte aux injections.
+  - Une connexion par requête HTTP, fermée à la fin de la requête.
   - Le SGBD du projet est MySQL. SQLite n'est accepte que pour la
-    demonstration hors ligne et les tests ; les deux seules differences
-    de dialecte utilisees par l'application sont centralisees ici.
+    démonstration hors ligne et les tests ; les deux seules différences
+    de dialecte utilisées par l'application sont centralisées ici.
 """
 import decimal
 import os
@@ -28,7 +28,7 @@ except ImportError:  # pragma: no cover - utile seulement en mode sqlite
 
 
 class ErreurBase(RuntimeError):
-    """Erreur technique d'acces a la base, presentee proprement a l'ecran."""
+    """Erreur technique d'accès à la base, présentée proprement à l'écran."""
 
 
 # ---------------------------------------------------------------- moteur
@@ -37,7 +37,7 @@ def moteur() -> str:
 
 
 def connexion():
-    """Connexion de la requete HTTP courante (creee a la demande)."""
+    """Connexion de la requête HTTP courante (créée à la demande)."""
     if "connexion_bd" not in g:
         if moteur() == "sqlite":
             chemin = current_app.config["SQLITE_PATH"]
@@ -76,7 +76,7 @@ def fermer_connexion(_exception=None):
 
 # ------------------------------------------------------------- dialecte
 def _adapter(sql: str) -> str:
-    """Traduit les marqueurs de parametres pour SQLite."""
+    """Traduit les marqueurs de paramètrès pour SQLite."""
     if moteur() == "sqlite":
         return sql.replace("%s", "?")
     return sql
@@ -84,15 +84,17 @@ def _adapter(sql: str) -> str:
 
 def expression_age(colonne_naissance: str, date_reference: str) -> str:
     """
-    Age en annees revolues, ecrit de facon portable.
+    Age en années révolues, écrit de façon portable.
 
-    date_reference est un litteral SQL produit par l'application
+    date_reference est un littéral SQL produit par l'application
     (par exemple "'2026-12-21'"), jamais une saisie d'utilisateur.
-    L'age n'etant jamais stocke (RG16), il est toujours calcule ainsi.
+    L'age n'étant jamais stocke (RG16), il est toujours calculé ainsi.
     """
     n, r = colonne_naissance, date_reference
-    return (f"(CAST(SUBSTR({r}, 1, 4) AS INTEGER)"
-            f" - CAST(SUBSTR({n}, 1, 4) AS INTEGER)"
+    # MySQL n'accepte pas INTEGER comme cible de CAST : il faut SIGNED.
+    entier = "INTEGER" if moteur() == "sqlite" else "SIGNED"
+    return (f"(CAST(SUBSTR({r}, 1, 4) AS {entier})"
+            f" - CAST(SUBSTR({n}, 1, 4) AS {entier})"
             f" - (CASE WHEN SUBSTR({r}, 6, 5) < SUBSTR({n}, 6, 5)"
             f" THEN 1 ELSE 0 END))")
 
@@ -109,16 +111,16 @@ def aujourdhui_sql() -> str:
 # ---------------------------------------------------------- interrogation
 def _normaliser(valeur):
     """
-    Ramene les valeurs du pilote MySQL a des types Python ordinaires.
+    Ramène les valeurs du pilote MySQL à des types Python ordinaires.
 
-    PyMySQL rend les colonnes DECIMAL, et le resultat de SUM() ou de
-    ROUND(), sous forme de decimal.Decimal. Or un Decimal ne se multiplie
-    pas par un float et ne se serialise pas en JSON : sans cette
+    PyMySQL rend les colonnes DECIMAL, et le résultat de SUM() ou de
+    ROUND(), sous forme de décimal.Décimal. Or un Décimal ne se multiplie
+    pas par un float et ne se sérialise pas en JSON : sans cette
     conversion, une page de statistiques tombe en TypeError alors que la
-    meme requete passe sur SQLite, qui rend des flottants.
+    même requête passe sur SQLite, qui rend des flottants.
 
     La conversion se fait ici, au seul endroit ou les lignes entrent dans
-    l'application, plutot qu'au cas par cas dans chaque calcul.
+    l'application, plutôt qu'au cas par cas dans chaque calcul.
     """
     if isinstance(valeur, decimal.Decimal):
         if valeur == valeur.to_integral_value():
@@ -144,7 +146,7 @@ def interroger(sql: str, parametres=()):
 
 
 def une_ligne(sql: str, parametres=()):
-    """Renvoie la premiere ligne, ou None."""
+    """Renvoie la première ligne, ou None."""
     lignes = interroger(sql, parametres)
     return lignes[0] if lignes else None
 
@@ -157,7 +159,7 @@ def une_valeur(sql: str, parametres=(), defaut=None):
 
 
 def executer(sql: str, parametres=()):
-    """Execute un ordre d'ecriture et renvoie le nombre de lignes touchees."""
+    """Exécute un ordre d'écriture et renvoie le nombre de lignes touchées."""
     cnx = connexion()
     curseur = cnx.cursor()
     try:
@@ -182,13 +184,13 @@ def dernier_identifiant():
 @contextmanager
 def transaction():
     """
-    Bloc transactionnel : tout reussit, ou rien n'est ecrit.
+    Bloc transactionnel : tout réussit, ou rien n'est écrit.
 
         with transaction():
-            executer(...)
-            executer(...)
+            exécuter(...)
+            exécuter(...)
 
-    Utilise par exemple pour la mutation d'un praticien (cloture de
+    Utilise par exemple pour la mutation d'un praticien (clôture de
     l'affectation en cours puis ouverture de la nouvelle), ou pour
     l'enregistrement d'une consultation avec ses diagnostics.
     """
@@ -203,7 +205,7 @@ def transaction():
 
 # ------------------------------------------------------------- diagnostic
 def etat_base() -> dict:
-    """Renvoie un petit etat de sante de la base, pour la page /sante."""
+    """Renvoie un petit état de santé de la base, pour la page /santé."""
     try:
         une_valeur("SELECT 1")
     except Exception as erreur:  # noqa: BLE001

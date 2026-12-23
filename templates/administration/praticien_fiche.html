@@ -15,7 +15,7 @@
     <section class="carte">
       <div class="carte-entete">
         <h2>Historique des affectations</h2>
-        <span class="petit faible">{{ affectations|length }} periode{{ 's' if affectations|length > 1 }}</span>
+        <span class="petit faible">{{ affectations|length }} période{{ 's' if affectations|length > 1 }}</span>
       </div>
       <div class="carte-corps">
         <div class="chronologie">
@@ -26,7 +26,7 @@
               <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
                 <span class="gras">{{ a.libelleService }}</span>
                 {% if a.dateFinAffect %}
-                <span class="etiquette">Terminee</span>
+                <span class="etiquette">Terminée</span>
                 {% else %}
                 <span class="etiquette etiquette-succes">En cours</span>
                 {% endif %}
@@ -37,7 +37,7 @@
                 {% if a.dateFinAffect %}
                   au {{ a.dateFinAffect|date_fr(true) }}
                 {% else %}
-                  a aujourd'hui
+                  à aujourd'hui
                 {% endif %}
                 <span class="jeton">{{ a.codeStructure }} / {{ a.codeService }}</span>
               </p>
@@ -52,9 +52,9 @@
       <div class="carte-entete">
         <h2>Muter cet agent</h2>
         <p class="carte-entete-sous">
-          La mutation cloture l'affectation en cours la veille de la nouvelle,
-          puis ouvre la nouvelle. Les deux ordres sont executes dans une seule
-          transaction : si le second echoue, le premier est annule et l'agent
+          La mutation clôture l'affectation en cours la veille de la nouvelle,
+          puis ouvre la nouvelle. Les deux ordres sont exécutés dans une seule
+          transaction : si le second échoue, le premier est annulé et l'agent
           ne se retrouve jamais sans affectation.
         </p>
       </div>
@@ -96,12 +96,12 @@
       <div class="carte-corps">
         <dl class="description">
           <dt>Matricule</dt><dd class="mono">{{ praticien.matricule }}</dd>
-          <dt>Qualite</dt><dd>{{ praticien.categoriePrat|lisible }}</dd>
+          <dt>Qualité</dt><dd>{{ praticien.categoriePrat|lisible }}</dd>
           <dt>Sexe</dt>
           <dd>{{ 'Masculin' if praticien.sexePraticien == 'M' else 'Feminin' }}</dd>
           <dt>Naissance</dt><dd>{{ praticien.dateNaissPrat|date_fr(true) }}</dd>
           <dt>Recrute le</dt><dd>{{ praticien.dateRecrutement|date_fr }}</dd>
-          <dt>Telephone</dt><dd class="mono">{{ praticien.telPraticien or '-' }}</dd>
+          <dt>Téléphone</dt><dd class="mono">{{ praticien.telPraticien or '-' }}</dd>
           <dt>Courriel</dt>
           <dd class="petit">{{ praticien.emailPraticien or '-' }}</dd>
           <dt>Consultations</dt>
@@ -111,7 +111,7 @@
     </section>
 
     <section class="carte">
-      <div class="carte-entete"><h2>Specialites</h2></div>
+      <div class="carte-entete"><h2>Spécialités</h2></div>
       <div class="carte-corps">
         {% if specialites %}
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.5rem">
@@ -123,7 +123,7 @@
           {% endfor %}
         </ul>
         {% else %}
-        <p class="petit faible">Aucune specialite enregistree.</p>
+        <p class="petit faible">Aucune spécialité enregistrée.</p>
         {% endif %}
       </div>
     </section>

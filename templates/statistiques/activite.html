@@ -6,8 +6,8 @@
 
 <section class="carte">
   <div class="carte-entete">
-    <h2>Activite par structure</h2>
-    <span class="petit faible">{{ structures|length }} structure{{ 's' if structures|length > 1 }} avec activite</span>
+    <h2>Activité par structure</h2>
+    <span class="petit faible">{{ structures|length }} structure{{ 's' if structures|length > 1 }} avec activité</span>
   </div>
   {% if structures %}
   {% set maxi = structures|map(attribute='nbConsultations')|max %}
@@ -15,8 +15,8 @@
     <table class="table adaptative">
       <thead>
         <tr>
-          <th>Structure</th><th>Type</th><th>Region</th>
-          <th class="nombre">Consultations</th><th>Part</th>
+          <th>Structure</th><th>Type</th><th>Région</th>
+          <th class="nombre">Consultations</th>
           <th class="nombre">Patients</th><th class="nombre">Recette</th>
         </tr>
       </thead>
@@ -26,10 +26,12 @@
           <td class="table-titre-ligne" data-libelle="Structure">{{ s.nomStructure }}</td>
           <td class="petit" data-libelle="Type">{{ s.libelleType }}</td>
           <td class="petit" data-libelle="Region">{{ s.nomRegion }}</td>
-          <td class="nombre gras" data-libelle="Consultations">{{ s.nbConsultations }}</td>
-          <td style="min-width:110px" data-libelle="Part">{{ m.barre_part(s.nbConsultations, maxi) }}</td>
+          <td class="nombre gras avec-part" data-libelle="Consultations">
+            {{ s.nbConsultations }}
+            {{ m.barre_part(s.nbConsultations, maxi) }}
+          </td>
           <td class="nombre" data-libelle="Patients">{{ s.nbPatients }}</td>
-          <td class="nombre" data-libelle="Recette">{{ s.recette|montant }}</td>
+          <td class="nombre compact" data-libelle="Recette">{{ s.recette|montant }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -40,23 +42,23 @@
 
 <section class="carte">
   <div class="carte-entete">
-    <h2>Recours aux soins hors du departement de residence</h2>
+    <h2>Recours aux soins hors du département de résidence</h2>
   </div>
   <div class="carte-corps serre">
     <p class="petit doux">
-      Part des consultations realisees dans une structure situee hors du
-      departement ou reside le patient. Un taux eleve signale soit une offre de
-      soins insuffisante dans le departement d'origine, soit l'attractivite
-      d'un etablissement de reference.
+      Part des consultations réalisées dans une structure située hors du
+      département ou réside le patient. Un taux élevé signale soit une offre de
+      soins insuffisante dans le département d'origine, soit l'attractivité
+      d'un établissement de référence.
     </p>
   </div>
   {% if recours %}
   <div class="table-enveloppe">
     <table class="table adaptative">
       <thead>
-        <tr><th>Region de la structure</th><th class="nombre">Consultations</th>
-            <th class="nombre">Hors departement</th><th class="nombre">Part</th>
-            <th>Part</th></tr>
+        <tr><th>Région de la structure</th><th class="nombre">Consultations</th>
+            <th class="nombre">Hors département</th>
+            <th class="nombre">Part</th></tr>
       </thead>
       <tbody>
         {% for r in recours %}
@@ -64,8 +66,10 @@
           <td class="table-titre-ligne" data-libelle="Region de la structure">{{ r.regionStructure }}</td>
           <td class="nombre" data-libelle="Consultations">{{ r.nbConsultations }}</td>
           <td class="nombre" data-libelle="Hors departement">{{ r.nbHorsDepartement }}</td>
-          <td class="nombre gras" data-libelle="Part">{{ r.partHorsDepartement }} %</td>
-          <td style="min-width:110px" data-libelle="Part">{{ m.barre_part(r.partHorsDepartement, 100) }}</td>
+          <td class="nombre gras avec-part" data-libelle="Part">
+            {{ r.partHorsDepartement }} %
+            {{ m.barre_part(r.partHorsDepartement, 100) }}
+          </td>
         </tr>
         {% endfor %}
       </tbody>

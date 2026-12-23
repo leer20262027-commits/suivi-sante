@@ -5,13 +5,13 @@
 <section class="carte">
   <div class="carte-entete">
     <h2>Rechercher un patient</h2>
-    <span class="petit faible">{{ patients|length }} resultat{{ 's' if patients|length > 1 }}</span>
+    <span class="petit faible">{{ patients|length }} résultat{{ 's' if patients|length > 1 }}</span>
   </div>
   <div class="carte-corps serre">
     <form class="barre-recherche" method="get"
           action="{{ url_for('praticien.liste_patients') }}">
       <div class="champ">
-        <label for="q">Nom, prenom, identifiant ou telephone</label>
+        <label for="q">Nom, prénom, identifiant ou téléphone</label>
         <input type="search" id="q" name="q" value="{{ terme }}" autofocus
                placeholder="Ndiaye, PAT0000045...">
       </div>
@@ -27,7 +27,7 @@
       <thead>
         <tr>
           <th>Identifiant</th><th>Patient</th><th class="nombre">Age</th>
-          <th>Sexe</th><th>Residence</th><th class="nombre">Venues</th>
+          <th>Sexe</th><th>Résidence</th><th class="nombre">Venues</th>
           <th class="action"></th>
         </tr>
       </thead>

@@ -17,7 +17,7 @@
     <strong>{{ affectation.libelleService }}</strong> de
     <strong>{{ affectation.nomStructure }}</strong>, depuis le
     {{ affectation.dateDebutAffect|date_fr(true) }}. Toute consultation que vous
-    enregistrez sera rattachee a ce service.
+    enregistrez sera rattachée à ce service.
   </span>
 </div>
 {% endif %}
@@ -33,14 +33,14 @@
 <div class="grille grille-large-etroite">
   <section class="carte">
     <div class="carte-entete">
-      <h2>Activite mensuelle de la structure</h2>
+      <h2>Activité mensuelle de la structure</h2>
       <span class="petit faible">nombre de consultations par mois</span>
     </div>
     <div class="carte-corps">
       <figure data-graphique="lignes" style="margin:0">
         <script type="application/json">
           {"libelles": {{ evolution|map(attribute='mois')|list|tojson }},
-           "series": [{"nom": "Consultations",
+           "séries": [{"nom": "Consultations",
                        "valeurs": {{ evolution|map(attribute='nbConsultations')|list|tojson }}}],
            "titre": "Consultations par mois"}
         </script>
@@ -70,7 +70,7 @@
 
 <section class="carte">
   <div class="carte-entete">
-    <h2>Dernieres consultations</h2>
+    <h2>Dernières consultations</h2>
     <a class="bouton bouton-discret bouton-petit"
        href="{{ url_for('praticien.mes_consultations') }}">Tout voir</a>
   </div>

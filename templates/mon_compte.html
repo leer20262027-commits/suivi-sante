@@ -19,7 +19,7 @@
           <label for="nouveauMotDePasse" class="champ-obligatoire">Nouveau mot de passe</label>
           <input type="password" id="nouveauMotDePasse" name="nouveauMotDePasse" required
                  autocomplete="new-password" minlength="8">
-          <span class="champ-aide">Au moins 8 caracteres, melangeant lettres et chiffres.</span>
+          <span class="champ-aide">Au moins 8 caractères, mélangeant lettres et chiffres.</span>
         </div>
         <div class="champ">
           <label for="confirmation" class="champ-obligatoire">Confirmer</label>
@@ -47,7 +47,7 @@
         {% if compte.matricule %}
         <dt>Matricule</dt><dd class="mono">{{ compte.matricule }}</dd>
         {% endif %}
-        <dt>Derniere connexion</dt><dd>{{ derniere_connexion|heure_fr }}</dd>
+        <dt>Dernière connexion</dt><dd>{{ derniere_connexion|heure_fr }}</dd>
       </dl>
     </div>
   </section>

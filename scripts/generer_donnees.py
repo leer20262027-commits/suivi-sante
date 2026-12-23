@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Genere sql/02_donnees.sql : jeu de donnees de demonstration pour SuiviSante.
+Génère sql/02_donnees.sql : jeu de données de démonstration pour SuiviSante.
 
-Le jeu est deterministe (graine fixee) : relancer le script reproduit
-exactement le meme fichier. Les referentiels geographiques sont les
-regions et departements reels du Senegal, les codes maladies sont de
+Le jeu est déterministe (graine fixée) : relancer le script reproduit
+exactement le même fichier. Les référentiels géographiques sont les
+régions et départements réels du Sénégal, les codes maladies sont de
 vrais codes CIM-10, les noms de personnes sont fictifs.
 
 Usage :  python scripts/generer_donnees.py
@@ -29,7 +29,7 @@ REGIONS = [
     ("01", "Dakar"), ("02", "Diourbel"), ("03", "Fatick"), ("04", "Kaffrine"),
     ("05", "Kaolack"), ("06", "Kedougou"), ("07", "Kolda"), ("08", "Louga"),
     ("09", "Matam"), ("10", "Saint-Louis"), ("11", "Sedhiou"),
-    ("12", "Tambacounda"), ("13", "Thies"), ("14", "Ziguinchor"),
+    ("12", "Tambacounda"), ("13", "Thiès"), ("14", "Ziguinchor"),
 ]
 
 DEPARTEMENTS = [
@@ -41,62 +41,62 @@ DEPARTEMENTS = [
     ("0404", "Malem Hodar", "04"),
     ("0501", "Guinguineo", "05"), ("0502", "Kaolack", "05"), ("0503", "Nioro du Rip", "05"),
     ("0601", "Kedougou", "06"), ("0602", "Salemata", "06"), ("0603", "Saraya", "06"),
-    ("0701", "Kolda", "07"), ("0702", "Medina Yoro Foulah", "07"), ("0703", "Velingara", "07"),
+    ("0701", "Kolda", "07"), ("0702", "Médina Yoro Foulah", "07"), ("0703", "Velingara", "07"),
     ("0801", "Kebemer", "08"), ("0802", "Linguere", "08"), ("0803", "Louga", "08"),
     ("0901", "Kanel", "09"), ("0902", "Matam", "09"), ("0903", "Ranerou", "09"),
     ("1001", "Dagana", "10"), ("1002", "Podor", "10"), ("1003", "Saint-Louis", "10"),
     ("1101", "Bounkiling", "11"), ("1102", "Goudomp", "11"), ("1103", "Sedhiou", "11"),
     ("1201", "Bakel", "12"), ("1202", "Goudiry", "12"), ("1203", "Koumpentoum", "12"),
     ("1204", "Tambacounda", "12"),
-    ("1301", "Mbour", "13"), ("1302", "Thies", "13"), ("1303", "Tivaouane", "13"),
+    ("1301", "Mbour", "13"), ("1302", "Thiès", "13"), ("1303", "Tivaouane", "13"),
     ("1401", "Bignona", "14"), ("1402", "Oussouye", "14"), ("1403", "Ziguinchor", "14"),
 ]
 
 TYPES_STRUCTURE = [
-    ("EP3", "Etablissement public de sante niveau 3", 3),
-    ("EP2", "Etablissement public de sante niveau 2", 3),
-    ("EP1", "Etablissement public de sante niveau 1", 2),
-    ("CDS", "Centre de sante", 2),
-    ("PDS", "Poste de sante", 1),
-    ("CAS", "Case de sante", 1),
+    ("EP3", "Établissement public de santé niveau 3", 3),
+    ("EP2", "Établissement public de santé niveau 2", 3),
+    ("EP1", "Établissement public de santé niveau 1", 2),
+    ("CDS", "Centre de santé", 2),
+    ("PDS", "Poste de santé", 1),
+    ("CAS", "Case de santé", 1),
 ]
 
 # codeStructure, nom, adresse, tel, statut, dateOuverture, lat, lon, dept, type, reference
 STRUCTURES = [
-    ("STR001", "Hopital Principal de Dakar", "Avenue Nelson Mandela, Dakar", "338392050",
+    ("STR001", "Hôpital Principal de Dakar", "Avenue Nelson Mandela, Dakar", "338392050",
      "PUBLIC", "1880-01-01", 14.664400, -17.429100, "0101", "EP3", None),
     ("STR002", "Centre hospitalier national de Pikine", "Route de Thiaroye, Pikine", "338340203",
      "PUBLIC", "1976-05-12", 14.754700, -17.390200, "0104", "EP2", "STR001"),
-    ("STR003", "Centre de sante de Pikine", "Cite Lobatt Fall, Pikine", "338342211",
+    ("STR003", "Centre de santé de Pikine", "Cite Lobatt Fall, Pikine", "338342211",
      "PUBLIC", "1984-09-01", 14.757100, -17.396300, "0104", "CDS", "STR002"),
-    ("STR004", "Poste de sante de Guinaw Rails", "Guinaw Rails Nord, Pikine", "338347788",
+    ("STR004", "Poste de santé de Guinaw Rails", "Guinaw Rails Nord, Pikine", "338347788",
      "PUBLIC", "1998-03-15", 14.763200, -17.381400, "0104", "PDS", "STR003"),
-    ("STR005", "Poste de sante de Keur Massar Nord", "Unite 5, Keur Massar", "338360144",
+    ("STR005", "Poste de santé de Keur Massar Nord", "Unité 5, Keur Massar", "338360144",
      "PUBLIC", "2004-11-02", 14.782500, -17.316700, "0103", "PDS", "STR003"),
-    ("STR006", "Hopital regional de Thies", "Avenue Leopold Sedar Senghor, Thies", "339511203",
+    ("STR006", "Hôpital régional de Thiès", "Avenue Léopold Sedar Senghor, Thiès", "339511203",
      "PUBLIC", "1954-02-01", 14.790300, -16.926100, "1302", "EP2", "STR001"),
-    ("STR007", "Centre de sante de Mbour", "Quartier Tefess, Mbour", "339571012",
+    ("STR007", "Centre de santé de Mbour", "Quartier Tefess, Mbour", "339571012",
      "PUBLIC", "1979-07-19", 14.421300, -16.962200, "1301", "CDS", "STR006"),
-    ("STR008", "Poste de sante de Tivaouane", "Quartier Keur Mame El Hadji", "339551188",
+    ("STR008", "Poste de santé de Tivaouane", "Quartier Keur Mame El Hadji", "339551188",
      "PUBLIC", "1991-01-10", 14.950100, -16.815600, "1303", "PDS", "STR006"),
-    ("STR009", "Hopital regional de Ziguinchor", "Boulevard du 54e RIAOM", "339911533",
+    ("STR009", "Hôpital régional de Ziguinchor", "Boulevard du 54e RIAOM", "339911533",
      "PUBLIC", "1960-04-04", 12.566700, -16.273300, "1403", "EP2", "STR001"),
-    ("STR010", "Centre de sante de Bignona", "Quartier Sindian, Bignona", "339941077",
+    ("STR010", "Centre de santé de Bignona", "Quartier Sindian, Bignona", "339941077",
      "PUBLIC", "1982-10-21", 12.810400, -16.226800, "1401", "CDS", "STR009"),
-    ("STR011", "Hopital regional de Saint-Louis", "Quartier Nord, Saint-Louis", "339611099",
+    ("STR011", "Hôpital régional de Saint-Louis", "Quartier Nord, Saint-Louis", "339611099",
      "PUBLIC", "1822-06-01", 16.030500, -16.489900, "1003", "EP2", "STR001"),
-    ("STR012", "Centre de sante de Kaolack", "Avenue Valdiodio Ndiaye", "339411266",
+    ("STR012", "Centre de santé de Kaolack", "Avenue Valdiodio Ndiaye", "339411266",
      "PUBLIC", "1975-12-08", 14.151400, -16.072600, "0502", "CDS", "STR001"),
-    ("STR013", "Centre de sante de Tambacounda", "Quartier Abattoirs", "339811355",
+    ("STR013", "Centre de santé de Tambacounda", "Quartier Abattoirs", "339811355",
      "PUBLIC", "1981-02-14", 13.771500, -13.667300, "1204", "CDS", "STR001"),
     ("STR014", "Clinique de la Madeleine", "Rue Carnot, Dakar Plateau", "338216688",
      "PRIVE", "1996-08-30", 14.673900, -17.441200, "0101", "EP1", None),
 ]
 
 SERVICES_TYPES = [
-    ("S01", "Medecine generale", 25),
-    ("S02", "Pediatrie", 18),
-    ("S03", "Maternite", 20),
+    ("S01", "Médecine générale", 25),
+    ("S02", "Pédiatrie", 18),
+    ("S03", "Maternité", 20),
     ("S04", "Laboratoire d'analyses", 8),
     ("S05", "Urgences", 15),
     ("S06", "Consultations externes", 30),
@@ -112,85 +112,85 @@ SERVICES_PAR_TYPE = {
 }
 
 SPECIALITES = [
-    ("SP01", "Medecine generale"), ("SP02", "Pediatrie"), ("SP03", "Gynecologie-obstetrique"),
-    ("SP04", "Maladies infectieuses"), ("SP05", "Cardiologie"), ("SP06", "Biologie medicale"),
-    ("SP07", "Sante publique"), ("SP08", "Nutrition"),
+    ("SP01", "Médecine générale"), ("SP02", "Pédiatrie"), ("SP03", "Gynécologie-obstétrique"),
+    ("SP04", "Maladies infectieuses"), ("SP05", "Cardiologie"), ("SP06", "Biologie médicale"),
+    ("SP07", "Santé publique"), ("SP08", "Nutrition"),
 ]
 
 # -------------------------------------------------------- 2. referentiels
 MALADIES = [
-    ("B50.9", "Paludisme a Plasmodium falciparum, sans precision", "Maladies infectieuses et parasitaires", 1),
-    ("B54",   "Paludisme, sans precision", "Maladies infectieuses et parasitaires", 1),
-    ("A09",   "Diarrhee et gastro-enterite d'origine infectieuse presumee", "Maladies infectieuses et parasitaires", 0),
-    ("A01.0", "Fievre typhoide", "Maladies infectieuses et parasitaires", 1),
-    ("A15.0", "Tuberculose pulmonaire confirmee", "Maladies infectieuses et parasitaires", 1),
+    ("B50.9", "Paludisme à Plasmodium falciparum, sans précision", "Maladies infectieuses et parasitaires", 1),
+    ("B54",   "Paludisme, sans précision", "Maladies infectieuses et parasitaires", 1),
+    ("A09",   "Diarrhée et gastro-entérite d'origine infectieuse présumée", "Maladies infectieuses et parasitaires", 0),
+    ("A01.0", "Fièvre typhoïde", "Maladies infectieuses et parasitaires", 1),
+    ("A15.0", "Tuberculose pulmonaire confirmée", "Maladies infectieuses et parasitaires", 1),
     ("B20",   "Maladie due au VIH avec maladies infectieuses", "Maladies infectieuses et parasitaires", 1),
-    ("J06.9", "Infection aigue des voies respiratoires superieures", "Maladies de l'appareil respiratoire", 0),
-    ("J18.9", "Pneumonie, sans precision", "Maladies de l'appareil respiratoire", 0),
-    ("J45.9", "Asthme, sans precision", "Maladies de l'appareil respiratoire", 0),
+    ("J06.9", "Infection aiguë des voies respiratoires supérieures", "Maladies de l'appareil respiratoire", 0),
+    ("J18.9", "Pneumonie, sans précision", "Maladies de l'appareil respiratoire", 0),
+    ("J45.9", "Asthme, sans précision", "Maladies de l'appareil respiratoire", 0),
     ("I10",   "Hypertension essentielle (primitive)", "Maladies de l'appareil circulatoire", 0),
-    ("I50.9", "Insuffisance cardiaque, sans precision", "Maladies de l'appareil circulatoire", 0),
-    ("E11.9", "Diabete sucre de type 2 sans complication", "Maladies endocriniennes et metaboliques", 0),
-    ("E44.0", "Malnutrition proteino-energetique moderee", "Maladies endocriniennes et metaboliques", 0),
-    ("D50.9", "Anemie par carence en fer, sans precision", "Maladies du sang", 0),
-    ("N39.0", "Infection des voies urinaires, siege non precise", "Maladies de l'appareil genito-urinaire", 0),
-    ("K29.7", "Gastrite, sans precision", "Maladies de l'appareil digestif", 0),
-    ("L03.9", "Cellulite, sans precision", "Maladies de la peau", 0),
-    ("M54.5", "Lombalgie basse", "Maladies du systeme osteo-articulaire", 0),
-    ("O23.4", "Infection urinaire au cours de la grossesse", "Grossesse, accouchement et puerperalite", 0),
-    ("Z34.0", "Surveillance d'une premiere grossesse normale", "Facteurs influant sur l'etat de sante", 0),
-    ("Z00.1", "Examen de routine de l'enfant", "Facteurs influant sur l'etat de sante", 0),
-    ("H66.9", "Otite moyenne, sans precision", "Maladies de l'oreille", 0),
-    ("B82.9", "Parasitose intestinale, sans precision", "Maladies infectieuses et parasitaires", 0),
-    ("R50.9", "Fievre, sans precision", "Symptomes et resultats anormaux", 0),
+    ("I50.9", "Insuffisance cardiaque, sans précision", "Maladies de l'appareil circulatoire", 0),
+    ("E11.9", "Diabète sucre de type 2 sans complication", "Maladies endocriniennes et métaboliques", 0),
+    ("E44.0", "Malnutrition proteino-energetique modérée", "Maladies endocriniennes et métaboliques", 0),
+    ("D50.9", "Anémie par carence en fer, sans précision", "Maladies du sang", 0),
+    ("N39.0", "Infection des voies urinaires, siège non précise", "Maladies de l'appareil genito-urinaire", 0),
+    ("K29.7", "Gastrite, sans précision", "Maladies de l'appareil digestif", 0),
+    ("L03.9", "Cellulite, sans précision", "Maladies de la peau", 0),
+    ("M54.5", "Lombalgie basse", "Maladies du système osteo-articulaire", 0),
+    ("O23.4", "Infection urinaire au cours de la grossesse", "Grossesse, accouchement et puerpéralité", 0),
+    ("Z34.0", "Surveillance d'une première grossesse normale", "Facteurs influant sur l'état de santé", 0),
+    ("Z00.1", "Examen de routine de l'enfant", "Facteurs influant sur l'état de santé", 0),
+    ("H66.9", "Otite moyenne, sans précision", "Maladies de l'oreille", 0),
+    ("B82.9", "Parasitose intestinale, sans précision", "Maladies infectieuses et parasitaires", 0),
+    ("R50.9", "Fièvre, sans précision", "Symptômes et résultats anormaux", 0),
 ]
 
 MEDICAMENTS = [
-    ("MED0001", "Artemether + lumefantrine", "Coartem", "COMPRIME", "20 mg / 120 mg", "Antipaludeen", 1),
-    ("MED0002", "Artesunate", "Artesun", "INJECTABLE", "60 mg", "Antipaludeen", 1),
-    ("MED0003", "Paracetamol", "Doliprane", "COMPRIME", "500 mg", "Antalgique - antipyretique", 1),
-    ("MED0004", "Paracetamol", "Efferalgan pediatrique", "SIROP", "120 mg / 5 ml", "Antalgique - antipyretique", 1),
+    ("MED0001", "Artemether + lumefantrine", "Coartem", "COMPRIME", "20 mg / 120 mg", "Antipaludéen", 1),
+    ("MED0002", "Artesunate", "Artesun", "INJECTABLE", "60 mg", "Antipaludéen", 1),
+    ("MED0003", "Paracétamol", "Doliprane", "COMPRIME", "500 mg", "Antalgique - antipyrétique", 1),
+    ("MED0004", "Paracétamol", "Efferalgan pédiatrique", "SIROP", "120 mg / 5 ml", "Antalgique - antipyrétique", 1),
     ("MED0005", "Amoxicilline", "Clamoxyl", "GELULE", "500 mg", "Antibiotique", 1),
     ("MED0006", "Amoxicilline + acide clavulanique", "Augmentin", "COMPRIME", "1 g", "Antibiotique", 1),
     ("MED0007", "Ciprofloxacine", "Ciflox", "COMPRIME", "500 mg", "Antibiotique", 1),
-    ("MED0008", "Metronidazole", "Flagyl", "COMPRIME", "500 mg", "Antiparasitaire", 1),
+    ("MED0008", "Métronidazole", "Flagyl", "COMPRIME", "500 mg", "Antiparasitaire", 1),
     ("MED0009", "Ceftriaxone", "Rocephine", "INJECTABLE", "1 g", "Antibiotique", 1),
-    ("MED0010", "Sels de rehydratation orale", "SRO", "SACHET", "20.5 g", "Rehydratation", 1),
-    ("MED0011", "Sulfate de zinc", "Zincfant", "COMPRIME", "20 mg", "Rehydratation", 1),
+    ("MED0010", "Sels de réhydratation orale", "SRO", "SACHET", "20.5 g", "Réhydratation", 1),
+    ("MED0011", "Sulfate de zinc", "Zincfant", "COMPRIME", "20 mg", "Réhydratation", 1),
     ("MED0012", "Fer + acide folique", "Fefol", "COMPRIME", "200 mg / 0,4 mg", "Antianemique", 1),
     ("MED0013", "Albendazole", "Zentel", "COMPRIME", "400 mg", "Antiparasitaire", 1),
     ("MED0014", "Amlodipine", "Amlor", "COMPRIME", "5 mg", "Antihypertenseur", 1),
     ("MED0015", "Enalapril", "Renitec", "COMPRIME", "10 mg", "Antihypertenseur", 1),
-    ("MED0016", "Metformine", "Glucophage", "COMPRIME", "850 mg", "Antidiabetique", 1),
+    ("MED0016", "Metformine", "Glucophage", "COMPRIME", "850 mg", "Antidiabétique", 1),
     ("MED0017", "Salbutamol", "Ventoline", "GOUTTE", "100 µg / dose", "Bronchodilatateur", 1),
     ("MED0018", "Omeprazole", "Mopral", "GELULE", "20 mg", "Antiulcereux", 1),
-    ("MED0019", "Ibuprofene", "Advil", "COMPRIME", "400 mg", "Anti-inflammatoire", 0),
+    ("MED0019", "Ibuprofène", "Advil", "COMPRIME", "400 mg", "Anti-inflammatoire", 0),
     ("MED0020", "Diclofenac", "Voltarene", "POMMADE", "1 %", "Anti-inflammatoire", 0),
-    ("MED0021", "Vitamine A", "Retinol", "GELULE", "200 000 UI", "Vitamine", 1),
+    ("MED0021", "Vitamine A", "Rétinol", "GELULE", "200 000 UI", "Vitamine", 1),
     ("MED0022", "Cotrimoxazole", "Bactrim", "COMPRIME", "800 mg / 160 mg", "Antibiotique", 1),
 ]
 
 TYPES_EXAMEN = [
     ("EXA001", "Test de diagnostic rapide du paludisme", "BIOLOGIE", None, 1000),
-    ("EXA002", "Goutte epaisse", "BIOLOGIE", "parasites/µl", 2000),
-    ("EXA003", "Numeration formule sanguine", "BIOLOGIE", "g/dl", 5000),
-    ("EXA004", "Glycemie a jeun", "BIOLOGIE", "g/l", 2500),
+    ("EXA002", "Goutte épaisse", "BIOLOGIE", "parasites/µl", 2000),
+    ("EXA003", "Numération formule sanguine", "BIOLOGIE", "g/dl", 5000),
+    ("EXA004", "Glycémie à jeun", "BIOLOGIE", "g/l", 2500),
     ("EXA005", "Creatininemie", "BIOLOGIE", "mg/l", 3500),
-    ("EXA006", "Examen cytobacteriologique des urines", "BIOLOGIE", "UFC/ml", 6000),
-    ("EXA007", "Serologie VIH", "BIOLOGIE", None, 3000),
+    ("EXA006", "Examen cytobactériologique des urines", "BIOLOGIE", "UFC/ml", 6000),
+    ("EXA007", "Sérologie VIH", "BIOLOGIE", None, 3000),
     ("EXA008", "Test de grossesse", "BIOLOGIE", None, 1500),
     ("EXA009", "Radiographie du thorax", "IMAGERIE", None, 10000),
-    ("EXA010", "Echographie obstetricale", "IMAGERIE", "semaines", 15000),
-    ("EXA011", "Electrocardiogramme", "FONCTIONNEL", "bpm", 8000),
+    ("EXA010", "Échographie obstétricale", "IMAGERIE", "semaines", 15000),
+    ("EXA011", "Électrocardiogramme", "FONCTIONNEL", "bpm", 8000),
     ("EXA012", "Recherche de bacilles acido-alcoolo-resistants", "BIOLOGIE", None, 4000),
 ]
 
 PROFILS = [
-    ("ADMI", "Administrateur", "Gere les referentiels, les structures, les praticiens et les comptes utilisateurs."),
-    ("ACCU", "Agent d'accueil", "Enregistre les patients et consulte leur fiche administrative, sans acces medical."),
-    ("PRAT", "Praticien", "Realise les consultations, pose les diagnostics, prescrit et demande les examens."),
-    ("LABO", "Technicien de laboratoire", "Saisit les resultats des examens demandes dans sa structure."),
-    ("RESP", "Responsable sanitaire", "Consulte les statistiques agregees, sans acces nominatif aux dossiers."),
+    ("ADMI", "Administrateur", "Gère les référentiels, les structures, les praticiens et les comptes utilisateurs."),
+    ("ACCU", "Agent d'accueil", "Enregistre les patients et consulte leur fiche administrative, sans accès médical."),
+    ("PRAT", "Praticien", "Réalisé les consultations, pose les diagnostics, prescrit et demande les examens."),
+    ("LABO", "Technicien de laboratoire", "Saisit les résultats des examens demandes dans sa structure."),
+    ("RESP", "Responsable sanitaire", "Consulte les statistiques agrégées, sans accès nominatif aux dossiers."),
 ]
 
 # ------------------------------------------------------------- 3. noms
@@ -211,28 +211,28 @@ PRENOMS_F = ["Aminata", "Fatou", "Awa", "Mariama", "Khady", "Astou", "Ndeye",
              "Fatoumata", "Penda", "Nafissatou", "Yacine", "Marieme", "Soda"]
 
 MOTIFS = [
-    "Fievre depuis trois jours", "Cephalees et courbatures", "Toux persistante",
-    "Diarrhee aqueuse", "Douleurs abdominales", "Vomissements repetes",
-    "Controle de tension arterielle", "Suivi de grossesse",
-    "Vaccination et pesee de l'enfant", "Fatigue generale", "Douleurs lombaires",
-    "Brulures mictionnelles", "Difficulte respiratoire", "Plaie infectee au pied",
-    "Douleur a l'oreille", "Perte d'appetit chez l'enfant",
-    "Controle de glycemie", "Vertiges et palpitations",
-    "Demangeaisons cutanees", "Suivi de traitement antipaludeen",
+    "Fièvre depuis trois jours", "Cephalees et courbatures", "Toux persistante",
+    "Diarrhée aqueuse", "Douleurs abdominales", "Vomissements répétés",
+    "Contrôle de tension artérielle", "Suivi de grossesse",
+    "Vaccination et pesée de l'enfant", "Fatigue générale", "Douleurs lombaires",
+    "Brûlures mictionnelles", "Difficulté respiratoire", "Plaie infectée au pied",
+    "Douleur à l'oreille", "Perte d'appétit chez l'enfant",
+    "Contrôle de glycémie", "Vertiges et palpitations",
+    "Démangeaisons cutanées", "Suivi de traitement antipaludéen",
 ]
 
 POSOLOGIES = [
     "1 comprime matin et soir", "1 comprime 3 fois par jour",
-    "2 comprimes par jour apres le repas", "1 sachet apres chaque selle liquide",
-    "1 cuillere a cafe 3 fois par jour", "1 injection par jour",
-    "1 comprime le matin a jeun", "2 bouffees matin et soir",
+    "2 comprimes par jour après le repas", "1 sachet après chaque selle liquide",
+    "1 cuillère à café 3 fois par jour", "1 injection par jour",
+    "1 comprime le matin a jeun", "2 bouffées matin et soir",
     "1 comprime unique", "1 comprime au coucher",
 ]
 
 
 # ------------------------------------------------------------ utilitaires
 def q(valeur):
-    """Litteral SQL : NULL, nombre ou chaine echappee."""
+    """Littéral SQL : NULL, nombre ou chaîne échappée."""
     if valeur is None:
         return "NULL"
     if isinstance(valeur, bool):
@@ -243,7 +243,7 @@ def q(valeur):
 
 
 def insert(table, colonnes, lignes, par_paquet=60):
-    """Genere des INSERT multi-lignes, decoupes en paquets lisibles."""
+    """Génère des INSERT multi-lignes, découpes en paquets lisibles."""
     if not lignes:
         return ""
     morceaux = []
@@ -394,7 +394,7 @@ for i in range(1, NB_PATIENTS + 1):
     patients.append((
         f"PAT{i:07d}", nom, prenom, sexe, naissance.isoformat(),
         f"7{ALEA.choice('0678')}{ALEA.randrange(1000000, 9999999)}",
-        f"Quartier {ALEA.choice(['Diamaguene','Medina','Santhiaba','Escale','Liberte','Darou','Nema','Castor'])}, {nom_dept}",
+        f"Quartier {ALEA.choice(['Diamaguene','Médina','Santhiaba','Escale','Liberté','Darou','Nema','Castor'])}, {nom_dept}",
         enregistrement.isoformat(), dept))
 
 # --- consultations et actes
@@ -488,10 +488,10 @@ for patient in patients:
         consultations.append((
             id_consult, horodatage.strftime("%Y-%m-%d %H:%M:%S"), type_consult,
             ALEA.choice(MOTIFS), temperature, poids, taille, syst, diast,
-            ALEA.choice([None, "Patient conscient, bon etat general.",
-                         "Examen clinique sans particularite notable.",
+            ALEA.choice([None, "Patient conscient, bon état général.",
+                         "Examen clinique sans particularité notable.",
                          "Revoir dans deux semaines si les signes persistent.",
-                         "Conseils d'hygiene et de nutrition donnes."]),
+                         "Conseils d'hygiène et de nutrition donnes."]),
             cout, id_patient, matricule, cs, srv))
 
         # --- diagnostics
@@ -603,26 +603,53 @@ def praticien_de(cs, srv, categorie=None):
 COMPTES = [
     ("admin", "Admin@2026", "Administrateur de la base", "ADMI", None, None, None),
     ("resp.national", "Resp@2026", "Responsable national du suivi sanitaire", "RESP", None, None, None),
-    ("resp.thies", "Resp@2026", "Responsable regional de Thies", "RESP", None, None, None),
+    ("resp.thies", "Resp@2026", "Responsable régional de Thiès", "RESP", None, None, None),
     ("accueil.pikine", "Accueil@2026", "Agent d'accueil - Pikine", "ACCU", "STR003", "S01", None),
-    ("accueil.thies", "Accueil@2026", "Agent d'accueil - Thies", "ACCU", "STR006", "S01", None),
+    ("accueil.thies", "Accueil@2026", "Agent d'accueil - Thiès", "ACCU", "STR006", "S01", None),
     ("accueil.ziguinchor", "Accueil@2026", "Agent d'accueil - Ziguinchor", "ACCU", "STR009", "S01", None),
-    ("accueil.dakar", "Accueil@2026", "Agent d'accueil - Hopital Principal", "ACCU", "STR001", "S06", None),
-    ("dr.pikine", "Praticien@2026", "Medecin - Centre de sante de Pikine", "PRAT", "STR003", "S01", "MEDECIN"),
-    ("dr.thies", "Praticien@2026", "Medecin - Hopital regional de Thies", "PRAT", "STR006", "S01", "MEDECIN"),
-    ("dr.ziguinchor", "Praticien@2026", "Medecin - Hopital de Ziguinchor", "PRAT", "STR009", "S01", "MEDECIN"),
-    ("dr.dakar", "Praticien@2026", "Medecin - Hopital Principal de Dakar", "PRAT", "STR001", "S01", "MEDECIN"),
+    ("accueil.dakar", "Accueil@2026", "Agent d'accueil - Hôpital Principal", "ACCU", "STR001", "S06", None),
+    ("dr.pikine", "Praticien@2026", "Médecin - Centre de santé de Pikine", "PRAT", "STR003", "S01", "MEDECIN"),
+    ("dr.thies", "Praticien@2026", "Médecin - Hôpital régional de Thiès", "PRAT", "STR006", "S01", "MEDECIN"),
+    ("dr.ziguinchor", "Praticien@2026", "Médecin - Hôpital de Ziguinchor", "PRAT", "STR009", "S01", "MEDECIN"),
+    ("dr.dakar", "Praticien@2026", "Médecin - Hôpital Principal de Dakar", "PRAT", "STR001", "S01", "MEDECIN"),
     ("labo.pikine", "Labo@2026", "Technicien de laboratoire - Pikine", "LABO", "STR003", "S04", "TECHNICIEN_LABO"),
-    ("labo.thies", "Labo@2026", "Technicien de laboratoire - Thies", "LABO", "STR006", "S04", "TECHNICIEN_LABO"),
+    ("labo.thies", "Labo@2026", "Technicien de laboratoire - Thiès", "LABO", "STR006", "S04", "TECHNICIEN_LABO"),
 ]
+
+def service_et_praticien(cs, prefere, categorie):
+    """Rattache un compte a un service ou quelqu'un exerce réellement.
+
+    Le service souhaite n'accueille pas toujours un praticien de la
+    catégorie voulue : on élargit alors à tout praticien de ce service,
+    puis aux autres services de la même structure. Sans cette recherche,
+    le compte repartait avec un matricule vide, ce que la règle RG22
+    refuse à l'insertion.
+    """
+    services = services_par_structure[cs]
+    ordre = ([prefere] + [s for s in services if s != prefere]
+             if prefere in services else list(services))
+    for essai in ordre:
+        for cat in ((categorie, None) if categorie else (None,)):
+            trouve = praticien_de(cs, essai, cat)
+            if trouve:
+                return essai, trouve
+    return ordre[0], None
+
 
 utilisateurs = []
 for login, mdp, nom_complet, profil, cs, srv, categorie in COMPTES:
     matricule = None
     if cs:
-        srv = service_de(cs, srv)
         if categorie:
-            matricule = praticien_de(cs, srv, categorie) or praticien_de(cs, srv)
+            srv, matricule = service_et_praticien(cs, srv, categorie)
+        else:
+            srv = service_de(cs, srv)
+    if profil in ("PRAT", "LABO") and matricule is None:
+        raise SystemExit(
+            f"Compte {login} sans matricule : aucun praticien n'exerce dans "
+            f"la structure {cs}. La règle RG22 refuserait cette ligne.")
+    if profil in ("PRAT", "LABO", "ACCU") and not cs:
+        raise SystemExit(f"Compte {login} sans service de rattachement.")
     utilisateurs.append((login, hacher(mdp), nom_complet, profil, cs, srv,
                          matricule, 1, "2026-01-05 08:00:00"))
 
@@ -630,24 +657,24 @@ for login, mdp, nom_complet, profil, cs, srv, categorie in COMPTES:
 #  Ecriture du fichier
 # =====================================================================
 blocs = [f"""-- =====================================================================
---  SuiviSante - Script 02 : jeu de donnees de demonstration
---  Genere par scripts/generer_donnees.py (graine 20262027)
---  A executer APRES 01_schema.sql, dans la meme base.
+--  SuiviSante - Script 02 : jeu de données de démonstration
+--  Génère par scripts/generer_donnees.py (graine 20262027)
+--  A exécuter APRES 01_schema.sql, dans la même base.
 --
---  Volumetrie : {len(REGIONS)} regions, {len(DEPARTEMENTS)} departements,
+--  Volumétrie : {len(REGIONS)} régions, {len(DEPARTEMENTS)} départements,
 --  {len(STRUCTURES)} structures, {len(services)} services, {len(praticiens)} praticiens,
 --  {len(patients)} patients, {len(consultations)} consultations,
 --  {len(diagnostics)} diagnostics, {len(prescriptions)} prescriptions,
 --  {len(examens)} examens, {len(utilisateurs)} comptes utilisateurs.
 --
---  Les donnees nominatives sont FICTIVES. Les referentiels geographiques
---  (regions, departements) et les codes CIM-10 sont reels.
+--  Les données nominatives sont FICTIVES. Les référentiels géographiques
+--  (régions, départements) et les codes CIM-10 sont réels.
 -- =====================================================================
 
 SET NAMES utf8mb4;
 """]
 
-blocs.append("\n-- 1. Referentiel geographique\n")
+blocs.append("\n-- 1. Référentiel géographique\n")
 blocs.append(insert("REGION", ["codeRegion", "nomRegion"], REGIONS))
 blocs.append(insert("DEPARTEMENT", ["codeDepartement", "nomDepartement", "codeRegion"],
                     DEPARTEMENTS))
@@ -663,7 +690,7 @@ blocs.append(insert("SERVICE",
                     ["codeStructure", "codeService", "libelleService", "capaciteAccueil"],
                     services))
 
-blocs.append("\n-- 3. Referentiels medicaux\n")
+blocs.append("\n-- 3. Référentiels médicaux\n")
 blocs.append(insert("SPECIALITE", ["codeSpecialite", "libelleSpecialite"], SPECIALITES))
 blocs.append(insert("MALADIE",
                     ["codeCIM", "libelleMaladie", "chapitreCIM", "declarObligatoire"],
@@ -710,7 +737,7 @@ blocs.append(insert("EXAMEN",
                     examens, par_paquet=80))
 
 blocs.append("\n-- 7. Profils et comptes utilisateurs\n")
-blocs.append("-- Mots de passe de demonstration (a changer apres la soutenance) :\n")
+blocs.append("-- Mots de passe de démonstration (à changer après la soutenance) :\n")
 for login, mdp, _, profil, *_ in COMPTES:
     blocs.append(f"--   {login:<20} {mdp:<16} profil {profil}\n")
 blocs.append(insert("PROFIL", ["codeProfil", "libelleProfil", "descriptionP"], PROFILS))
@@ -721,7 +748,7 @@ blocs.append(insert("UTILISATEUR",
 
 blocs.append("""
 -- =====================================================================
---  Fin du script 02. Controles attendus :
+--  Fin du script 02. Contrôles attendus :
 --    SELECT COUNT(*) FROM CONSULTATION;   -- %d
 --    SELECT COUNT(*) FROM PATIENT;        -- %d
 --    SELECT COUNT(*) FROM UTILISATEUR;    -- %d
@@ -731,10 +758,10 @@ blocs.append("""
 SORTIE.parent.mkdir(parents=True, exist_ok=True)
 SORTIE.write_text("".join(blocs), encoding="utf-8")
 
-print(f"Ecrit : {SORTIE}  ({SORTIE.stat().st_size / 1024:.0f} Ko)")
-print(f"  regions {len(REGIONS)} | departements {len(DEPARTEMENTS)} | "
+print(f"Écrit : {SORTIE}  ({SORTIE.stat().st_size / 1024:.0f} Ko)")
+print(f"  régions {len(REGIONS)} | départements {len(DEPARTEMENTS)} | "
       f"structures {len(STRUCTURES)} | services {len(services)}")
-print(f"  praticiens {len(praticiens)} | specialites detenues {len(detenir)} | "
+print(f"  praticiens {len(praticiens)} | spécialités détenues {len(detenir)} | "
       f"affectations {len(affectations)}")
 print(f"  patients {len(patients)} | consultations {len(consultations)} | "
       f"diagnostics {len(diagnostics)}")

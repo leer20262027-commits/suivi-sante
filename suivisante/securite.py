@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-Authentification, jeton anti-CSRF et controle d'acces par profil.
+Authentification, jeton anti-CSRF et contrôle d'accès par profil.
 
-Le controle d'acces repose sur deux idees :
-  1. un decorateur @profils(...) place devant chaque route : une route
-     non decoree n'existe pas, il n'y a donc pas d'oubli silencieux ;
-  2. un perimetre de donnees. Un agent d'accueil, un praticien et un
-     laborantin ne voient que LEUR structure. Le perimetre n'est pas
-     seulement masque a l'ecran : il est injecte dans la clause WHERE
-     de chaque requete.
+Le contrôle d'accès repose sur deux idées :
+  1. un décorateur @profils(...) place devant chaque route : une route
+     non décorée n'existe pas, il n'y à donc pas d'oubli silencieux ;
+  2. un périmètre de données. Un agent d'accueil, un praticien et un
+     laborantin ne voient que LEUR structure. Le périmètre n'est pas
+     seulement masque à l'écran : il est injecte dans la clause WHERE
+     de chaque requête.
 """
 import functools
 import hmac
@@ -50,7 +50,7 @@ def verifier_identifiants(login: str, mot_de_passe: str):
     """
     Renvoie le compte si le couple est valide, sinon None.
 
-    Le mot de passe n'est jamais compare en clair : la base ne contient
+    Le mot de passe n'est jamais comparé en clair : la base ne contient
     qu'une empreinte PBKDF2-SHA256.
     """
     compte = bd.une_ligne(
@@ -124,7 +124,7 @@ def profils(*codes_autorises):
     """
     Restreint une route a une liste de profils.
 
-        @profils(securite.PRATICIEN, securite.ADMIN)
+        @profils(sécurité.PRATICIEN, sécurité.ADMIN)
         def consulter(): ...
     """
     def decorateur(fonction):
@@ -143,14 +143,14 @@ def profils(*codes_autorises):
 
 
 def connecte(fonction):
-    """Route accessible a tout compte connecte, quel que soit son profil."""
+    """Route accessible à tout compte connecte, quel que soit son profil."""
     return profils()(fonction)
 
 
 # ------------------------------------------------------------- perimetre
 def structure_du_compte():
     """
-    Structure a laquelle le compte est rattache, ou None pour les profils
+    Structure à laquelle le compte est rattaché, ou None pour les profils
     nationaux (administrateur, responsable).
     """
     compte = utilisateur_courant() or {}
@@ -161,8 +161,8 @@ def structure_du_compte():
 
 def filtre_structure(alias: str = "c"):
     """
-    Rend (fragment_sql, parametres) a ajouter a une clause WHERE pour
-    limiter le resultat au perimetre du compte.
+    Rend (fragment_sql, paramètrès) à ajouter à une clause WHERE pour
+    limiter le résultat au périmètre du compte.
     """
     code = structure_du_compte()
     if code is None:
@@ -178,7 +178,7 @@ def jeton_csrf() -> str:
 
 
 def verifier_csrf():
-    """Appele avant chaque POST. Un jeton absent ou faux = 400."""
+    """Appelé avant chaque POST. Un jeton absent ou faux = 400."""
     if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
         return
     if request.endpoint in current_app.config.get("ENDPOINTS_SANS_CSRF", ()):
@@ -186,4 +186,4 @@ def verifier_csrf():
     envoye = request.form.get("jeton_csrf", "")
     attendu = session.get("jeton_csrf", "")
     if not attendu or not hmac.compare_digest(envoye, attendu):
-        abort(400, "Jeton de securite invalide : rechargez la page (F5).")
+        abort(400, "Jeton de sécurité invalide : rechargez la page (F5).")

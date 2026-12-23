@@ -19,7 +19,7 @@
     <header class="carte-entete" style="align-items:flex-start">
       <div>
         <p class="surtitre">{{ c.nomStructure }}</p>
-        <h2 style="font-size:var(--t-xl);margin-top:.25rem">Ordonnance medicale</h2>
+        <h2 style="font-size:var(--t-xl);margin-top:.25rem">Ordonnance médicale</h2>
         <p class="petit faible">
           {{ c.libelleService }} - {{ c.nomDepartement }}, {{ c.nomRegion }}
         </p>
@@ -43,7 +43,7 @@
         <dl class="description">
           <dt>Praticien</dt>
           <dd>{{ c.prenomPraticien }} {{ c.nomPraticien }}</dd>
-          <dt>Qualite</dt><dd>{{ c.categoriePrat|lisible }}</dd>
+          <dt>Qualité</dt><dd>{{ c.categoriePrat|lisible }}</dd>
           <dt>Matricule</dt><dd class="mono">{{ c.matricule }}</dd>
           <dt>Date de l'acte</dt><dd>{{ c.dateHeureConsult|heure_fr }}</dd>
         </dl>
@@ -74,8 +74,8 @@
         <div class="table-enveloppe" style="margin-top:.5rem">
           <table class="table">
             <thead>
-              <tr><th>Medicament</th><th>Posologie</th>
-                  <th class="nombre">Duree</th><th class="nombre">Quantite</th></tr>
+              <tr><th>Médicament</th><th>Posologie</th>
+                  <th class="nombre">Durée</th><th class="nombre">Quantité</th></tr>
             </thead>
             <tbody>
               {% for p in prescriptions %}
@@ -96,7 +96,7 @@
         </div>
         {% else %}
         <p class="doux petit" style="margin-top:.5rem">
-          Aucun medicament prescrit lors de cette consultation.
+          Aucun médicament prescrit lors de cette consultation.
         </p>
         {% endif %}
       </div>
@@ -113,9 +113,9 @@
     </div>
 
     <footer class="carte-pied">
-      Document genere par {{ nom_application }} le
-      {{ c.dateHeureConsult|date_fr }}. Toute prescription releve de la
-      responsabilite du praticien signataire.
+      Document génère par {{ nom_application }} le
+      {{ c.dateHeureConsult|date_fr }}. Toute prescription relève de la
+      responsabilité du praticien signataire.
     </footer>
   </article>
 </div>

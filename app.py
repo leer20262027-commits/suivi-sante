@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Point d'entree de l'application SuiviSante.
+Point d'entrée de l'application SuiviSante.
 
-En local   :  python app.py          (serveur de developpement Flask)
-En ligne   :  gunicorn app:app       (commande de demarrage sur Render)
+En local   :  python app.py          (serveur de développement Flask)
+En ligne   :  gunicorn app:app       (commande de démarrage sur Render)
 """
 import os
 

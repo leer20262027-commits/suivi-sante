@@ -55,7 +55,7 @@
           <legend>Constantes vitales</legend>
           <div class="formulaire-grille">
             <div class="champ">
-              <label for="temperature">Temperature (degres C)</label>
+              <label for="temperature">Température (degrés C)</label>
               <input type="number" id="temperature" name="temperature"
                      step="0.1" min="30" max="45" inputmode="decimal"
                      value="{{ donnees.temperature|default('') }}">
@@ -89,7 +89,7 @@
                      value="{{ donnees.tensionDiast|default('') }}">
             </div>
             <div class="champ">
-              <label for="cout">Cout de l'acte (FCFA)</label>
+              <label for="cout">Coût de l'acte (FCFA)</label>
               <input type="number" id="cout" name="cout" min="0" step="100"
                      inputmode="numeric" value="{{ donnees.cout|default(0) }}">
             </div>
@@ -114,8 +114,8 @@
           </a>
         </div>
         <p class="champ-aide">
-          Les diagnostics, prescriptions et examens s'ajoutent a l'etape
-          suivante, une fois la consultation creee.
+          Les diagnostics, prescriptions et examens s'ajoutent à l'étape
+          suivante, une fois la consultation créée.
         </p>
       </form>
     </div>

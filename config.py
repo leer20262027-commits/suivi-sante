@@ -2,9 +2,9 @@
 """
 Configuration de l'application, lue dans les variables d'environnement.
 
-Aucun identifiant de connexion n'est ecrit dans le code : en local ils
+Aucun identifiant de connexion n'est écrit dans le code : en local ils
 viennent du fichier .env (ignore par Git), en ligne des variables
-d'environnement de Render. C'est exactement ce que demande l'enonce.
+d'environnement de Render. C'est exactement ce que demande l'énoncé.
 """
 import os
 from pathlib import Path
@@ -14,9 +14,9 @@ RACINE = Path(__file__).resolve().parent
 
 def _charger_env():
     """
-    Lit .env sans dependance supplementaire. Une variable deja presente
-    dans l'environnement n'est jamais ecrasee : en production, c'est
-    Render qui decide.
+    Lit .env sans dépendance supplémentaire. Une variable déjà présente
+    dans l'environnement n'est jamais écrasée : en production, c'est
+    Render qui décide.
     """
     fichier = RACINE / ".env"
     if not fichier.exists():
@@ -56,15 +56,16 @@ class Configuration:
 
     # --- application
     DEBUG = _booleen("FLASK_DEBUG")
+    VERSION = "1.6"
     NOM_APPLICATION = "SuiviSante"
     SOUS_TITRE = "Suivi des consultations et des patients"
-    ETABLISSEMENT = "ENSAE Senegal - ISE 2e annee - Bases de donnees 01"
+    ETABLISSEMENT = "ENSAE Sénégal - ISE 2e année - Bases de données 01"
     ENDPOINTS_SANS_CSRF = ()
     MAX_CONTENT_LENGTH = 1 * 1024 * 1024  # 1 Mo : aucun telechargement de fichier
 
     @staticmethod
     def configuration_incomplete():
-        """Renvoie la liste des variables manquantes, pour la page /sante."""
+        """Renvoie la liste des variables manquantes, pour la page /santé."""
         if os.environ.get("DB_ENGINE", "mysql").lower() == "sqlite":
             return []
         return [nom for nom in ("DB_NAME", "DB_USER", "DB_PASSWORD")

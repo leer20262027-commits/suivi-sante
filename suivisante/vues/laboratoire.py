@@ -2,9 +2,9 @@
 """
 Profil "technicien de laboratoire".
 
-Perimetre : les examens demandes dans SA structure, et eux seuls. Le
+Périmètre : les examens demandes dans SA structure, et eux seuls. Le
 filtre n'est pas seulement visuel, il est dans la clause WHERE des
-requetes (requetes.file_attente_laboratoire).
+requêtes (requêtes.file_attente_laboratoire).
 """
 from flask import (Blueprint, abort, flash, redirect, render_template, request,
                    url_for)
@@ -34,7 +34,7 @@ def file_attente():
         "laboratoire/file_attente.html",
         examens=requetes.file_attente_laboratoire(code_structure),
         structure=requetes.structure(code_structure),
-        titre="Examens a realiser")
+        titre="Examens à réaliser")
 
 
 @bp.route("/historique")
@@ -45,7 +45,7 @@ def historique():
         "laboratoire/historique.html",
         examens=requetes.examens_realises(code_structure, limite=60),
         structure=requetes.structure(code_structure),
-        titre="Resultats saisis")
+        titre="Résultats saisis")
 
 
 @bp.route("/saisir/<id_consultation>/<code_examen>", methods=["GET", "POST"])
@@ -67,7 +67,7 @@ def saisir(id_consultation, code_examen):
         erreurs = regles.valider_resultat_examen(
             valeur or None, interpretation, examen["uniteMesure"])
         if examen["statutExamen"] != "EN_ATTENTE":
-            erreurs.append("Ce resultat a deja ete saisi.")
+            erreurs.append("Ce résultat a déjà été saisi.")
         if not erreurs:
             try:
                 with bd.transaction():
@@ -79,16 +79,16 @@ def saisir(id_consultation, code_examen):
                 texte = str(erreur)
                 if "RG15" in texte:
                     erreurs.append(
-                        "Seul un technicien de laboratoire affecte a cette "
-                        "structure peut enregistrer ce resultat.")
+                        "Seul un technicien de laboratoire affecte à cette "
+                        "structure peut enregistrer ce résultat.")
                 else:
-                    erreurs.append("Le resultat n'a pas pu etre enregistre. Reessayez.")
+                    erreurs.append("Le résultat n'à pas pu être enregistré. Réessayez.")
             else:
-                flash("Resultat enregistre. Le praticien le voit "
-                      "immediatement dans la consultation.", "succes")
+                flash("Résultat enregistre. Le praticien le voit "
+                      "immédiatement dans la consultation.", "succes")
                 return redirect(url_for("laboratoire.file_attente"))
 
     return render_template("laboratoire/saisie.html", examen=examen,
                            erreurs=erreurs,
                            interpretations=regles.INTERPRETATIONS,
-                           titre="Saisir un resultat")
+                           titre="Saisir un résultat")

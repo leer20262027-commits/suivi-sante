@@ -34,10 +34,10 @@
         <dt>Sexe</dt>
         <dd>{{ 'Masculin' if patient.sexePatient == 'M' else 'Feminin' }}</dd>
         <dt>Date de naissance</dt><dd>{{ patient.dateNaissPatient|date_fr }}</dd>
-        <dt>Telephone</dt><dd class="mono">{{ patient.telPatient or 'non renseigne' }}</dd>
+        <dt>Téléphone</dt><dd class="mono">{{ patient.telPatient or 'non renseigne' }}</dd>
         <dt>Adresse</dt><dd>{{ patient.adressePatient or 'non renseignee' }}</dd>
-        <dt>Departement</dt><dd>{{ patient.nomDepartement }}</dd>
-        <dt>Region</dt><dd>{{ patient.nomRegion }}</dd>
+        <dt>Département</dt><dd>{{ patient.nomDepartement }}</dd>
+        <dt>Région</dt><dd>{{ patient.nomRegion }}</dd>
         <dt>Enregistre le</dt><dd>{{ patient.dateEnregistrement|date_fr }}</dd>
       </dl>
     </div>
@@ -47,7 +47,7 @@
     {{ m.tuile(nb_consultations, "Consultations", "dossier medical") }}
 
     <section class="carte">
-      <div class="carte-entete"><h2>Dossier medical</h2></div>
+      <div class="carte-entete"><h2>Dossier médical</h2></div>
       <div class="carte-corps">
         <p class="petit doux">Les consultations, diagnostics et prescriptions de ce
         patient sont consultables par son praticien, depuis son espace.</p>
@@ -60,13 +60,13 @@
         {% if nb_consultations %}
         <p class="petit doux">
           Ce patient a {{ nb_consultations }} consultation{{ 's' if nb_consultations > 1 }}
-          enregistree{{ 's' if nb_consultations > 1 }}. La base refusera la
-          suppression : la cle etrangere de CONSULTATION est declaree
+          enregistrée{{ 's' if nb_consultations > 1 }}. La base refusera la
+          suppression : la clé etrangere de CONSULTATION est déclarée
           <span class="jeton">ON DELETE RESTRICT</span>.
         </p>
         {% else %}
         <p class="petit doux">
-          Ce patient n'a aucune consultation : la suppression est possible.
+          Ce patient n'à aucune consultation : la suppression est possible.
         </p>
         {% endif %}
         <form method="post" data-confirmer="Supprimer definitivement ?"

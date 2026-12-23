@@ -28,14 +28,14 @@
   </div>
   <div class="carte-corps serre">
     <p class="petit doux">
-      Maladies a declaration obligatoire diagnostiquees au cours des trente
+      Maladies à déclaration obligatoire diagnostiquées au cours des trente
       derniers jours.
     </p>
   </div>
   <div class="table-enveloppe">
     <table class="table adaptative">
       <thead>
-        <tr><th>Code</th><th>Maladie</th><th>Region</th><th>Structure</th>
+        <tr><th>Code</th><th>Maladie</th><th>Région</th><th>Structure</th>
             <th class="nombre">Cas</th><th>Dernier cas</th></tr>
       </thead>
       <tbody>
@@ -65,7 +65,7 @@
       <figure data-graphique="barres" style="margin:0">
         <script type="application/json">
           {"libelles": {{ evolution|map(attribute='mois')|list|tojson }},
-           "series": [
+           "séries": [
              {"nom": "Consultations",
               "valeurs": {{ evolution|map(attribute='nbConsultations')|list|tojson }}},
              {"nom": "Urgences",
@@ -77,13 +77,13 @@
   </section>
 
   <section class="carte">
-    <div class="carte-entete"><h2>Patients par tranche d'age</h2></div>
+    <div class="carte-entete"><h2>Consultations par tranche d'age</h2></div>
     <div class="carte-corps">
       {% set total_ages = ages|sum(attribute='nbConsultations') %}
       {% if total_ages %}
       <figure data-graphique="anneau" style="margin:0;display:grid;justify-items:center;gap:1rem">
         <script type="application/json">
-          {"unite": "consultations", "parts": [
+          {"unité": "consultations", "parts": [
             {% set tranches = {} %}
             {% for ligne in ages %}
               {% if tranches.update({ligne.trancheAge: tranches.get(ligne.trancheAge, 0) + ligne.nbConsultations}) %}{% endif %}
@@ -104,7 +104,7 @@
 <div class="grille grille-2">
   <section class="carte">
     <div class="carte-entete">
-      <h2>Premieres causes de consultation</h2>
+      <h2>Premières causes de consultation</h2>
       <span class="petit faible">diagnostics principaux</span>
     </div>
     <div class="carte-corps">
@@ -124,7 +124,7 @@
 
   <section class="carte">
     <div class="carte-entete">
-      <h2>Medicaments les plus prescrits</h2>
+      <h2>Médicaments les plus prescrits</h2>
       <span class="petit faible">nombre de lignes d'ordonnance</span>
     </div>
     <div class="carte-corps">
@@ -145,16 +145,16 @@
 
 <section class="carte">
   <div class="carte-entete">
-    <h2>Taux de positivite du test de diagnostic rapide du paludisme</h2>
+    <h2>Taux de positivité du test de diagnostic rapide du paludisme</h2>
     <span class="petit faible">par mois</span>
   </div>
   {% if positivite %}
   <div class="table-enveloppe">
     <table class="table adaptative">
       <thead>
-        <tr><th>Mois</th><th class="nombre">Tests realises</th>
-            <th class="nombre">Positifs</th><th class="nombre">Taux</th>
-            <th>Part</th></tr>
+        <tr><th>Mois</th><th class="nombre">Tests réalisés</th>
+            <th class="nombre">Positifs</th>
+            <th class="nombre">Taux</th></tr>
       </thead>
       <tbody>
         {% for p in positivite %}
@@ -162,8 +162,10 @@
           <td class="mono compact" data-libelle="Mois">{{ p.mois }}</td>
           <td class="nombre" data-libelle="Tests realises">{{ p.nbTests }}</td>
           <td class="nombre" data-libelle="Positifs">{{ p.nbPositifs }}</td>
-          <td class="nombre gras" data-libelle="Taux">{{ p.tauxPositivite }} %</td>
-          <td style="min-width:120px" data-libelle="Part">{{ m.barre_part(p.tauxPositivite, 100) }}</td>
+          <td class="nombre gras avec-part" data-libelle="Taux">
+            {{ p.tauxPositivite }} %
+            {{ m.barre_part(p.tauxPositivite, 100) }}
+          </td>
         </tr>
         {% endfor %}
       </tbody>

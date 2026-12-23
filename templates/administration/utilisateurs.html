@@ -30,12 +30,12 @@
     <h2>Comptes</h2>
     <span class="petit faible">{{ utilisateurs|length }} comptes</span>
   </div>
-  <div class="table-enveloppe">
+  <div class="table-enveloppe defilante">
     <table class="table adaptative">
       <thead>
         <tr>
           <th>Identifiant</th><th>Nom</th><th>Profil</th><th>Rattachement</th>
-          <th>Etat</th><th>Derniere connexion</th><th class="action"></th>
+          <th>État</th><th>Dernière connexion</th><th class="action"></th>
         </tr>
       </thead>
       <tbody>
@@ -54,14 +54,14 @@
               {{ u.libelleService or '' }}
               <span class="table-sous-ligne">{{ u.nomStructure }}</span>
             {% else %}
-              <span class="faible">perimetre national</span>
+              <span class="faible">périmètre national</span>
             {% endif %}
           </td>
           <td data-libelle="Etat">
             {% if u.actif %}
             <span class="etiquette etiquette-succes">Actif</span>
             {% else %}
-            <span class="etiquette etiquette-danger">Desactive</span>
+            <span class="etiquette etiquette-danger">Désactive</span>
             {% endif %}
           </td>
           <td class="compact petit" data-libelle="Derniere connexion">{{ u.derniereConnex|heure_fr }}</td>
